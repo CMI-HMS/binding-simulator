@@ -93,7 +93,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;
 .opts .pexp .gridxp > div:last-child{grid-column:auto}
 @media (max-width:760px){ .opts{grid-template-columns:minmax(0,1fr)} }
 .params .pexp{margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.params .pexp .gridxp{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 5px}
+.params .pexp .gridxp{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 5px}
+/* detector noise belongs to the kinetic traces: its place is kept while kinetics is off */
+.gridxp .detf.off{visibility:hidden}
 .params .pexp .gridxp > div:last-child{grid-column:auto}
 /* models to fit live at the foot of the equilibrium curve panel */
 /* models to fit: their own narrow panel to the right of the equilibrium curve,
@@ -640,6 +642,17 @@ details.kone > summary:focus-visible{outline:2px solid var(--ink);outline-offset
 .kcol{min-width:0;border-top:3px solid var(--ac);padding-top:8px}
 .kcol-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin:0 0 4px;font-size:13px;font-weight:600}
 .kcol .rtab{min-width:0}
+.kcol .kfh{margin:10px 0 2px}
+.kcol .kfh:first-of-type{margin-top:4px}
+.kfnote{margin:0 0 2px;font-size:11.5px;color:var(--muted)}
+#kfCols{grid-template-columns:repeat(auto-fit,minmax(min(100%,680px),1fr))}
+#kfCols .rtab{width:auto;min-width:min(100%,620px)}
+#kfCols details.kfrep{border-bottom:1px solid var(--line)}
+#kfCols details.kfrep > summary{font-size:12.5px}
+#kfCols details.kfrep > .tablescroll{margin:0 0 8px 15px}
+#kfCols .rtab td,#kfCols .rtab th{padding-left:14px}
+.kcol .rtab td.rneg{text-decoration:line-through;color:var(--muted)}
+.kcol .rtab tr.kfsum td{border-top:1px solid var(--line-2);font-weight:600}
 .kcol .rtab th,.kcol .rtab td{padding:3px 6px}
 .rc-notes .lgn{display:inline-flex;align-items:baseline;gap:4px;font-weight:600;white-space:nowrap}
 .rc-notes .lgn .dot{width:8px;height:8px;border-radius:2px;align-self:center}
@@ -647,6 +660,8 @@ details.kone > summary:focus-visible{outline:2px solid var(--ink);outline-offset
 .dpanel .ph2{margin:0}
 .dpanel > .dcols{padding:0 16px 14px}
 .dsum{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+/* the verdict sits at the right of the title line, as on each fit accordion */
+#designPanel > summary #designSub{margin-left:auto;display:block}
 .dsum .ok{color:var(--ok);font-weight:600}
 .dsum .bad{color:var(--bad);font-weight:600}
 .dcols{display:flex;flex-direction:column;gap:10px}
@@ -677,6 +692,10 @@ tr.kdet > td{text-align:left;white-space:normal;padding:4px 0 14px;font-family:v
 .kdetail .rtab th,.kdetail .rtab td{padding:3px 8px}
 .kdetail .rtab td{border-bottom-color:var(--line)}
 thead th .sym{text-transform:none;letter-spacing:0;font-size:12px}
+/* the results table's column labels carry symbols and units, so they keep
+   their case and one size; only the group rows above are in capitals */
+#thead tr:last-child th{text-transform:none;letter-spacing:0;font-size:11.5px}
+#thead tr:last-child th .sym{font-size:inherit}
 @media (max-width:900px){ .kdetail{grid-template-columns:minmax(0,1fr)} }
 .rc-notes{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px;
   color:var(--ink-2);font-size:13px}
@@ -708,15 +727,22 @@ thead th .sym{text-transform:none;letter-spacing:0;font-size:12px}
 .colL,.colM,.colR{display:flex;flex-direction:column;gap:12px;min-width:0}
 .colL > .params{flex:1 1 auto}
 .colL > .modpanel{flex:0 0 auto}
-.colL > .modpanel .models{display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;gap:5px 6px}
-.colL > .modpanel .mslot{grid-row:1}
-.colL > .modpanel .mslot:nth-child(1){grid-column:1 / span 2}
-.colL > .modpanel .mslot:nth-child(2){grid-column:3 / span 2}
-.colL > .modpanel .nfit{grid-column:1;grid-row:2;padding-left:0}
-.colL > .modpanel .bfs{grid-column:2;grid-row:2}
-.colL > .modpanel .ptfit{grid-column:3;grid-row:2;padding-left:0}
-.colL > .modpanel .bfq{grid-column:4;grid-row:2}
-.colL > .modpanel .nfit,.colL > .modpanel .bfit,.colL > .modpanel .ptfit{font-size:11px;white-space:nowrap}
+.colL > .modpanel .models{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 8px}
+
+
+
+
+
+
+
+.colL > .modpanel .nfit,.colL > .modpanel .bfit,.colL > .modpanel .ptfit,.colL > .modpanel .klocal{font-size:11px;white-space:nowrap;margin:0}
+.colL > .modpanel .modsec{justify-content:space-between}
+/* a model that is available but not ticked stays at full strength; only what
+   cannot be used now is dimmed: the kinetic model outside a surface experiment,
+   and an option whose model is not ticked */
+.colL > .modpanel .mslot.off{opacity:1}
+.colL > .modpanel .klocal.off,.colL > .modpanel .mslot.koff,.colL > .modpanel .bfk.off,.colL > .modpanel .bfkl.off{opacity:.45}
+.colL > .modpanel .mslot.koff .chk,.colL > .modpanel .klocal.off{cursor:default}
 .colL > .modpanel .bfit.off{opacity:.45}
 /* fit [P]T belongs to the quadratic model: under it, second row */
 .colL > .modpanel .ptfit.off,.colL > .modpanel .nfit.off{opacity:.45}
@@ -802,7 +828,7 @@ thead th .sym{text-transform:none;letter-spacing:0;font-size:12px}
 /* curve headers: x-scale on the left, title or tabs centred, export on the right */
 .stage .chart-head,.stage .kin-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   align-items:center;gap:10px;margin-bottom:4px;min-height:36px}
-.stage .chart-head > .export.exl{grid-column:1;grid-row:1;justify-self:start;margin:0}
+.stage .chart-head > .export.exl,.stage .kin-head > .export.exl{grid-column:1;grid-row:1;justify-self:start;margin:0}
 .legendrow > .scalerow{margin:0 0 0 auto;align-self:flex-end;flex:none}
 .legendrow > .scalerow button{white-space:nowrap}
 .legendrow{flex-wrap:nowrap!important;align-items:flex-end!important}
@@ -878,6 +904,34 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
 .kkey.sideleg .kk{display:flex;flex-direction:row;align-items:center;gap:6px}
 .kkey.sideleg .ramp{margin:0}
 .kkey.sideleg .knote{font-size:11px;line-height:1.3}
+.knote .kk{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.kshow{display:inline-flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
+.kshow .ktog{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:12px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.kshow .ktog input{width:13px;height:13px;margin:0;accent-color:var(--on);cursor:pointer}
+.kshow .ktog.off{opacity:.45;cursor:default}
+.kshow .ktog.off input{cursor:default}
+.knote .kswl{flex:none}
+
+details.dacc{border-top:1px solid var(--line)}
+details.dacc > summary,details.dnote > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+details.dacc > summary::-webkit-details-marker,details.dnote > summary::-webkit-details-marker{display:none}
+details.dacc > summary::before,details.dnote > summary::before{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--muted);
+  border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin-right:1px}
+details.dacc[open] > summary::before,details.dnote[open] > summary::before{transform:rotate(45deg)}
+details.dacc > summary{padding:9px 0 7px}
+details.dacc > summary h4{margin:0;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+details.dacc > summary h4 sub{text-transform:none}
+details.dacc .rc-notes{border-top:0;padding:0 0 10px 15px}
+.dcount{font-size:11.5px;font-weight:600;margin-left:auto}
+.dcount.ok{color:var(--ok)}.dcount.bad{color:var(--bad)}
+details.dnote{border-bottom:1px solid var(--line)}
+details.dnote:last-child{border-bottom:0}
+details.dnote > summary{padding:6px 0;color:var(--ink);font-weight:600;font-size:13px}
+details.dnote > p{margin:0 0 8px 23px}
+.dmark{flex:none;width:7px;height:7px;border-radius:50%}
+.dmark.ok{background:var(--ok)}.dmark.bad{background:var(--bad)}
+.rc-notes .dcol h4,.dcol > h4{margin-bottom:2px}
+details.dacc .rc-notes.dnotes{gap:0;padding:0 0 8px 15px}
 </style>
 
 <div class="wrap">
@@ -912,6 +966,10 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
         <div>
           <label for="noisesd" title="Standard deviation of the Gaussian error added to every replicate of every ligand, in fraction bound">Noise SD</label>
           <input type="number" id="noisesd" min="0" step="0.01" value="0.02">
+        </div>
+        <div class="detf off" id="detField">
+          <label for="detsd" title="Kinetics only: standard deviation of the detector noise added to every 10 Hz point of every kinetic trace, in fraction bound. 0 for none.">Detector SD</label>
+          <input type="number" id="detsd" min="0" step="0.005" value="0">
         </div>
       </div>
 
@@ -986,6 +1044,9 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
       </section>
       <section class="panel kinchart" id="kinChart" aria-labelledby="kinH" hidden>
       <div class="kin-head">
+        <div class="export exl">
+          <button type="button" id="resimK" title="Draw a fresh set of noise for every ligand, leaving all the settings as they are">Resimulate</button>
+        </div>
         <h2 id="kinH" class="gt-h">Kinetic curve</h2>
         <div class="gtabs" role="group" aria-label="Which curve to show"><button type="button" data-tab="eq">Equilibrium<span class="tw"> curve</span></button><button type="button" data-tab="kin">Kinetic<span class="tw"> curve</span></button></div>
         <div class="export">
@@ -1000,8 +1061,7 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
       </section>
       </div>
       <section class="panel modpanel pmod">
-      <div class="modsec"><p class="sec">Models to fit</p>
-        </div>
+      <div class="modsec"><p class="sec">Models to fit</p></div>
       <div class="models" id="modelsRow">
         <div class="mslot">
           <label class="chk">
@@ -1009,27 +1069,46 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
             <span id="mSpecificName">Specific binding</span>
           </label>
         </div>
+        <label class="chk nfit" title="Fit the Hill coefficient n in the specific binding model (it becomes the Hill model) instead of fixing n = 1">
+          <input type="checkbox" id="nFit">
+          <span>Fit <em>n</em></span>
+        </label>
+        <label class="chk bfit bfs" title="Fit the plateau Rmax in the specific binding model instead of fixing it at 1">
+          <input type="checkbox" id="rmaxSpec">
+          <span>Fit R<sub>max</sub></span>
+        </label>
         <div class="mslot">
           <label class="chk">
             <input type="checkbox" id="mQuadratic">
             <span>Quadratic 1:1</span>
           </label>
         </div>
-        <label class="chk nfit" title="Fit the Hill coefficient n in the specific binding model (it becomes the Hill model) instead of fixing n = 1">
-          <input type="checkbox" id="nFit">
-          <span>Fit <em>n</em></span>
-        </label>
         <label class="chk ptfit" title="Fit the protein concentration in the quadratic model instead of fixing it at the [P]T entered">
           <input type="checkbox" id="ptFit">
           <span>Fit [P]<sub>T</sub></span>
         </label>
-        <label class="chk bfit bfs" title="Fit the plateau in the specific binding model instead of fixing it at 1">
-          <input type="checkbox" id="bmaxSpecFit">
-          <span>Fit B<sub>max</sub></span>
+        <label class="chk bfit bfq" title="Fit the plateau Rmax in the quadratic model instead of fixing it at 1">
+          <input type="checkbox" id="rmaxQuad">
+          <span>Fit R<sub>max</sub></span>
         </label>
-        <label class="chk bfit bfq" title="Fit the plateau in the quadratic model instead of fixing it at 1">
-          <input type="checkbox" id="bmaxQuadFit">
-          <span>Fit B<sub>max</sub></span>
+        <div class="mslot" id="kinSlot">
+          <label class="chk">
+            <input type="checkbox" id="mKinetic">
+            <span>Kinetic 1:1</span>
+          </label>
+        </div>
+        <label class="chk klocal" title="Fit every replicate trace at every concentration on its own (its own kon, koff and Rmax) instead of one global fit">
+          <input type="checkbox" id="kinLocal">
+          <span>Fit local</span>
+        </label>
+        <label class="chk bfit bfk" title="Fit the plateau Rmax in the global kinetic fit instead of fixing it at 1 (local fits always fit their own)">
+          <input type="checkbox" id="rmaxKin">
+          <span>Fit R<sub>max</sub></span>
+        </label>
+        <span></span><span></span>
+        <label class="chk bfit bfkl" title="In the global kinetic fit, give each trace its own Rmax while kon and koff stay shared">
+          <input type="checkbox" id="rmaxKinLoc">
+          <span>Local R<sub>max</sub></span>
         </label>
       </div>
       </section>
@@ -1057,13 +1136,6 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
 
 
   <div class="accs" id="accs">
-      <details class="panel kone dpanel" id="designPanel">
-        <summary>
-          <h2 class="ph2" id="designH">Experiment design notes</h2>
-          <span class="dsum" id="designSub"></span>
-        </summary>
-        <div class="dcols" id="designNotes"></div>
-      </details>
 
       <details class="panel kone" id="kinAcc" hidden>
         <summary>
@@ -1075,6 +1147,24 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
         <div class="kcols" id="kinCols"></div>
       </details>
 
+      <details class="panel kone" id="kfAcc" hidden>
+        <summary>
+          <h2 class="ph2">Kinetic Results</h2>
+          <span class="kacc-sub" id="kfAccSub"></span>
+          <span class="export kacc-x"><button type="button" id="kfAccCopy">Copy table</button>
+            <span class="said" id="kfAccSaid" role="status" aria-live="polite"></span></span>
+        </summary>
+        <div class="kcols" id="kfCols"></div>
+      </details>
+
+      <details class="panel kone dpanel" id="designPanel">
+        <summary>
+          <h2 class="ph2" id="designH">Experiment design notes</h2>
+          <span class="dsum" id="designSub"></span>
+        </summary>
+        <div class="dcols" id="designNotes"></div>
+      </details>
+
   <div class="notes">
     <details class="note wide" id="aboutCard" open>
       <summary><h3>About this simulator</h3></summary>
@@ -1082,20 +1172,20 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
       <div class="split">
         <div>
           <h4>How it works</h4>
-          <p>Each binding dataset is simulated from exact mass balance, using the true ligand K<sub>d</sub> (and Hill coefficient, with Add Cooperativity on). Gaussian error is added to every replicate each time you change the experiment, the way a repeat experiment would. The selected models are then fitted to those points by least squares.</p>
-<p>With Add Kinetics on, each ligand also gets rate constants, k<sub>on</sub> and k<sub>off</sub>. The association of protein and ligand is then calculated for each concentration, and each well is read at the end of the shared association time instead of at equilibrium. A short incubation will produce pre-steady-state results and under report binding at equilibrium. Ticking Dissociation turns this into a surface-bound experiment, such as SPR or BLI: after the association time the ligand is washed out, and each curve decays with k<sub>off</sub> for the dissociation time. The kinetic curves show the true binding time course without noise; only the equilibrium points carry measurement error. The results table adds, for each ligand, the time every concentration takes to reach 95% of equilibrium.</p>
+          <p>Each dataset is simulated from exact mass balance using the true K<sub>d</sub> (and Hill coefficient, with Add Cooperativity on). Gaussian noise is added to every replicate, and the selected models are fitted by least squares.</p>
+          <p>With Add Kinetics on, each ligand also gets k<sub>on</sub> and k<sub>off</sub>, and each well is read at the end of the association time rather than at equilibrium, so a short incubation underreports binding. Ticking Dissociation makes it a surface-bound experiment (SPR or BLI): the ligand is then washed out and each curve decays for the dissociation time. Surface-bound traces can also be fitted with Kinetic 1:1.</p>
           <p>The equations are in <a class="cardlink" href="#modelsCard">The models</a>, and every symbol and column is defined in <a class="cardlink" href="#termsCard">Key terms</a>.</p>
         </div>
         <div>
           <h4>What it assumes</h4>
           <ul>
-            <li><b>Equilibrium</b>, or with Add Kinetics a read at the end of the association time, from exact one-step 1:1 binding with instant mixing.</li>
-            <li><b>One kind of site</b>, binding 1:1 unless Add Cooperativity sets a Hill coefficient (equilibrium only).</li>
-            <li><b>Full saturation at 1.</b> Fit B<sub>max</sub> to treat the plateau as unknown.</li>
-            <li><b>Constant Gaussian noise</b> with one SD and no outliers, so points can fall below 0 or above 1.</li>
-            <li><b>Known, fully active [P]<sub>T</sub></b>, unless you fit it in the quadratic model.</li>
-            <li><b>Depletion in solution, none on a surface.</b> In solution both partners are drawn down as complex forms. Surface-bound (Dissociation ticked), the ligand flows past at a constant concentration and [P]<sub>T</sub> is not used.</li>
-            <li><b>One unit throughout.</b> k<sub>on</sub> is per molar, so with kinetics the unit sets the time scale.</li>
+            <li><b>Equilibrium</b>, or with Add Kinetics a read at the end of the association time; one-step binding with instant mixing.</li>
+            <li><b>One kind of site</b>, 1:1 unless Add Cooperativity sets a Hill coefficient (equilibrium only).</li>
+            <li><b>Full saturation at 1.</b> Fit R<sub>max</sub> to treat the plateau as unknown.</li>
+            <li><b>Constant Gaussian noise</b>, so points can fall below 0 or above 1.</li>
+            <li><b>Known, fully active [P]<sub>T</sub></b>, unless fitted in the quadratic model.</li>
+            <li><b>Depletion in solution, none on a surface</b>, where the ligand concentration stays constant.</li>
+            <li><b>One concentration unit for every field</b>; k<sub>on</sub> is per molar.</li>
           </ul>
         </div>
       </div>
@@ -1113,13 +1203,16 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
   <li><b>dilution</b> — the fold step between neighbouring points, d = ([L]<sub>max</sub>/[L]<sub>min</sub>)<sup>1/(points−1)</sup>. Enter either it or [L]<sub>min</sub>; the other follows.</li>
   <li><b>Points</b> — the number of concentrations in the series, log-spaced from [L]<sub>min</sub> to [L]<sub>max</sub>.</li>
   <li><b>Reps</b> (replicates) — independent measurements at each concentration, each with its own noise. More replicates tighten the fit, roughly as 1/√n.</li>
-  <li><b>Noise SD</b> — standard deviation of the Gaussian error added to each replicate, in fraction bound. One value is shared by every ligand.</li>
+  <li><b>Noise SD</b> — standard deviation of the Gaussian error added to each replicate, in fraction bound. One value is shared by every ligand. With kinetics on it is the variation in response between replicates: each replicate's kinetic trace ends the association at its own equilibrium read.</li>
+  <li><b>Detector SD</b> — kinetics only, optional: standard deviation of the detector noise added independently to every 10 Hz point of every kinetic trace, in fraction bound. It does not change the equilibrium points.</li>
   <li><b>K<sub>d</sub></b> — the true dissociation constant the data were simulated from.</li>
   <li><b>k<sub>on</sub> (M⁻¹s⁻¹)</b>, <b>k<sub>off</sub> (s⁻¹)</b> — association and dissociation rate constants, tied to the K<sub>d</sub> by K<sub>d</sub> = k<sub>off</sub>/k<sub>on</sub>. Enter one; the dot marks the one calculated from the other.</li>
   <li><b>t½</b> — complex half-life, ln 2/k<sub>off</sub>.</li>
   <li><b>Association time</b> — how long protein and ligand are incubated before the read; <em>in solution</em> unless Dissociation is ticked. Shared by every ligand. The equilibrium curve is read at this time, so a short incubation shows up in the fit.</li>
   <li><b>Dissociation time</b> — with Dissociation ticked, the simulation becomes a surface binding experiment, such as surface plasmon resonance (SPR) or biolayer interferometry (BLI). The ligand flows over immobilized protein at a fixed concentration, so there is no depletion; after the association time it is replaced by buffer and the bound fraction decays as f<sub>end</sub>·e<sup>−k<sub>off</sub>t</sup>.</li>
   <li><b>Fraction bound</b> (f) — the share of protein carrying ligand: the y-axis of both curves, from 0 to 1.</li>
+  <li><b>R<sub>max</sub></b> — the plateau response at full saturation, modelled in the simulation as a fraction bound of 1. Tick Fit R<sub>max</sub> beside a model to fit it instead of holding it at 1 (off by default for the equilibrium models, on for Kinetic 1:1). Local kinetic fits always fit their own, and <b>Local R<sub>max</sub></b> gives each trace its own in the global kinetic fit while k<sub>on</sub> and k<sub>off</sub> stay shared.</li>
+  <li><b>R<sub>eq</sub></b> — the response a kinetic fit predicts at equilibrium for one concentration, R<sub>max</sub>·[L]/(K<sub>d</sub> + [L]); R<sub>eq</sub>/R<sub>max</sub> is the fraction bound. Shown for each local fit in Kinetic Results.</li>
   <li><b>mean ± SD</b> — each plotted point is the mean of its replicates, with error bars at their standard deviation.</li>
   <li><b>true equilibrium</b> — with kinetics on, the faint curve showing the fraction bound at full equilibrium, for comparison with the read.</li>
   <li><b>f<sub>t</sub></b>, <b>f<sub>t</sub>/f<sub>end</sub></b> — in the kinetic-curve hover: the fraction bound at time t and, during dissociation, the fraction still bound relative to the start of the wash-out (0.5 at t½).</li>
@@ -1134,10 +1227,10 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
   <li><b>K<sub>d</sub> fit</b> — the dissociation constant the model returns.</li>
   <li><b>K fit</b> — the Hill model's raw constant, in concentration<sup>n</sup>; shown only while <em>n</em> is fitted, when its K<sub>d</sub> is K<sup>1/n</sup>.</li>
   <li><b>Hill n</b> — the Hill coefficient: the value entered for each ligand (simulated), or the one the fit recovered (Hill n under Equilibrium fit).</li>
-  <li><b>[P]<sub>T</sub> fit</b> — the protein concentration the quadratic model returns when it is fitted rather than fixed. Useful when the active concentration is uncertain; it is only well defined when [P]<sub>T</sub> is near or above K<sub>d</sub>, where depletion shapes the curve, and shows as <em>n.d.</em> (not determined) when the data cannot pin it down. It is in the same unit as everything else.</li>
-  <li><b>B<sub>max</sub></b> — the plateau the fitted curve rises to. Hold at 1 for a normalised readout; fit it when the curve may not get there.</li>
+  <li><b>[P]<sub>T</sub> fit</b> — fitted protein concentration in the quadratic model. Useful when the active concentration is uncertain; it is only well defined when [P]<sub>T</sub> is near or above K<sub>d</sub>, where depletion shapes the curve. Otherwise, shows as <em>n.d.</em> (not determined) if it can't be fit.</li>
   <li><b>±</b> — asymptotic standard error: how tightly <em>this</em> dataset pins the value. A wrong model can fit precisely.</li>
   <li><b>RMSE</b> — root-mean-square residual over every replicate point. A correct model lands near the noise SD.</li>
+  <li><b>Kinetic fit</b> (Kinetic 1:1, surface-bound only) — global 1:1 fit to all traces, association and dissociation together, giving k<sub>on</sub>, k<sub>off</sub>, K<sub>d</sub> = k<sub>off</sub>/k<sub>on</sub> and, if ticked, R<sub>max</sub>. ± is the standard error with each curve counted as one observation (with one R<sub>max</sub> for all curves), or the ordinary fit error when each curve has its own R<sub>max</sub>. <b>Fit local</b> fits each trace on its own; the table then shows their mean ± SD. Kinetic Results lists every fit, including one per replicate series.</li>
   <li class="tsubhead">Steady-State Results</li>
   <li><b>k<sub>obs</sub> (s⁻¹)</b> — the rate of approach to equilibrium, k<sub>on</sub>·√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>). Without depletion this is k<sub>on</sub>[L] + k<sub>off</sub>.</li>
   <li><b>t<sub>eq</sub> (95%)</b> — time to reach 95% of the equilibrium fraction bound; ≈ ln 20 / k<sub>obs</sub>.</li>
@@ -1153,7 +1246,7 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
   <li><b>Cooperativity</b> — how binding at one site changes binding at the next, measured by the Hill coefficient <em>n</em>. At <em>n</em> = 1 sites are independent (or there is only one); <em>n</em> &gt; 1 is positive cooperativity, each binding event making the next easier; <em>n</em> &lt; 1 is negative. <em>n</em> sets the steepness of the curve — 10% to 90% occupancy spans 81<sup>1/n</sup>-fold in free ligand — and is not a count of sites or a stoichiometry.</li>
   <li><b>Steady-state</b> — the plateau the association reaches once binding and unbinding balance; for simple 1:1 binding it is the equilibrium the curve is meant to measure. Points read before they get there are pre-steady-state and under-report binding. In the results table, the Steady-state columns give the time to reach it (t<sub>eq</sub>) and how close the top and bottom of the series are at the read (f/f<sub>eq</sub> at [L]<sub>max</sub> and [L]<sub>min</sub>).</li>
   <li><b>In solution</b>, <b>Surface-bound (SPR/BLI)</b> — the two kinetic formats named beside Add Kinetics. In solution both partners are drawn down as complex forms; on a surface the ligand flows past at a constant concentration.</li>
-  <li><b>Specific binding</b>, <b>Quadratic 1:1</b>, <b>Hill model</b> — the three models fitted to the equilibrium data; their equations are in <a class="cardlink" href="#modelsCard">The models</a>.</li>
+  <li><b>Specific binding</b>, <b>Quadratic 1:1</b>, <b>Hill model</b> — the models fitted to the equilibrium data; <b>Kinetic 1:1</b> fits the surface-bound kinetic traces; their equations are in <a class="cardlink" href="#modelsCard">The models</a>.</li>
         </ul>
         </div>
       </details>
@@ -1164,10 +1257,10 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
       <div class="nbody mcols">
       <section>
       <h4 class="msub">Equilibrium</h4>
-      <p>Each describes one ligand binding one kind of site and gives the fraction bound as f = B<sub>max</sub>·θ, where θ is the occupancy the model predicts and B<sub>max</sub> is the plateau the signal reaches at saturation.</p>
-      <p class="eq"><span class="cm">specific binding</span>f = B<sub>max</sub> L<sub>T</sub> ⁄ ( K<sub>d</sub> + L<sub>T</sub> )</p>
-      <p class="eq"><span class="cm">Hill model (Fit n)</span>f = B<sub>max</sub> L<sub>T</sub><sup>n</sup> ⁄ ( K + L<sub>T</sub><sup>n</sup> ), &nbsp;K<sub>d</sub> = K<sup>1/n</sup></p>
-      <p class="eq"><span class="cm">quadratic 1:1</span>f = B<sub>max</sub> [ (P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>) − <span class="rad">√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>)</span> ] ⁄ 2P<sub>T</sub></p>
+      <p>Each describes one ligand binding one kind of site and gives the fraction bound as f = R<sub>max</sub>·θ, where θ is the occupancy the model predicts and R<sub>max</sub> is the plateau the signal reaches at saturation.</p>
+      <p class="eq"><span class="cm">specific binding</span>f = R<sub>max</sub> L<sub>T</sub> ⁄ ( K<sub>d</sub> + L<sub>T</sub> )</p>
+      <p class="eq"><span class="cm">Hill model (Fit n)</span>f = R<sub>max</sub> L<sub>T</sub><sup>n</sup> ⁄ ( K + L<sub>T</sub><sup>n</sup> ), &nbsp;K<sub>d</sub> = K<sup>1/n</sup></p>
+      <p class="eq"><span class="cm">quadratic 1:1</span>f = R<sub>max</sub> [ (P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>) − <span class="rad">√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>)</span> ] ⁄ 2P<sub>T</sub></p>
       <p>Specific binding and the Hill model assume free ligand equals what you pipetted in; the Hill model adds a slope n for cooperativity, and its K<sub>d</sub> is the half-saturating concentration. The quadratic solves mass balance for both partners, so it needs [P]<sub>T</sub> and is strictly 1:1 — there is no Hill exponent to fit.</p>
       </section>
       <section>
@@ -1227,7 +1320,7 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
 
   <footer>
     <p class="credit"><b>Kelly Arnett</b> · <a href="https://cmi.hms.harvard.edu/" target="_blank" rel="noopener noreferrer">Center for Macromolecular Interactions (CMI)</a>, Harvard Medical School</p>
-    <p class="madewith">v1.1 · Built with Claude Opus 5.5 (Anthropic)</p>
+    <p class="madewith">v2.0 · Built with Claude Opus 5.5 (Anthropic)</p>
   </footer>
 </div>
 
@@ -1248,6 +1341,10 @@ var state = {
   // one noise level for the whole experiment: every ligand is read on the
   // same instrument, so they share it
   sd: 0.02,
+  // kinetics only: detector noise on every 10 Hz point of the traces (0 = none)
+  dsd: 0,
+  // what the kinetic plot shows: replicate traces, the true kinetics, the global fit
+  kshow: { rep: false, tru: true, fit: false },
   scale: 'log',
   // which end of the series you type: the lowest point, or the fold dilution.
   // A 14-point, 2-fold series is the usual bench default, so that is where the
@@ -1256,8 +1353,16 @@ var state = {
   fitSpecific: true,
   fitQuadratic: true,
   fitHill: false,
+  // one Fit Rmax switch for every model: both stored for the equilibrium code
   bmaxSpec: false,
   bmaxQuad: false,
+  // the global kinetic fit fits Rmax by default
+  kinR: true,
+  // global kinetic fit: one Rmax per trace instead of one for all
+  kinRloc: false,
+  // the kinetic 1:1 model (surface-bound only), and local fits per curve
+  fitKin: true,
+  kinLocal: false,
   // quadratic fit: also fit the protein concentration instead of fixing it
   fitPt: false,
   // explore kinetics: off by default; ta is the shared association time (s)
@@ -1349,45 +1454,45 @@ var SCENARIOS = [
     sets:{ rates:true },
     apply:function(){
       state.fitSpecific = true; state.fitQuadratic = false; state.fitHill = false; state.scale = 'log';
-      state.sd = 0.02;
+      state.sd = 0.01;
       // a tight, slow-off binder (kon 5e5 /M/s follows from Kd and koff):
       // 7 two-fold steps down from 10 nM, 10 min of association, then 30 min
       // of buffer, in which ~9% of the complex dissociates
       state.points = 7;
-      state.kin = true; state.surf = true; state.ta = 600; state.td = 1800; state.tab = 'kin';
-      state.ligands[0] = { name:'Ligand A', on:true,  pt:0.05, kd:0.1, n:1, min:0.15625, max:10, dil:2, reps:3, kon:5e5, koff:5e-5, kcalc:'on' };
-      state.ligands[1] = { name:'Ligand B', on:false, pt:0.05, kd:10,  n:1, min:0.1221,  max:1000, reps:3, kon:1e6, koff:1e-2, kcalc:'off' };
-      state.ligands[2] = { name:'Ligand C', on:false, pt:0.05, kd:100, n:1, min:1.221,   max:10000,reps:3, kon:1e6, koff:1e-1, kcalc:'off' };
+      state.kin = true; state.surf = true; state.ta = 600; state.td = 1800; state.tab = 'kin'; state.dsd = 0.005;
+      state.ligands[0] = { name:'Ligand A', on:true,  pt:0.05, kd:0.1, n:1, min:0.15625, max:10, dil:2, reps:2, kon:5e5, koff:5e-5, kcalc:'on' };
+      state.ligands[1] = { name:'Ligand B', on:false, pt:0.05, kd:10,  n:1, min:0.1221,  max:1000, reps:2, kon:1e6, koff:1e-2, kcalc:'off' };
+      state.ligands[2] = { name:'Ligand C', on:false, pt:0.05, kd:100, n:1, min:1.221,   max:10000,reps:2, kon:1e6, koff:1e-1, kcalc:'off' };
     } },
   { key:'samekd', title:'Kinetics - same Kd, different rates',
     blurb:'Kd 10 nM from fast or slow rates, on a surface',
     sets:{ rates:true },
     apply:function(){
       state.fitSpecific = true; state.fitQuadratic = false; state.fitHill = false; state.scale = 'log';
-      state.sd = 0.02;
+      state.sd = 0.01;
       // the same Kd = koff/kon reached two ways: 1e6 and 1e-2, or 5e4 and 5e-4.
       // 7 three-fold steps down from 100 nM, 10 min on and 20 min off: the
       // equilibrium curves match, the sensorgrams do not
       state.points = 7;
-      state.kin = true; state.surf = true; state.ta = 600; state.td = 1200; state.tab = 'kin';
-      state.ligands[0] = { name:'Fast on/off', on:true,  pt:0.05, kd:10, n:1, min:0.13717, max:100, dil:3, reps:3, kon:1e6, koff:1e-2, kcalc:'off' };
-      state.ligands[1] = { name:'Slow on/off', on:true,  pt:0.05, kd:10, n:1, min:0.13717, max:100, dil:3, reps:3, kon:5e4, koff:5e-4, kcalc:'off' };
-      state.ligands[2] = { name:'Ligand C',    on:false, pt:0.05, kd:10, n:1, min:0.13717, max:100, dil:3, reps:3, kon:1e5, koff:1e-3, kcalc:'off' };
+      state.kin = true; state.surf = true; state.ta = 600; state.td = 1200; state.tab = 'kin'; state.dsd = 0.005;
+      state.ligands[0] = { name:'Fast on/off', on:true,  pt:0.05, kd:10, n:1, min:0.13717, max:100, dil:3, reps:2, kon:1e6, koff:1e-2, kcalc:'off' };
+      state.ligands[1] = { name:'Slow on/off', on:true,  pt:0.05, kd:10, n:1, min:0.13717, max:100, dil:3, reps:2, kon:5e4, koff:5e-4, kcalc:'off' };
+      state.ligands[2] = { name:'Ligand C',    on:false, pt:0.05, kd:10, n:1, min:0.13717, max:100, dil:3, reps:2, kon:1e5, koff:1e-3, kcalc:'off' };
     } },
   { key:'fragment', title:'Kinetics - weak small molecule',
     blurb:'Kd 50 µM, koff 5 /s: too fast to resolve',
     sets:{ rates:true },
     apply:function(){
       state.fitSpecific = true; state.fitQuadratic = false; state.fitHill = false; state.scale = 'log';
-      state.sd = 0.02; state.unit = 'µM';
+      state.sd = 0.01; state.unit = 'µM';
       // a fragment-like binder: kon 1e5 /M/s and Kd 50 µM give koff 5 /s
       // (t½ 0.14 s). 8 two-fold steps down from 500 µM, 60 s on and 60 s
       // off: square sensorgrams, so the affinity comes from the steady state
       state.points = 8;
-      state.kin = true; state.surf = true; state.ta = 60; state.td = 60; state.tab = 'kin';
-      state.ligands[0] = { name:'Fragment', on:true,  pt:0.05, kd:50, n:1, min:3.90625, max:500, dil:2, reps:3, kon:1e5, koff:5, kcalc:'off' };
-      state.ligands[1] = { name:'Ligand B', on:false, pt:0.05, kd:50, n:1, min:3.90625, max:500, dil:2, reps:3, kon:1e5, koff:5, kcalc:'off' };
-      state.ligands[2] = { name:'Ligand C', on:false, pt:0.05, kd:50, n:1, min:3.90625, max:500, dil:2, reps:3, kon:1e5, koff:5, kcalc:'off' };
+      state.kin = true; state.surf = true; state.ta = 60; state.td = 60; state.tab = 'kin'; state.dsd = 0.005;
+      state.ligands[0] = { name:'Fragment', on:true,  pt:0.05, kd:50, n:1, min:3.90625, max:500, dil:2, reps:2, kon:1e5, koff:5, kcalc:'off' };
+      state.ligands[1] = { name:'Ligand B', on:false, pt:0.05, kd:50, n:1, min:3.90625, max:500, dil:2, reps:2, kon:1e5, koff:5, kcalc:'off' };
+      state.ligands[2] = { name:'Ligand C', on:false, pt:0.05, kd:50, n:1, min:3.90625, max:500, dil:2, reps:2, kon:1e5, koff:5, kcalc:'off' };
     } }
 ];
 
@@ -1481,7 +1586,7 @@ function simulate(L, seed){
       for (r = 0; r < reps; r++) s += (vals[r] - mean) * (vals[r] - mean);
       s = Math.sqrt(s / (reps - 1));
     } else s = null;
-    pts.push({ x: x, mean: mean, sd: s });
+    pts.push({ x: x, mean: mean, sd: s, vals: vals });
   }
   return { pts: pts, raw: raw, lo: lo, hi: hi };
 }
@@ -1992,6 +2097,21 @@ function draw(){
     });
   });
 
+  // A fitted Rmax gets a dotted line across the plot at its value and a
+  // triangle just left of the y axis, pointing at it: hollow for specific
+  // binding, filled for the quadratic, as the Kd marks are.
+  back.forEach(function(g){
+    var gc = col(g.idx % 3);
+    g.fits.forEach(function(f){
+      if (!f.fittedB || !isFinite(f.B)) return;
+      var spec = f.model === 'specific', ry = sy(f.B), w = 5, tip = M.l - 3, base = M.l - 11;
+      s += '<line class="kd-line' + (spec ? '' : ' dotted') + '" x1="' + (M.l - 2) + '" y1="' + ry.toFixed(1) +
+           '" x2="' + (W - M.r) + '" y2="' + ry.toFixed(1) + '" stroke="' + gc + '"/>';
+      s += '<polygon points="' + base + ',' + (ry - w) + ' ' + base + ',' + (ry + w) + ' ' + tip + ',' + ry +
+           '" fill="' + (spec ? 'var(--surface)' : gc) + '" stroke="' + gc + '" stroke-width="1.5"/>';
+    });
+  });
+
   // while the wells are read before equilibrium, the true equilibrium curve
   // sits faintly underneath, so the gap the incubation leaves is visible
   if (state.kin) back.forEach(function(g){
@@ -2268,6 +2388,8 @@ function sciPretty(v){
   var e = Math.floor(Math.log10(v));
   if (e >= -2 && e <= 3) return String(+v.toPrecision(3));
   var m = +(v / Math.pow(10, e)).toFixed(2);
+  if (m >= 10){ e++; m = +(m / 10).toFixed(2); }        // 9.997 rounds up to 10
+  if (e >= -2 && e <= 3) return String(+v.toPrecision(3));
   return (m === 1 ? '' : m + '×') + '10' + sup(e);
 }
 function parseSci(str){
@@ -2330,13 +2452,379 @@ function syncKinFields(all){
 }
 
 var kinCache = null, kgeom = null;
+// line styles on the kinetic plot, shared with its legend so the key shows
+// exactly what is drawn
+var KW = { rep: 1, repOp: .55, repOpD: .4, tru: 1.8, fit: 1.4, dash: '4 3', fitOp: .8 };
+function kSwatch(w, color, op, dash){
+  return '<svg class="kswl" width="24" height="8" aria-hidden="true"><line x1="1" y1="4" x2="23" y2="4" stroke="' + color + '" stroke-width="' + w + '"' +
+    (op ? ' opacity="' + op + '"' : '') + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="butt"/></svg>';
+}
+
+// The kinetic traces are sampled on one time grid (with a sample exactly at
+// the wash-out) and carry the same Gaussian noise as the equilibrium points,
+// drawn from each ligand's seed so a redraw repeats it and Resimulate renews it.
+function kinTimes(){
+  var t1 = state.ta + (surfOn() ? state.td : 0), N = 240, ts = [];
+  for (var j = 0; j <= N; j++) ts.push(t1 * j / N);
+  if (surfOn()){ ts.push(state.ta); ts.sort(function(a, b){ return a - b; }); }
+  return ts;
+}
+// the data are read at 10 Hz, as an instrument would record them; a very long
+// run drops the rate so no trace holds more than 100,000 points
+var KIN_HZ = 10, KIN_MAXPTS = 100000;
+function kinDataTimes(){
+  var t1 = state.ta + (surfOn() ? state.td : 0);
+  var hz = Math.min(KIN_HZ, KIN_MAXPTS / Math.max(t1, 1e-9)), n = Math.max(1, Math.round(t1 * hz)), ts = new Array(n + 1);
+  for (var j = 0; j <= n; j++) ts[j] = t1 * j / n;
+  return ts;
+}
+/* ---- kinetic fit (surface-bound) --------------------------------------
+   A global 1:1 fit per ligand of every replicate trace at every concentration,
+   association and dissociation together: shared kon and koff, and a shared
+   plateau Rmax, profiled out in closed form as Bmax is for the equilibrium
+   fits. No depletion on a surface, so for concentration L (molar):
+     association  R·L/(Kd+L)·(1 − e^(−kobs·t)),  kobs = kon·L + koff
+     dissociation f(ta)·e^(−koff·(t − ta))
+   Traces sampled at 10 Hz are averaged into at most 300 bins each for the
+   search; the RMSE is then taken over every point.                        */
+var kfCache = null;
+function kinModelAt(kon, koff, R, Lm, t){
+  var kobs = kon * Lm + koff, feq = kobs > 0 ? kon * Lm / kobs : 0, ta = state.ta;
+  if (t <= ta) return R * feq * (1 - Math.exp(-kobs * t));
+  return R * feq * (1 - Math.exp(-kobs * ta)) * Math.exp(-koff * (t - ta));
+}
+// least-squares search for one data set (binned times T, molar concentrations
+// LM, responses Y): log kon and log koff on a refining grid, Rmax profiled out.
+// A start narrows the search to a decade either side of an earlier answer.
+function kinSearch(T, LM, Y, start, fixR, span, passes){
+  var N = Y.length;
+  var scoreAt = function(lkon, lkoff){
+    var kon = Math.pow(10, lkon), koff = Math.pow(10, lkoff), th = new Array(N), sy = 0, ss = 0, i, e = 0, d;
+    for (i = 0; i < N; i++){ th[i] = kinModelAt(kon, koff, 1, LM[i], T[i]); sy += Y[i] * th[i]; ss += th[i] * th[i]; }
+    var R = fixR ? 1 : (ss > 1e-12 ? sy / ss : 1);
+    for (i = 0; i < N; i++){ d = Y[i] - R * th[i]; e += d * d; }
+    return { s: e, R: R };
+  };
+  var sp = span || 1, aLo = start ? start.a - sp : 2, aHi = start ? start.a + sp : 9, bLo = start ? start.b - sp : -6, bHi = start ? start.b + sp : 2;
+  var ba = 5, bb = -3, best, bR = 1, pass, g, h, as, bs, o;
+  // seven passes take the grid to ~0.02% in each rate, fine enough that
+  // replicate fits never land on the same grid point by accident
+  for (pass = 0; pass < (passes || 7); pass++){
+    as = (aHi - aLo) / (pass || start ? 8 : 28); bs = (bHi - bLo) / (pass || start ? 8 : 32); best = Infinity;
+    for (g = aLo; g <= aHi + 1e-9; g += as) for (h = bLo; h <= bHi + 1e-9; h += bs){
+      o = scoreAt(g, h);
+      if (o.s < best){ best = o.s; ba = g; bb = h; bR = o.R; }
+    }
+    aLo = ba - as; aHi = ba + as; bLo = bb - bs; bHi = bb + bs;
+  }
+  return { a: ba, b: bb, kon: Math.pow(10, ba), koff: Math.pow(10, bb), R: bR };
+}
+// The global fit with an Rmax for each trace: kon and koff shared by every
+// trace, each trace's own Rmax profiled out in closed form. Any variation in a
+// trace's overall size then goes into its Rmax instead of the rates.
+// the middle value of a list, robust to a few wild traces
+function median(v){ var a = v.slice().sort(function(x, y){ return x - y; }), n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : NaN; }
+function kinSearchLR(curves, start){
+  var scoreAt = function(lkon, lkoff){
+    var kon = Math.pow(10, lkon), koff = Math.pow(10, lkoff), e = 0, Rs = [];
+    curves.forEach(function(cv){
+      var n = cv.Y.length, th = new Array(n), sy = 0, ss = 0, i, d;
+      for (i = 0; i < n; i++){ th[i] = kinModelAt(kon, koff, 1, cv.LM[i], cv.T[i]); sy += cv.Y[i] * th[i]; ss += th[i] * th[i]; }
+      var R = ss > 1e-12 ? sy / ss : 1;
+      for (i = 0; i < n; i++){ d = cv.Y[i] - R * th[i]; e += d * d; }
+      Rs.push(R);
+    });
+    return { s: e, Rs: Rs };
+  };
+  var sp = 1, aLo = start.a - sp, aHi = start.a + sp, bLo = start.b - sp, bHi = start.b + sp;
+  var ba = start.a, bb = start.b, best, bRs = null, pass, g, h, as, bs, o;
+  for (pass = 0; pass < 7; pass++){
+    as = (aHi - aLo) / 8; bs = (bHi - bLo) / 8; best = Infinity;
+    for (g = aLo; g <= aHi + 1e-9; g += as) for (h = bLo; h <= bHi + 1e-9; h += bs){
+      o = scoreAt(g, h);
+      if (o.s < best){ best = o.s; ba = g; bb = h; bRs = o.Rs; }
+    }
+    aLo = ba - as; aHi = ba + as; bLo = bb - bs; bHi = bb + bs;
+  }
+  return { a: ba, b: bb, kon: Math.pow(10, ba), koff: Math.pow(10, bb), Rs: bRs };
+}
+function kinFitOne(K){
+  var noisy = Math.max(0, num(state.sd, 0)) > 0 || Math.max(0, num(state.dsd, 0)) > 0;
+  var tsd = Math.max(0, num(state.dsd, 0)) > 0 ? kinDataTimes() : kinTimes(), M = toM();
+  var nrep = noisy ? Math.max(1, K.pts.reduce(function(a, P){ return Math.min(a, P.vals.length || 1); }, Infinity)) : 1;
+  // Bins for the search: narrow where the curves change fastest (the start of
+  // association and of dissociation) and wider later, about 75 per phase and
+  // never straddling the wash-out, so averaging within a bin does not bend
+  // the curve and bias fast rates.
+  var ranges = (function(){
+    var out = [], ta = state.ta, edges = [];
+    var phase = function(t0, t1){
+      var n = 75, gam = 4;
+      for (var u = 0; u < n; u++) edges.push(t0 + (t1 - t0) * (Math.exp(gam * u / n) - 1) / (Math.exp(gam) - 1));
+    };
+    var tEnd = tsd[tsd.length - 1];
+    phase(0, Math.min(ta, tEnd)); if (tEnd > ta) phase(ta, tEnd);
+    edges.push(tEnd + 1e-9);
+    var k = 0;
+    for (var e = 0; e < edges.length - 1; e++){
+      var a = k;
+      while (k < tsd.length && tsd[k] < edges[e + 1] && !(tsd[k] > ta && edges[e] < ta && tsd[a] <= ta)) k++;
+      if (k > a) out.push([a, k]);
+    }
+    if (k < tsd.length) out.push([k, tsd.length]);
+    return out;
+  })();
+  var nb = ranges.length, per = tsd.length / nb, full = [];
+  var fixR = !state.kinR, local = !!state.kinLocal;
+  var bin = function(ys, Lm, set){
+    for (var b = 0; b < nb; b++){
+      var a = ranges[b][0], z = ranges[b][1], st = 0, sy = 0;
+      for (var k = a; k < z; k++){ st += tsd[k]; sy += ys[k]; }
+      set.T.push(st / (z - a)); set.LM.push(Lm); set.Y.push(sy / (z - a)); if (set.W) set.W.push(z - a);
+    }
+  };
+  // one data set per replicate (the r-th trace at every concentration), one
+  // per concentration (its replicates averaged), and the mean of everything.
+  // Every concentration has the same replicates and shares the model, so the
+  // global optimum is the same for the mean as for all traces.
+  var sets = [], curves = [], mean = { T: [], LM: [], Y: [], W: [] };
+  for (var r = 0; r < nrep; r++) sets.push({ T: [], LM: [], Y: [] });
+  K.pts.forEach(function(P, q){
+    var Lm = P.Lt * M, avg = new Array(tsd.length).fill(0);
+    for (var r = 0; r < nrep; r++){
+      var ys = noisy ? kinRep(K.idx, q, r, P, tsd) : tsd.map(function(t){ return P.f(t); });
+      var cv = { T: [], LM: [], Y: [], W: [], q: q, r: r, Lt: P.Lt, tr: full.length };
+      full.push({ Lm: Lm, ys: ys, q: q, r: r });
+      bin(ys, Lm, sets[r]);
+      // every replicate trace is also its own curve, for the local fits
+      bin(ys, Lm, cv);
+      curves.push(cv);
+      for (var k0 = 0; k0 < ys.length; k0++) avg[k0] += ys[k0] / nrep;
+    }
+    bin(avg, Lm, mean);
+  });
+  // the asymptotic errors of a fit to some traces: s²(JᵀJ)⁻¹, with residuals
+  // over every point and JᵀJ over the binned times weighted by the points each
+  // bin holds (the slopes barely change within a bin)
+  var fitErr = function(kon, koff, R, traces, bins, freeR, mult){
+    var p = freeR ? 3 : 2, A = [], e2 = 0, n2 = 0, j, l, i;
+    for (j = 0; j < p; j++){ A.push([]); for (l = 0; l < p; l++) A[j].push(0); }
+    traces.forEach(function(Fu){ Fu.ys.forEach(function(y, k){ var d = y - kinModelAt(kon, koff, R, Fu.Lm, tsd[k]); e2 += d * d; n2++; }); });
+    var h0 = kon * 1e-4, h1 = koff * 1e-4, g = [0, 0, 0];
+    for (i = 0; i < bins.T.length; i++){
+      var t = bins.T[i], Lm = bins.LM[i], w = bins.W[i] * (mult || nrep);
+      g[0] = (kinModelAt(kon + h0, koff, R, Lm, t) - kinModelAt(kon - h0, koff, R, Lm, t)) / (2 * h0);
+      g[1] = (kinModelAt(kon, koff + h1, R, Lm, t) - kinModelAt(kon, koff - h1, R, Lm, t)) / (2 * h1);
+      g[2] = kinModelAt(kon, koff, 1, Lm, t);
+      for (j = 0; j < p; j++) for (l = 0; l < p; l++) A[j][l] += w * g[j] * g[l];
+    }
+    var out = { kon: kon, koff: koff, R: R, kd: koff / kon / M, seOn: null, seOff: null, seR: null, seKd: null, ssr: e2, n: n2, rmse: Math.sqrt(e2 / Math.max(1, n2)) };
+    var C = n2 > p ? inv2(A) : null;
+    // how strongly kon and koff trade off in the fit (like Biacore's U-value)
+    if (C && C[0][0] > 0 && C[1][1] > 0) out.corr = C[0][1] / Math.sqrt(C[0][0] * C[1][1]);
+    var nc = traces.length;
+    if (false && C && nc > p){   // (sandwich estimate, kept for reference; the jackknife below serves the checks)
+      // Several traces: a cluster-robust (sandwich) covariance with each
+      // trace as a cluster. Each trace's error is shared by all its points
+      // (a replicate varies as a whole, as on a real surface), so its points
+      // are not independent and s²(JᵀJ)⁻¹ would claim ~100× too much
+      // precision. Cov = (JᵀJ)⁻¹ [Σ_traces g gᵀ] (JᵀJ)⁻¹ · c/(c − 1), where g
+      // is a trace's sum of slope × residual.
+      var Mx = [], gc = [0, 0, 0], a, z, b, k;
+      for (j = 0; j < p; j++){ Mx.push([]); for (l = 0; l < p; l++) Mx[j].push(0); }
+      traces.forEach(function(Fu){
+        gc[0] = gc[1] = gc[2] = 0;
+        for (b = 0; b < ranges.length; b++){
+          a = ranges[b][0]; z = ranges[b][1];
+          var st = 0, rs = 0;
+          for (k = a; k < z; k++){ st += tsd[k]; rs += Fu.ys[k] - kinModelAt(kon, koff, R, Fu.Lm, tsd[k]); }
+          var tm = st / (z - a);
+          gc[0] += rs * (kinModelAt(kon + h0, koff, R, Fu.Lm, tm) - kinModelAt(kon - h0, koff, R, Fu.Lm, tm)) / (2 * h0);
+          gc[1] += rs * (kinModelAt(kon, koff + h1, R, Fu.Lm, tm) - kinModelAt(kon, koff - h1, R, Fu.Lm, tm)) / (2 * h1);
+          gc[2] += rs * kinModelAt(kon, koff, 1, Fu.Lm, tm);
+        }
+        for (j = 0; j < p; j++) for (l = 0; l < p; l++) Mx[j][l] += gc[j] * gc[l];
+      });
+      var CM = [];
+      for (j = 0; j < p; j++){ CM.push([]); for (l = 0; l < p; l++){ var v0 = 0; for (var q = 0; q < p; q++) v0 += C[j][q] * Mx[q][l]; CM[j].push(v0); } }
+      var CR = [];
+      for (j = 0; j < p; j++){ CR.push([]); for (l = 0; l < p; l++){ var v1 = 0; for (var q2 = 0; q2 < p; q2++) v1 += CM[j][q2] * C[q2][l]; CR[j].push(v1 * nc / (nc - 1)); } }
+      C = CR;
+      out.df = nc - p;
+    } else if (C){
+      // one trace (a local fit): its own Rmax absorbs the trace's error, so
+      // what remains is point-to-point noise and s²(JᵀJ)⁻¹ applies
+      var s2 = e2 / (n2 - p);
+      for (j = 0; j < p; j++) for (l = 0; l < p; l++) C[j][l] *= s2;
+    }
+    if (C){
+      out.seOn = seAt(C, 0); out.seOff = seAt(C, 1); out.seR = freeR ? seAt(C, 2) : null;
+      if (out.seOn && out.seOff){
+        var v = Math.pow(out.seOn / kon, 2) + Math.pow(out.seOff / koff, 2) - 2 * C[0][1] / (kon * koff);
+        out.seKd = v > 0 ? out.kd * Math.sqrt(v) : null;
+      }
+    }
+    return out;
+  };
+  // the global fit: one kon, koff for the ligand; Rmax fitted or held at 1
+  var F = kinSearch(mean.T, mean.LM, mean.Y, null, fixR);
+  // errors for a fit with an Rmax per trace: with each trace's size taken up
+  // by its own Rmax, what is left is point-to-point noise, so the ordinary
+  // s²(JᵀJ)⁻¹ applies, over kon, koff and every trace's Rmax
+  var errLR = function(kon, koff, Rs, cvs){
+    var nc = cvs.length, p = 2 + nc, A = [], e2 = 0, n2 = 0, j, l;
+    for (j = 0; j < p; j++){ A.push(new Array(p).fill(0)); }
+    var h0 = kon * 1e-4, h1 = koff * 1e-4;
+    cvs.forEach(function(cv, c){
+      var R = Rs[c], Fu = full[cv.tr];
+      Fu.ys.forEach(function(y, k){ var d = y - kinModelAt(kon, koff, R, Fu.Lm, tsd[k]); e2 += d * d; n2++; });
+      for (var i = 0; i < cv.T.length; i++){
+        var t = cv.T[i], Lm = cv.LM[i], w = cv.W[i];
+        var g0 = R * (kinModelAt(kon + h0, koff, 1, Lm, t) - kinModelAt(kon - h0, koff, 1, Lm, t)) / (2 * h0);
+        var g1 = R * (kinModelAt(kon, koff + h1, 1, Lm, t) - kinModelAt(kon, koff - h1, 1, Lm, t)) / (2 * h1);
+        var g2 = kinModelAt(kon, koff, 1, Lm, t);
+        A[0][0] += w * g0 * g0; A[0][1] += w * g0 * g1; A[1][1] += w * g1 * g1;
+        A[0][2 + c] += w * g0 * g2; A[1][2 + c] += w * g1 * g2; A[2 + c][2 + c] += w * g2 * g2;
+      }
+    });
+    for (j = 0; j < p; j++) for (l = 0; l < j; l++) A[j][l] = A[l][j];
+    // the average Rmax leaves out negative values, which only tiny, noisy
+    // traces give and which have no physical meaning
+    var pos = Rs.filter(function(x){ return x > 0; });
+    if (!pos.length) pos = Rs;
+    var out = { kon: kon, koff: koff, R: pos.reduce(function(a, x){ return a + x; }, 0) / pos.length, Rs: Rs, nPos: pos.length, kd: koff / kon / M,
+                seOn: null, seOff: null, seR: null, seKd: null, ssr: e2, n: n2, rmse: Math.sqrt(e2 / Math.max(1, n2)), rloc: true };
+    var C = n2 > p ? inv2(A) : null;
+    // how strongly kon and koff trade off in the fit (like Biacore's U-value)
+    if (C && C[0][0] > 0 && C[1][1] > 0) out.corr = C[0][1] / Math.sqrt(C[0][0] * C[1][1]);
+    if (C){
+      var s2 = e2 / (n2 - p);
+      out.seOn = Math.sqrt(C[0][0] * s2); out.seOff = Math.sqrt(C[1][1] * s2);
+      var v = (C[0][0] / (kon * kon) + C[1][1] / (koff * koff) - 2 * C[0][1] / (kon * koff)) * s2;
+      out.seKd = v > 0 ? out.kd * Math.sqrt(v) : null;
+      out.seRs = Rs.map(function(R, c){ var v2 = C[2 + c][2 + c] * s2; return v2 > 0 ? Math.sqrt(v2) : null; });
+      var mR = out.R, np = pos.length;
+      out.seR = np > 1 ? Math.sqrt(pos.reduce(function(a, x){ return a + (x - mR) * (x - mR); }, 0) / (np - 1)) : null;   // spread of the Rmax values
+    }
+    return out;
+  };
+  var rloc = !!state.kinRloc && !fixR && !local;
+  var G = rloc ? errLR.apply(null, (function(){ var FL = kinSearchLR(curves, F); return [FL.kon, FL.koff, FL.Rs, curves]; })())
+    : fitErr(F.kon, F.koff, F.R, full, mean, !fixR);
+  // Errors with each curve counted as one observation. A curve's Noise SD
+  // offset is shared by all its points, so per-point errors would treat one
+  // draw as thousands and overstate the precision ~100×. Leaving out one curve
+  // at a time and refitting (a jackknife over curves) makes the number of
+  // curves, not of points, set the error: var = (n − 1)/n · Σ(θᵢ − θ̄)².
+  var jkCurves = function(cvs){
+    var jk = cvs.map(function(cv, c){
+      var S = { T: [], LM: [], Y: [] };
+      // every third bin is plenty to place each refit, and three times quicker
+      cvs.forEach(function(o, i){ if (i === c) return; for (var b = 1; b < o.T.length; b += 3){ S.T.push(o.T[b]); S.LM.push(o.LM[b]); S.Y.push(o.Y[b]); } });
+      var J = kinSearch(S.T, S.LM, S.Y, F, fixR, 0.25, 5);
+      return { kon: J.kon, koff: J.koff, R: J.R, kd: J.koff / J.kon / M };
+    });
+    var jse = function(k){
+      var v = jk.map(function(e){ return e[k]; }), m = v.reduce(function(a, x){ return a + x; }, 0) / v.length;
+      return Math.sqrt((v.length - 1) / v.length * v.reduce(function(a, x){ return a + (x - m) * (x - m); }, 0));
+    };
+    return { seOn: jse('kon'), seOff: jse('koff'), seKd: jse('kd'), seR: fixR ? null : jse('R'), df: cvs.length - 1 };
+  };
+  // With one Rmax shared by every curve, each curve's offset stays in the
+  // residuals, so the per-curve error is the one shown. (With an Rmax per
+  // curve the offsets are absorbed and what is left is independent detector
+  // noise, so the ordinary per-point error is right there.)
+  if (!rloc && curves.length > 3 && noisy){
+    G.jk = jkCurves(curves);
+    G.pointSe = { seOn: G.seOn, seOff: G.seOff, seKd: G.seKd, seR: G.seR };
+    G.seOn = G.jk.seOn; G.seOff = G.jk.seOff; G.seKd = G.jk.seKd; G.seR = G.jk.seR; G.perCurve = true;
+  }
+  // local fits: every replicate trace at every concentration on its own,
+  // always with its own Rmax
+  var locals = null;
+  if (local){
+    locals = curves.map(function(cv){
+      var Lf = kinSearch(cv.T, cv.LM, cv.Y, F, false);
+      var e = fitErr(Lf.kon, Lf.koff, Lf.R, [full[cv.tr]], cv, true, 1);
+      e.Lt = cv.Lt; e.q = cv.q; e.r = cv.r;
+      // a curve too small to define its rates: errors as large as the values
+      e.nd = !(e.seOn > 0 && e.seOn < e.kon && e.seOff > 0 && e.seOff < e.koff);
+      return e;
+    });
+  }
+  // replicate series: each replicate set fitted globally on its own
+  var series = null, repl = null;
+  if (nrep > 1){
+    series = sets.map(function(S, r){
+      if (rloc){
+        var mine = curves.filter(function(cv){ return cv.r === r; }), SL = kinSearchLR(mine, F), eL = errLR(SL.kon, SL.koff, SL.Rs, mine);
+        eL.r = r; return eL;
+      }
+      var Sf = kinSearch(S.T, S.LM, S.Y, F, fixR);
+      var e = fitErr(Sf.kon, Sf.koff, Sf.R, full.filter(function(Fu, i){ return i % nrep === r; }), { T: S.T, LM: S.LM, W: ranges.map(function(r){ return (r[1] - r[0]) / nrep; }) }, !fixR);
+      // the same per-curve error for each replicate series
+      var mineC = curves.filter(function(cv){ return cv.r === r; });
+      if (noisy && mineC.length > 3){ var Jr = jkCurves(mineC); e.seOn = Jr.seOn; e.seOff = Jr.seOff; e.seKd = Jr.seKd; e.seR = Jr.seR; e.perCurve = true; }
+      e.r = r;
+      return e;
+    });
+    var ms = function(vals){
+      var m = vals.reduce(function(a, x){ return a + x; }, 0) / vals.length;
+      return { m: m, sd: Math.sqrt(vals.reduce(function(a, x){ return a + (x - m) * (x - m); }, 0) / (vals.length - 1)) };
+    };
+    repl = { n: nrep, kon: ms(series.map(function(e){ return e.kon; })), koff: ms(series.map(function(e){ return e.koff; })),
+             kd: ms(series.map(function(e){ return e.kd; })) };
+  }
+  var res = { corr: G.corr, rloc: rloc, jk: G.jk, df: G.jk ? G.jk.df : G.df, idx: K.idx, fixR: fixR, local: local, locals: locals, series: series, repl: repl, nrep: nrep, global: G,
+              kon: G.kon, koff: G.koff, R: G.R, kd: G.kd, seOn: G.seOn, seOff: G.seOff, seR: G.seR, seKd: G.seKd, rmse: G.rmse };
+  if (locals){
+    // with local fits the ligand's values are the mean ± SD over its curves,
+    // and the RMSE is over every point against each curve's own fit
+    var good = locals.filter(function(e){ return !e.nd; });
+    if (!good.length) good = locals;
+    res.nGood = good.length;
+    var mm = function(key){
+      var v = good.map(function(e){ return e[key]; }), m = v.reduce(function(a, x){ return a + x; }, 0) / v.length;
+      return { m: m, sd: v.length > 1 ? Math.sqrt(v.reduce(function(a, x){ return a + (x - m) * (x - m); }, 0) / (v.length - 1)) : null };
+    };
+    var a1 = mm('kon'), a2 = mm('koff'), a3 = mm('kd'), a4 = mm('R');
+    var ssr = locals.reduce(function(a, e){ return a + e.ssr; }, 0), nn = locals.reduce(function(a, e){ return a + e.n; }, 0);
+    res.kon = a1.m; res.seOn = a1.sd; res.koff = a2.m; res.seOff = a2.sd; res.kd = a3.m; res.seKd = a3.sd; res.R = a4.m; res.seR = a4.sd;
+    res.rmse = Math.sqrt(ssr / Math.max(1, nn));
+  }
+  return res;
+}
+function kinFits(){
+  if (!surfOn() || !state.fitKin || !cache) return [];
+  if (kfCache && kfCache.c === cache) return kfCache.f;
+  var f = kinData().map(kinFitOne);
+  kfCache = { c: cache, f: f };
+  return f;
+}
+function kinFitOf(idx){ return kinFits().filter(function(f){ return f.idx === idx; })[0]; }
+
+// One trace per replicate. Noise SD is the replicate-to-replicate variation in
+// the response: each replicate's trace is the true curve scaled so it ends the
+// association at that replicate's own equilibrium read (the same value plotted
+// on the equilibrium curve). Detector SD, if set, adds independent noise to
+// every 10 Hz point on top of that.
+function kinRep(idx, q, r, P, ts){
+  var fa = P.f(state.ta), yr = P.vals && P.vals[r] !== undefined ? P.vals[r] : fa;
+  var dsd = Math.max(0, num(state.dsd, 0));
+  var rng = dsd > 0 ? mulberry32(((seeds[idx] ^ 0x5bd1e995) + 7919 * (q + 1) + 104729 * (r + 1)) >>> 0) : null;
+  var scale = fa > 1e-9 ? yr / fa : 1, off = fa > 1e-9 ? 0 : yr - fa;
+  return ts.map(function(t){
+    var v = P.f(t) * scale + (t > 0 ? off : 0);
+    return rng ? v + gauss(rng) * dsd : v;
+  });
+}
 
 // the series is the same one the equilibrium plot titrates
 function kinData(){
   if (!cache) return [];
   return cache.groups.map(function(g){
     var L = g.L, pt = ptOf(L);
-    var pts = g.sim.pts.map(function(p){ return kinPoint(pt, p.x, L.kd, L.kon); }).reverse();  // high -> low
+    var pts = g.sim.pts.map(function(p){ var P = kinPoint(pt, p.x, L.kd, L.kon); P.vals = p.vals || []; return P; }).reverse();  // high -> low
     return { idx: g.idx, name: g.name, L: L, pt: pt, pts: pts };
   });
 }
@@ -2376,12 +2864,13 @@ function applyLayout(){
     if (about.parentNode !== side2) side2.appendChild(about);
     colR.hidden = false;
   } else if (dpn.parentNode === side2){
-    accs.insertBefore(dpn, accs.firstChild);
+    accs.insertBefore(dpn, accs.querySelector('.notes'));
     var notesBox = accs.querySelector('.notes');
     notesBox.insertBefore(about, notesBox.firstChild);
   }
   stage.classList.toggle('notes-beside', notesBeside);
   document.getElementById('kinAcc').hidden = !state.kin;
+  document.getElementById('kfAcc').hidden = !(surfOn() && state.fitKin);
   document.getElementById('kinChart').hidden = !state.kin;
   document.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === state.tab)); });
   document.querySelectorAll('[data-lay]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lay') === lay)); });
@@ -2438,17 +2927,54 @@ function drawKin(){
   s += '<text x="' + (m.l + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" class="alab">time (' + (unitMin ? 'm' : 's') + ')</text>';
   s += '<text transform="translate(15 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" class="alab">fraction of protein bound</text>';
 
-  var N = 240, ts = [];
-  for (var j = 0; j <= N; j++) ts.push(t1 * j / N);
-  // a sample exactly at the switch, so the peak of every curve is drawn sharp
-  if (diss){ ts.push(ta); ts.sort(function(a, b){ return a - b; }); }
-  // C under B under A, lowest concentration at the back of each ligand
+  var ts = kinTimes(), sdk = Math.max(0, num(state.sd, 0)), dsdk = Math.max(0, num(state.dsd, 0));
+  var tsd = dsdk > 0 ? kinDataTimes() : ts;
+  // C under B under A, lowest concentration at the back of each ligand: the
+  // replicate traces first, faint, and the true curve as a fine line over them
   kinCache.slice().reverse().forEach(function(g){
     var n = g.pts.length;
     for (var q = n - 1; q >= 0; q--){
-      var P = g.pts[q];
+      var P = g.pts[q], c = shade(g.idx, q, n), nrep = (sdk > 0 || dsdk > 0) && state.kshow.rep ? P.vals.length : 0;
+      for (var r = 0; r < nrep; r++){
+        // with detector noise, 10 Hz is many points to a pixel, so each pixel
+        // column is drawn as the span its points cover (min to max), which
+        // looks the same as drawing every point and keeps the plot quick
+        var ys = kinRep(g.idx, q, r, P, tsd), cols = Math.max(1, Math.round(iw)), dn = '', b, last = -1;
+        var clampY = function(v){ return y(Math.max(Y0, Math.min(Y1, v))).toFixed(1); };
+        if (tsd.length <= 2 * cols){
+          dn = tsd.map(function(t, k){ return (k ? 'L' : 'M') + x(t).toFixed(1) + ' ' + clampY(ys[k]); }).join('');
+        } else {
+          var mins = [], maxs = [];
+          for (var k = 0; k < tsd.length; k++){
+            b = Math.min(cols - 1, Math.floor(tsd[k] / t1 * cols));
+            if (mins[b] === undefined || ys[k] < mins[b]) mins[b] = ys[k];
+            if (maxs[b] === undefined || ys[k] > maxs[b]) maxs[b] = ys[k];
+          }
+          for (b = 0; b < cols; b++){
+            if (mins[b] === undefined) continue;
+            var px = (m.l + (b + 0.5) / cols * iw).toFixed(1);
+            dn += (last < 0 ? 'M' : 'L') + px + ' ' + clampY(mins[b]) + 'L' + px + ' ' + clampY(maxs[b]);
+            last = b;
+          }
+        }
+        s += '<path d="' + dn + '" fill="none" stroke="' + c + '" stroke-width="' + KW.rep + '" stroke-linejoin="round" opacity="' + (dsdk > 0 ? KW.repOpD : KW.repOp) + '"/>';
+      }
       var d = ts.map(function(t, k){ return (k ? 'L' : 'M') + x(t).toFixed(1) + ' ' + y(P.f(t)).toFixed(1); }).join('');
-      s += '<path d="' + d + '" fill="none" stroke="' + shade(g.idx, q, n) + '" stroke-width="2" stroke-linejoin="round"/>';
+      var KF = diss ? kinFitOf(g.idx) : null;
+      // surface-bound: the global kinetic fit as a solid line, the true curve dashed
+      // the true kinetics as a solid line in the concentration's colour; with
+      // a surface fit, the fitted curve dashed over it
+      if (state.kshow.tru) s += '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + KW.tru + '" stroke-linejoin="round"/>';
+      if (KF && state.kshow.fit){
+        var Lm = P.Lt * toM();
+        // local fits: one dashed curve per replicate trace at this concentration
+        (KF.locals ? KF.locals.filter(function(e){ return e.q === q; })
+          : KF.rloc ? KF.global.Rs.slice(q * KF.nrep, (q + 1) * KF.nrep).map(function(R){ return { kon: KF.global.kon, koff: KF.global.koff, R: R }; })
+          : [KF.global]).forEach(function(FP){
+          var df = ts.map(function(t, k){ return (k ? 'L' : 'M') + x(t).toFixed(1) + ' ' + y(Math.max(Y0, Math.min(Y1, kinModelAt(FP.kon, FP.koff, FP.R, Lm, t)))).toFixed(1); }).join('');
+          s += '<path d="' + df + '" fill="none" stroke="var(--ink)" stroke-width="' + KW.fit + '" stroke-linejoin="round" stroke-dasharray="' + KW.dash + '" opacity="' + KW.fitOp + '"/>';
+        });
+      }
     }
   });
   // One dotted line per ligand at t_eq (95%), when every concentration has
@@ -2466,6 +2992,14 @@ function drawKin(){
            '" fill="' + (filled ? gc : 'var(--surface)') + '" stroke="' + gc + '" stroke-width="1.5"/>';
     };
     if (slow > 0 && slow <= ta) mark(slow, false);
+    // a fitted global Rmax: dotted line at its value, hollow triangle on the y axis
+    var KR = diss && state.kshow.fit ? kinFitOf(g.idx) : null;
+    if (KR && !KR.locals && !KR.rloc && !KR.fixR && isFinite(KR.R)){
+      var ry = y(KR.R), w2 = 5;
+      s += '<line x1="' + (m.l - 2) + '" x2="' + (m.l + iw) + '" y1="' + ry.toFixed(1) + '" y2="' + ry.toFixed(1) + '" stroke="' + gc + '" stroke-width="1.2" stroke-dasharray="1 4" opacity=".8"/>';
+      s += '<polygon points="' + (m.l - 11) + ',' + (ry - w2) + ' ' + (m.l - 11) + ',' + (ry + w2) + ' ' + (m.l - 3) + ',' + ry +
+           '" fill="var(--surface)" stroke="' + gc + '" stroke-width="1.5"/>';
+    }
     if (diss){
       var th = Math.LN2 / g.L.koff;
       if (th > 0 && ta + th <= t1) mark(ta + th, true);
@@ -2483,7 +3017,20 @@ function drawKin(){
     var n = g.pts.length, ramp = '';
     for (var q = 0; q < Math.min(n, 8); q++) ramp += '<i style="background:' + shade(g.idx, Math.round(q * (n - 1) / Math.max(1, Math.min(n, 8) - 1)), n) + '"></i>';
     return '<span class="kk"><span class="ramp">' + ramp + '</span><b>' + esc(g.name) + '</b></span>';
-  }).join('') + (kinCache.length ? '<span class="knote">darkest = highest [L]<sub>T</sub> · △ t<sub>eq</sub> (95%, all concentrations)' + (diss ? ' · ▲ t½ after wash-out' : '') + ' · true kinetics, no noise' + (diss ? ' · surface: no depletion' : '') + '</span>' : '<span>Switch on a ligand to simulate its association.</span>');
+  }).join('') + (kinCache.length ? (function(){
+    var sdOn = Math.max(0, num(state.sd, 0)) > 0, dOn = Math.max(0, num(state.dsd, 0)) > 0, swc = 'var(--ink-2)';
+    var hz = sig(Math.min(KIN_HZ, KIN_MAXPTS / Math.max(state.ta + (diss ? state.td : 0), 1e-9)), 2);
+    // each line style is also a switch: tick to show it on the plot
+    var tog = function(k, on, ok, sw, txt, why){
+      return '<label class="kk ktog' + (ok ? '' : ' off') + '"' + (ok ? '' : ' title="' + why + '"') + '><input type="checkbox" data-ks="' + k + '"' +
+        (on && ok ? ' checked' : '') + (ok ? '' : ' disabled') + '>' + sw + '<span>' + txt + '</span></label>';
+    };
+    return '<span class="kshow">' +
+      tog('tru', state.kshow.tru, true, kSwatch(KW.tru, swc), 'true kinetics') +
+      tog('rep', state.kshow.rep, sdOn || dOn, kSwatch(KW.rep, swc, dOn ? KW.repOpD : KW.repOp), 'replicates' + (dOn ? ' (with detector noise)' : ''), 'No noise: set Noise SD or Detector SD to simulate replicates') +
+      tog('fit', state.kshow.fit, diss && state.fitKin, kSwatch(KW.fit, 'var(--ink)', KW.fitOp, KW.dash), state.kinLocal ? 'local 1:1 fits' : 'global 1:1 fit' + (state.kinR ? ' (▷ R<sub>max</sub>)' : ''), diss ? 'Tick Kinetic 1:1 under Models to fit' : 'The kinetic fit is for surface-bound experiments: tick Dissociation') +
+      '</span><span class="knote">darker = higher [L]<sub>T</sub> · △ t<sub>eq</sub> 95%' + (diss ? ' · ▲ t½' : '') + '</span>';
+  })() : '<span>Switch on a ligand to simulate its association.</span>');
 }
 
 function bindKinHover(){
@@ -2616,9 +3163,9 @@ function eqNotes(){
       return x.tag + ' reaches only ' + pct(x.top) + ' bound at ' + fmt(x.hi, 3) + ' ' + u +
         '. [L]<sub>max</sub> needs to be at least ' + fmt(x.hiNeed, 2) + ' ' + u + ' (90% bound)' + span(x, lo, x.hiNeed, true); }).join('. ') +
     (freeB || freeN
-      ? '. Without the plateau, ' + (freeB && freeN ? 'B<sub>max</sub> and <em>n</em> trade' : freeB ? 'B<sub>max</sub> trades' : '<em>n</em> trades') +
+      ? '. Without the plateau, ' + (freeB && freeN ? 'R<sub>max</sub> and <em>n</em> trade' : freeB ? 'R<sub>max</sub> trades' : '<em>n</em> trades') +
         ' off against K<sub>d</sub>, and the fitted K<sub>d</sub> is poorly defined.'
-      : '. With B<sub>max</sub> fixed at 1 the fit still returns a K<sub>d</sub>, but nothing confirms the plateau: if the assumed B<sub>max</sub> is off, the K<sub>d</sub> is biased and the data cannot show it.'));
+      : '. With R<sub>max</sub> fixed at 1 the fit still returns a K<sub>d</sub>, but nothing confirms the plateau: if the assumed R<sub>max</sub> is off, the K<sub>d</sub> is biased and the data cannot show it.'));
   // with [P]T above Kd the floor is set by depletion; the [P]T note covers it
   var bot = D.filter(function(x){ return x.bot > 0.1 + 1e-6 && x.pt <= x.kd; });
   if (bot.length) notes.push('<b>The lowest concentration is too high.</b> ' + bot.map(function(x){
@@ -2657,7 +3204,7 @@ function eqNotes(){
   var extra = [];
   if (state.fitSpecific && state.fitHill) extra.push('<em>n</em> = 1');
   if (state.fitQuadratic && state.fitPt) extra.push('[P]<sub>T</sub>');
-  if ((state.fitSpecific && state.bmaxSpec) || (state.fitQuadratic && state.bmaxQuad)) extra.push('B<sub>max</sub>, if the plateau is known');
+  if ((state.fitSpecific && state.bmaxSpec) || (state.fitQuadratic && state.bmaxQuad)) extra.push('R<sub>max</sub>, if the plateau is known');
   // free parameters in a fit, and how closely its RMSE can match the noise SD:
   // an RMSE estimates the SD to about 1/sqrt(2(N - p))
   var nPar = function(f){ return 1 + (f.fittedN ? 1 : 0) + (f.fittedB ? 1 : 0) + (f.fittedPt ? 1 : 0); };
@@ -2797,24 +3344,61 @@ function renderDesignNotes(){
   var eq = eqNotes();
   if (!eq.length){ panel.hidden = true; host.innerHTML = ''; return; }
   panel.hidden = false;
-  var block = function(title, list){
-    return '<div class="rc-notes dcol"><h4>' + title + '</h4>' + list.map(function(n){ return '<p>' + n + '</p>'; }).join('') + '</div>';
-  };
   // the closed accordion still says whether anything needs attention
-  var problem = /^<b>(The highest|The lowest concentration is too|The protein concentration|Ligand depletion|Few points|The noise is|Specific Binding RMSE|Overfitting|Hill model RMSE|Quadratic 1:1 RMSE|The curve is not|The steady-state curve has not|Not every point|Depletion shapes|Too little dissociation|Kinetics too fast|Association is too short)/;
+  var problem = /^<b>(The highest|The lowest concentration is too|The protein concentration|Ligand depletion|Few points|The noise is|Specific Binding RMSE|Overfitting|Hill model RMSE|Quadratic 1:1 RMSE|The curve is not|The steady-state curve has not|Not every point|Depletion shapes|Too little dissociation|Kinetics too fast|The kinetic fit misses|Replicate fits vary|Association is too short|k<sub>on<\/sub> and k<sub>off<\/sub> are not)/;
   var count = function(list){ return list.filter(function(t){ return problem.test(t); }).length; };
   var kd = surfOn() ? kinData() : [];
   var kn = kd.length ? kinNotes(kd, count(eq) > 0) : [];
+  // Three ways to lay the notes out (a preview switch while choosing):
+  // flat paragraphs under a heading per fit; one accordion per fit; or one
+  // accordion per note, its heading as the summary
+  var mode = 'both';
+  var mark = function(t){ return '<i class="dmark ' + (problem.test(t) ? 'bad' : 'ok') + '"></i>'; };
+  var split = function(t){
+    var m = t.match(/^<b>([\s\S]*?)<\/b>([\s\S]*)$/);
+    if (!m) return { h: t, b: '' };
+    // a heading that is its own sentence comes off the body; one that runs on
+    // into the sentence stays in it
+    return /\.\s*$/.test(m[1]) ? { h: m[1], b: m[2].replace(/^\s+/, '') } : { h: m[1], b: t };
+  };
+  var key = function(k){ return ' data-k="' + esc(k.replace(/<[^>]+>/g, '')) + '"' + (dOpen[mode + k.replace(/<[^>]+>/g, '')] ? ' open' : ''); };
+  var block = function(title, list){
+    var k = count(list);
+    var each = function(n){
+      var o = split(n);
+      return '<details class="dnote"' + key(o.h) + '><summary>' + mark(n) + '<span>' + o.h + '</span></summary><p>' + o.b + '</p></details>';
+    };
+    if (mode === 'both'){
+      return '<details class="dacc"' + key(title) + '><summary><h4>' + title + '</h4><span class="dcount ' + (k ? 'bad' : 'ok') + '">' +
+        (k ? k + (k === 1 ? ' issue' : ' issues') : 'OK') + '</span></summary><div class="rc-notes dnotes">' + list.map(each).join('') + '</div></details>';
+    }
+    if (mode === 'fit'){
+      return '<details class="dacc"' + key(title) + '><summary><h4>' + title + '</h4><span class="dcount ' + (k ? 'bad' : 'ok') + '">' +
+        (k ? k + (k === 1 ? ' issue' : ' issues') : 'OK') + '</span></summary><div class="rc-notes">' +
+        list.map(function(n){ return '<p>' + n + '</p>'; }).join('') + '</div></details>';
+    }
+    if (mode === 'note') return '<div class="rc-notes dcol"><h4>' + title + '</h4>' + list.map(function(n){
+        var o = split(n);
+        return '<details class="dnote"' + key(o.h) + '><summary>' + mark(n) + '<span>' + o.h + '</span></summary><p>' + o.b + '</p></details>';
+      }).join('') + '</div>';
+    return '<div class="rc-notes dcol"><h4>' + title + '</h4>' + list.map(function(n){ return '<p>' + n + '</p>'; }).join('') + '</div>';
+  };
   host.innerHTML = block('Equilibrium fit (steady state)', eq) +
     (surfOn() && kn.length ? block('Kinetic fit (rate constants)', kn) : '');
   var n = count(eq.concat(kn));
   // surface-bound: the kinetics and the steady state are two separate fits,
   // so each gets its own verdict
-  var verdict = function(label, k){
-    return '<span class="' + (k ? 'bad' : 'ok') + '">' + label + ': ' + (k ? k + (k === 1 ? ' issue' : ' issues') : 'OK') + '</span>';
-  };
-  if (surfOn()) document.getElementById('designSub').innerHTML =
-    verdict('Equilibrium fit', count(eq)) + ' · ' + verdict('Kinetic fit', count(kn));
+  // "2 equilibrium issues and 1 kinetic issue to review"; a fit with none
+  // is left out of the sentence
+  var part = function(k, label){ return k ? '<span class="bad">' + k + ' ' + label + (k === 1 ? ' issue' : ' issues') + '</span>' : ''; };
+  // surface-bound experiments are fitted for their kinetics first, so the
+  // kinetic verdict leads and a clean one is said outright
+  var ke = count(kn), ee = count(eq);
+  if (surfOn()) document.getElementById('designSub').innerHTML = !n
+    ? '<span class="ok">No kinetic or equilibrium issues</span> · the design looks sound'
+    : ke && ee ? part(ke, 'kinetic') + ', ' + part(ee, 'equilibrium') + ' to review'
+    : ke ? part(ke, 'kinetic') + ' to review, <span class="ok">no equilibrium issues</span>'
+    : '<span class="ok">No kinetic issues</span>, ' + part(ee, 'equilibrium') + ' to review';
   else document.getElementById('designSub').innerHTML = n
     ? '<span class="bad">' + n + (n === 1 ? ' issue' : ' issues') + '</span> to review'
     : '<span class="ok">No issues</span> · the design looks sound';
@@ -2825,6 +3409,15 @@ function renderDesignNotes(){
   lastIssues = n;
 }
 var lastIssues = 0;
+// which design-note accordions are open, kept across redraws
+var dOpen = {};
+(function(){
+  var host = document.getElementById('designNotes');
+  host.addEventListener('toggle', function(ev){
+    var d = ev.target;
+    if (d.matches && d.matches('details[data-k]')) dOpen['both' + d.getAttribute('data-k')] = d.open;
+  }, true);
+})();
 
 // The kinetic design notes for every ligand together:
 // each point is made once, naming the ligands it applies to.
@@ -2841,8 +3434,6 @@ function kinNotes(kd, eqTrouble){
   // a ligand named where something needs fixing carries its colour
   var tag = function(x){ return ligTag(x.K.idx, x.K.name); };
   var pc = function(v){ var p = 100 * v; return (p >= 99.95 ? '100' : p < 10 ? p.toFixed(1) : p.toFixed(0)) + '%'; };
-  // only worth saying when the equilibrium fit has a problem
-  if (eqTrouble) notes.push('<b>Equilibrium is not needed for a kinetic fit.</b> Fitting the association and dissociation curves together gives k<sub>on</sub> and k<sub>off</sub>, and K<sub>d</sub> = k<sub>off</sub>/k<sub>on</sub>, as long as the association curves bend and the dissociation curves decay measurably.');
   // too fast: a complex that lives under ~2 s binds and unbinds within the
   // injection and mixing time of an SPR/BLI instrument (about 1 s), so the
   // sensorgrams are square and the rates cannot be fitted
@@ -2854,42 +3445,141 @@ function kinNotes(kd, eqTrouble){
   D = D.filter(function(x){ return x.K.L.koff <= 0.5; });
   many = D.length > 1;
   if (!D.length) return notes;
-  // association: the top concentration must bend toward its plateau, or kon
-  // and koff cannot be told apart
-  var top = function(x){ return x.K.pts[0]; };          // pts run high -> low
-  var reach = function(x){ return 1 - Math.exp(-top(x).kobs * ta); };
-  var flat = D.filter(function(x){ return top(x) && top(x).kobs * ta < 1; });
-  if (flat.length) notes.push('<b>Association is too short to show curvature</b>' +
-    (many ? ' for ' + flat.map(tag).join(', ') : '') + ': even the highest concentration reaches only ' +
-    flat.map(function(x){ return pc(reach(x)); }).join(', ') +
-    ' of its plateau in ' + dur(ta) + ', so the curves are nearly straight and k<sub>on</sub> cannot be separated from k<sub>off</sub>. ' +
-    'Extend the association to at least ' + flat.map(function(x){ return dur(1 / top(x).kobs); }).join(', ') +
-    ' (one time constant, 1/k<sub>obs</sub>: 63% of the plateau at the top concentration), or raise [L]<sub>max</sub>.');
-  else notes.push('<b>Association shows curvature</b>: the highest concentration reaches ' +
-    who(D, function(x){ return pc(reach(x)); }) + ' of its plateau in ' + dur(ta) +
-    ', enough to define k<sub>on</sub>. The lower concentrations need not reach theirs.');
+  // As with the equilibrium notes: each problem gets its own flag; when there
+  // are none, one note says the kinetic experiment is well designed, and why
+  var ok = [];
+  // a value with its ligand after it, for the summary
+  var whoP = function(list, fn){ return list.map(function(x){ return fn(x) + (many ? ' (' + tag(x) + ')' : ''); }).join(', '); };
+  // Are kon and koff determined independently? As Biacore judges it: from
+  // the fit, not the curve shapes. A rate is well determined when its value
+  // has a relative error (SE / value) of 10% or less, and the two are
+  // separable unless the fit trades one off almost perfectly against the
+  // other (|correlation| > 0.98). Too little curvature shows up here.
+  var relPct = function(r){ return isFinite(r) ? (r >= 10 ? '>1000%' : Math.round(r * 100) + '%') : 'undetermined'; };
+  var curved = function(x){ return x.K.pts.filter(function(P){ return P.kobs * ta >= 1; }).length; };
+  var steadyT = function(x){ return 3 / x.K.pts[0].kobs; };   // top concentration to 95%
+  var undet = D.map(function(x){ return { x: x, F: kinFitOf(x.K.idx) }; }).filter(function(o){
+    if (!o.F) return false;
+    var rOn = o.F.kon > 0 ? o.F.seOn / o.F.kon : Infinity, rOff = o.F.koff > 0 ? o.F.seOff / o.F.koff : Infinity;
+    o.rOn = rOn; o.rOff = rOff;
+    return rOn > 0.1 || rOff > 0.1 || Math.abs(o.F.corr || 0) > 0.98;
+  });
+  if (undet.length) notes.push('<b>k<sub>on</sub> and k<sub>off</sub> are not determined independently</b>: ' + undet.map(function(o){
+      var x = o.x, bits = [];
+      if (o.rOn > 0.1) bits.push('k<sub>on</sub> relative error ' + relPct(o.rOn));
+      if (o.rOff > 0.1) bits.push('k<sub>off</sub> relative error ' + relPct(o.rOff));
+      if (Math.abs(o.F.corr || 0) > 0.98) bits.push('k<sub>on</sub>–k<sub>off</sub> correlation ' + o.F.corr.toFixed(3));
+      return (many ? tag(x) + ': ' : '') + bits.join(', ') + ' (' + curved(x) + ' of ' + x.K.pts.length + ' curves reach 63% of their plateau in ' + dur(ta) + ')';
+    }).join('; ') +
+    '. A rate is well determined when its relative error is 10% or less, and the two are separable only if the curves bend enough to tell them apart. Extend the association so the highest concentration approaches steady state (about ' +
+    undet.map(function(o){ return dur(steadyT(o.x)) + (undet.length > 1 ? ' for ' + tag(o.x) : ''); }).join(', ') + '), or widen the concentration range.');
+  else if (D.some(function(x){ return kinFitOf(x.K.idx); }))
+    ok.push('The fit determines k<sub>on</sub> and k<sub>off</sub> independently (each with a relative error of 10% or less).');
   // dissociation: enough decay to fit koff
   var fr = function(x){ return 1 - Math.exp(-x.K.L.koff * td); };
+  // at least 5% decay for a reliable koff
   var little = D.filter(function(x){ return fr(x) < 0.05; });
   if (little.length) notes.push('<b>Too little dissociation to measure k<sub>off</sub></b>' +
     (many ? ' for ' + little.map(tag).join(', ') : '') + ': only ' + little.map(function(x){ return pc(fr(x)); }).join(', ') +
     ' of the complex dissociates in ' + dur(td) + '. Aim for at least 5% decay; one half-life (t½ = ' +
     little.map(function(x){ return dur(Math.LN2 / x.K.L.koff); }).join(', ') + ') gives 50%.');
-  else notes.push('<b>Dissociation is long enough to define k<sub>off</sub></b>: ' +
-    who(D, function(x){ return pc(fr(x)); }) + ' of the complex dissociates in ' + dur(td) + '.');
+  else ok.push('In ' + dur(td) + ' of dissociation, ' + whoP(D, function(x){ return pc(fr(x)); }) + ' of the complex dissociates, enough to define k<sub>off</sub>.');
+  // How the kinetic fit compares with the truth, judged against its own
+  // uncertainty: a value misses when it is more than two errors from the true
+  // one. The error is the fitting error (for local fits, the SD of the local
+  // fits over √n), or the replicate spread (SD of the replicate-series fits
+  // over √n) when that is larger, since the fitting error cannot see
+  // variation between runs.
+  var cmp = kd.map(function(K){ return { K: K, F: kinFitOf(K.idx) }; }).filter(function(o){ return o.F; });
+  if (cmp.length){
+    // two-sided 95% t values: an error estimated from a few replicates needs a
+    // wider margin than one from thousands of points (≈2)
+    // two-sided t quantile for a family-wise 5%: k values are judged per
+    // ligand (kon, koff, Kd) across every ligand, so each test uses 5%/k,
+    // or chance alone would flag a miss about a quarter of the time
+    var nTests = 3 * kd.length, pTail = 0.05 / nTests / 2;
+    var zq = (function(p){ // normal quantile (Acklam)
+      var a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924],
+          b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857],
+          c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878],
+          d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+      var q = Math.sqrt(-2 * Math.log(p));
+      return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    })(pTail);
+    var tcrit = function(df){
+      if (!(df > 0)) return zq;
+      var z = zq, z3 = z * z * z, z5 = z3 * z * z, z7 = z5 * z * z;
+      // Cornish-Fisher expansion of t in terms of the normal quantile
+      return z + (z3 + z) / (4 * df) + (5 * z5 + 16 * z3 + 3 * z) / (96 * df * df) + (3 * z7 + 19 * z5 + 17 * z3 - 15 * z) / (384 * df * df * df);
+    };
+    var errOf = function(F, key, se){
+      var e = F.local ? (F[se] > 0 && F.nGood > 1 ? F[se] / Math.sqrt(F.nGood) : null) : (F.jk && F.jk[se] > 0 ? F.jk[se] : F[se]);
+      // the global fit's error rests on its traces (clusters), so its t value
+      // uses their number less the parameters
+      var t = F.local && F.nGood > 1 ? tcrit(F.nGood - 1) : (F.df > 0 ? tcrit(F.df) : tcrit(0)), from = F.local ? 'local' : 'fit';
+      if (F.repl && F.repl[key] && F.repl[key].sd > 0){
+        var r = F.repl[key].sd / Math.sqrt(F.repl.n), tr = tcrit(F.repl.n - 1);
+        if (!(e > 0) || r * tr > e * t){ e = r; t = tr; from = 'repl'; }
+      }
+      return e > 0 ? { e: e, t: t, from: from } : null;
+    };
+    var judge = function(o){
+      var F = o.F, L = o.K.L, out = {};
+      [['kon', 'seOn', L.kon], ['koff', 'seOff', L.koff], ['kd', 'seKd', L.kd]].forEach(function(k){
+        var E = errOf(F, k[0], k[1]), d = Math.abs(F[k[0]] - k[2]);
+        out[k[0]] = { e: E ? E.e : null, from: E ? E.from : 'none', z: E ? d / E.e : null, miss: E ? d > E.t * E.e : d / k[2] > 0.3 };
+      });
+      out.miss = out.kon.miss || out.koff.miss || out.kd.miss;
+      // judged on the fitting error alone (one replicate, global fit), which
+      // leaves out variation between runs
+      out.fitOnly = ['kon', 'koff', 'kd'].every(function(k){ return out[k].from === 'fit'; });
+      return out;
+    };
+    cmp.forEach(function(o){ o.J = judge(o); });
+    var miss = cmp.some(function(o){ return o.J.miss; });
+    var soft = false;
+    var show = function(v, j, sci){ return (sci ? pmSci(v, j.e) : pm(v, j.e)).replace(/<[^>]+>/g, ''); };
+    var fitLine = cmp.map(function(o){
+        var F = o.F, L = o.K.L, J = o.J;
+        var mk = function(j){ return j.miss ? ' <b>off by ' + (j.z ? j.z.toFixed(1) + '×' : '>30%') + (j.z ? ' the error' : '') + '</b>' : ''; };
+        return (kd.length > 1 ? ligTag(o.K.idx, o.K.name) + ': ' : '') +
+          'k<sub>on</sub> ' + show(F.kon, J.kon, true) + ' (true ' + sciPretty(L.kon) + ')' + mk(J.kon) + ', k<sub>off</sub> ' +
+          show(F.koff, J.koff, true) + ' (true ' + sciPretty(L.koff) + ')' + mk(J.koff) + ', K<sub>d</sub> ' + show(F.kd, J.kd) + ' ' + state.unit +
+          ' (true ' + fmt(L.kd, 3) + ' ' + state.unit + ')' + mk(J.kd); }).join('; ');
+    if (miss) notes.push('<b>The kinetic fit misses the true rates.</b> ' + fitLine +
+      '. A value misses when the true one lies outside its 95% range (shared across all ' + (3 * kd.length) + ' values, so chance alone rarely flags one), from the fit’s error with each curve as one observation, or the replicate spread (SD/√n) when wider. The notes above say which part of the experiment limits the fit.');
+    else ok.push('The fit recovers the true rates.');
+    // between-run reproducibility, which the fit's own errors cannot show
+    var rp = cmp.filter(function(o){ return o.F.repl; });
+    var wider = rp.some(function(o){ return o.F.seKd > 0 && o.F.repl.kd.sd / Math.sqrt(o.F.repl.n) > 2 * o.F.seKd; });
+    var repLine = rp.map(function(o){
+        var R = o.F.repl, cv = function(x){ var c = 100 * x.sd / x.m; return (c < 1 ? c.toFixed(1) : Math.round(c)) + '%'; };
+        return (kd.length > 1 ? ligTag(o.K.idx, o.K.name) + ': ' : '') + 'K<sub>d</sub> ' + pm(R.kd.m, R.kd.sd).replace(/<[^>]+>/g, '') + ' ' + state.unit +
+          ' (mean ± SD, n = ' + R.n + '; k<sub>on</sub> ±' + cv(R.kon) + ', k<sub>off</sub> ±' + cv(R.koff) + ')'; }).join('; ');
+    if (rp.length && wider) notes.push('<b>Replicate fits vary more than the fit errors suggest.</b> Fitting each replicate set on its own gives ' + repLine +
+      '. The runs differ by more than the ± in the results table allows; report the replicate mean ± SD as the measure of reproducibility.');
+    else if (rp.length) ok.push('Replicate fits agree.');
+  }
+  if (!notes.length) notes.push('<b>The kinetic experiment is well designed.</b> ' + ok.join(' '));
   return notes;
 }
 
 function kinTSV(){
-  var t1 = state.ta + (surfOn() ? state.td : 0), N = 500, head = ['Time (s)'], cols = [];
+  // the traces exactly as plotted: each concentration's noisy data, then its true curve
+  // detector noise is sampled at 10 Hz; without it the traces are smooth and
+  // the plot's own time grid is enough
+  var ts = Math.max(0, num(state.dsd, 0)) > 0 ? kinDataTimes() : kinTimes(), head = ['Time (s)'], cols = [];
   kinCache.forEach(function(g){
-    g.pts.forEach(function(P){ head.push(g.name + ' ' + sig(P.Lt) + ' ' + state.unit + ' (f)'); cols.push(P); });
+    g.pts.forEach(function(P, q){
+      var lab = g.name + ' ' + sig(P.Lt) + ' ' + state.unit;
+      P.vals.forEach(function(v, r){ head.push(lab + ' rep ' + (r + 1) + ' (f)'); cols.push(kinRep(g.idx, q, r, P, ts)); });
+      head.push(lab + ' (f, true)'); cols.push(ts.map(function(t){ return P.f(t); }));
+    });
   });
   var out = head.join('\t') + '\r\n';
-  for (var j = 0; j <= N; j++){
-    var t = +(t1 * j / N).toPrecision(6);
-    out += t + '\t' + cols.map(function(P){ return sig(P.f(t)); }).join('\t') + '\r\n';
-  }
+  ts.forEach(function(t, k){
+    out += (+t.toPrecision(6)) + '\t' + cols.map(function(c){ return sig(c[k]); }).join('\t') + '\r\n';
+  });
   return out;
 }
 function kinResultsTSV(){
@@ -2926,9 +3616,138 @@ function kinLigandTSV(g){
     copyText(kinSideTSV(kd), 'kinAccSaid');
   });
 })();
+// Kinetic Results: per ligand, the global fit, the local fit to each
+// concentration (Fit local) and the global fit to each replicate series
+// Copy Kinetic Results: every table as shown, in order, under its ligand and
+// heading, ready to paste into a spreadsheet (closed replicates included)
+document.getElementById('kfAccCopy').addEventListener('click', function(ev){
+  ev.preventDefault(); ev.stopPropagation();          // copy, don't toggle
+  var host = document.getElementById('kfCols'), out = [];
+  var clean = function(el){ return el.textContent.replace(/\s+/g, ' ').trim(); };
+  host.querySelectorAll('h3.kcol-h .nm, h4.kfh, details.kfrep > summary > span:first-child, table').forEach(function(el){
+    if (el.tagName === 'TABLE'){
+      el.querySelectorAll('tr').forEach(function(tr){ out.push([].map.call(tr.cells, clean).join('\t')); });
+      out.push('');
+    } else if (el.matches('h3 .nm')) out.push(clean(el), '');
+    else out.push(clean(el));
+  });
+  if (!out.length){ saidIn('kfAccSaid', 'nothing to copy'); return; }
+  copyText(out.join('\r\n') + '\r\n', 'kfAccSaid');
+});
+// which replicate accordions in Kinetic Results are open, kept across redraws
+var kfOpen = {};
+document.getElementById('kfCols').addEventListener('toggle', function(ev){
+  var d = ev.target;
+  if (d.matches && d.matches('details[data-kf]')) kfOpen[d.getAttribute('data-kf')] = d.open;
+}, true);
+function renderKinFitAcc(){
+  var host = document.getElementById('kfCols'), sub = document.getElementById('kfAccSub');
+  if (!host) return;
+  var fits = kinFits(), u = state.unit;
+  if (!fits.length){ host.innerHTML = ''; sub.textContent = ''; return; }
+  var showR = function(f, fixR){ return fixR ? '1 <span class="se">fixed</span>' : f.rloc ? pm(f.R, f.seR) + '<span class="se"> mean ± SD of ' + f.nPos + ' traces' + (f.nPos < f.Rs.length ? ' (' + (f.Rs.length - f.nPos) + ' negative left out)' : '') + '</span>' : pm(f.R, f.seR); };
+  // local fits add Req, the response each curve's own fit predicts at
+  // equilibrium: Req = Rmax·[L]/(Kd + [L]), so Req/Rmax is the fraction bound
+  var head = function(first, withReq){
+    return '<thead><tr><th class="ca"><span class="sym">' + first + '</span></th><th><span class="sym">k<sub>on</sub> (M⁻¹s⁻¹)</span></th>' +
+      '<th><span class="sym">k<sub>off</sub> (s⁻¹)</span></th><th><span class="sym">K<sub>d</sub> (' + u + ')</span></th>' +
+      '<th><span class="sym">R<sub>max</sub></span></th>' +
+      (withReq ? '<th title="Calculated response at equilibrium: Rmax·[L]/(Kd + [L])"><span class="sym">R<sub>eq</sub></span></th>' : '') + '<th>RMSE</th></tr></thead>';
+  };
+  var row = function(lab, f, fixR, cls, req, brief){
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="ca">' + lab + '</td><td>' + pmSci(f.kon, f.seOn) + '</td><td>' + pmSci(f.koff, f.seOff) +
+      '</td><td>' + pm(f.kd, f.seKd) + '</td><td>' + (brief && f.rloc ? pm(f.R, f.seR) : showR(f, fixR)) + '</td>' + (req !== undefined ? '<td>' + (req === null ? '' : fmt(req, 3)) + '</td>' : '') +
+      '<td>' + (f.rmse !== undefined ? f.rmse.toFixed(3) : '') + '</td></tr>';
+  };
+  var msd = function(list, fixR){
+    var st = function(k){ var v = list.map(function(e){ return e[k]; }), m = v.reduce(function(a, x){ return a + x; }, 0) / v.length;
+      return { m: m, sd: v.length > 1 ? Math.sqrt(v.reduce(function(a, x){ return a + (x - m) * (x - m); }, 0) / (v.length - 1)) : null }; };
+    var a = st('kon'), b = st('koff'), c = st('kd'), d = st('R');
+    // fits with an Rmax per trace: average the replicate series' mean Rmax
+    if (list.length && list[0].rloc){
+      var md = list.map(function(e){ return e.R; }), mm = md.reduce(function(x, y){ return x + y; }, 0) / md.length;
+      d = { m: mm, sd: md.length > 1 ? Math.sqrt(md.reduce(function(x, y){ return x + (y - mm) * (y - mm); }, 0) / (md.length - 1)) : null };
+    }
+    return { kon: a.m, seOn: a.sd, koff: b.m, seOff: b.sd, kd: c.m, seKd: c.sd, R: d.m, seR: d.sd };
+  };
+  var tbl = function(title, note, body){
+    return '<h4 class="kacc-h kfh">' + title + '</h4>' + (note ? '<p class="kfnote">' + note + '</p>' : '') +
+      '<div class="tablescroll"><table class="rtab">' + body + '</table></div>';
+  };
+  host.innerHTML = fits.map(function(F){
+    var K = kinData().filter(function(k){ return k.idx === F.idx; })[0];
+    var out = '<section class="kcol" style="--ac:' + col(F.idx % 3) + '">' +
+      '<h3 class="kcol-h"><span class="nm"><b class="dot" style="background:' + col(F.idx % 3) + '"></b>' + esc(K.name) + '</span>' +
+      '<span class="kacc-sub">true k<sub>on</sub> ' + sciPretty(K.L.kon) + ', k<sub>off</sub> ' + sciPretty(K.L.koff) + ', K<sub>d</sub> ' + fmt(K.L.kd, 3) + ' ' + u + '</span></h3>';
+    var gTbl = tbl('Global fit', F.rloc ? '± is the fitting error. Each trace has its own R<sub>max</sub> (mean ± SD across traces shown, each with its error in Local R<sub>max</sub> below), which takes up any change in a trace\u2019s overall size; small, noisy traces at the lowest concentrations can give wild values without affecting the rates.' : (F.global.perCurve ? '± is the standard error with each curve counted as one observation (refitting with each curve left out in turn), because a curve’s offset is shared by all its points; counting every point would overstate the precision about a hundredfold.' : '± is the standard error from the fit.'), head('') + '<tbody>' + row('all curves', F.global, F.fixR) + '</tbody>');
+    out += gTbl;
+    // local Rmax: each trace's own value, by concentration and replicate
+    if (F.rloc){
+      var nr = F.nrep, Rs = F.global.Rs, se = F.global.seRs || [];
+      var Kc = kinData().filter(function(k){ return k.idx === F.idx; })[0];
+      var hd = '<thead><tr><th class="ca"><span class="sym">[L]<sub>T</sub> (' + u + ')</span></th>';
+      for (var r2 = 0; r2 < nr; r2++) hd += '<th><span class="sym">R<sub>max</sub>' + (nr > 1 ? ', rep ' + (r2 + 1) : '') + '</span></th>';
+      hd += '</tr></thead>';
+      var bd = Kc.pts.map(function(P, q){
+        var cells = '';
+        // a negative Rmax is shown as n.d. and left out of the averages
+        for (var r3 = 0; r3 < nr; r3++){ var i3 = q * nr + r3; cells += Rs[i3] <= 0 ? '<td class="nd" title="Negative: not determined, and left out of the averages">n.d.</td>' : '<td>' + pm(Rs[i3], se[i3]) + '</td>'; }
+        return '<tr><td class="ca">' + fmt(P.Lt, 3) + '</td>' + cells + '</tr>';
+      }).join('');
+      // mean ± SD of each replicate's column, leaving out negative values
+      var msdCol = '';
+      for (var r4 = 0; r4 < nr; r4++){
+        var v4 = Rs.filter(function(x, i){ return i % nr === r4 && x > 0; }), n4 = v4.length;
+        var m4 = n4 ? v4.reduce(function(a, x){ return a + x; }, 0) / n4 : NaN;
+        var sd4 = n4 > 1 ? Math.sqrt(v4.reduce(function(a, x){ return a + (x - m4) * (x - m4); }, 0) / (n4 - 1)) : null;
+        msdCol += '<td>' + (n4 ? pm(m4, sd4) : '\u2014') + '</td>';
+      }
+      bd += '<tr class="kfsum"><td class="ca">mean ± SD</td>' + msdCol + '</tr>';
+      out += tbl('Local R<sub>max</sub>', 'Each trace’s own R<sub>max</sub> in the global fit, with its fitting error. Small, noisy traces at the lowest concentrations can give wild values without affecting the rates; negative values show as n.d. and are left out of the averages.', hd + '<tbody>' + bd + '</tbody>');
+    }
+    if (F.series) out += tbl('Replicate series', 'Each replicate (one trace per concentration) fitted globally; the last row is the measure of reproducibility.',
+      head('replicate') + '<tbody>' + F.series.map(function(e){ return row(String(e.r + 1), e, F.fixR, '', undefined, true); }).join('') +
+      row('mean ± SD', msd(F.series), F.fixR, 'kfsum') + '</tbody>');
+    // local fits, one accordion per replicate (the first open), each listing
+    // that replicate's curves by concentration; the mean of every curve that
+    // defines its rates follows
+    if (F.locals){
+      var lrow = function(e){
+        return e.nd ? '<tr><td class="ca">' + fmt(e.Lt, 3) + '</td><td class="nd">n.d.</td><td class="nd">n.d.</td><td class="nd">n.d.</td><td class="nd">n.d.</td><td class="nd">n.d.</td><td>' + e.rmse.toFixed(3) + '</td></tr>'
+          : row(fmt(e.Lt, 3), e, false, '', e.R * e.Lt / (e.kd + e.Lt));
+      };
+      var good = F.locals.filter(function(e){ return !e.nd; });
+      var reqCol = true;
+      var meanRow = function(list, label){
+        var g = list.filter(function(e){ return !e.nd; });
+        return g.length ? row(label + (g.length < list.length ? ' (' + g.length + ' of ' + list.length + ')' : ''), msd(g), false, 'kfsum', reqCol ? null : undefined) : '';
+      };
+      out += '<h4 class="kacc-h kfh">Local fits</h4><p class="kfnote">Each replicate trace at each concentration fitted on its own, with its own R<sub>max</sub>; ± is each fit’s error. Shown to reveal how much single curves vary; the last row is the measure of reproducibility. n.d.: the curve is too small to define its rates (errors as large as the values), so it is left out of the mean.</p>';
+      if (F.nrep > 1){
+        for (var r = 0; r < F.nrep; r++){
+          var mine = F.locals.filter(function(e){ return e.r === r; }), key = F.idx + ':' + r;
+          var open = kfOpen[key] === undefined ? r === 0 : kfOpen[key];
+          out += '<details class="dnote kfrep" data-kf="' + key + '"' + (open ? ' open' : '') + '><summary><span>Replicate ' + (r + 1) + '</span>' +
+            '<span class="kacc-sub">' + mine.filter(function(e){ return !e.nd; }).length + ' of ' + mine.length + ' curves defined</span></summary>' +
+            '<div class="tablescroll"><table class="rtab">' + head('[L]<sub>T</sub> (' + u + ')', true) + '<tbody>' + mine.map(lrow).join('') +
+            meanRow(mine, 'mean ± SD') + '</tbody></table></div></details>';
+        }
+        out += '<div class="tablescroll"><table class="rtab">' + head('all replicates', true) + '<tbody>' + meanRow(F.locals, 'mean ± SD') + '</tbody></table></div>';
+      } else {
+        out += '<div class="tablescroll"><table class="rtab">' + head('[L]<sub>T</sub> (' + u + ')', true) + '<tbody>' + F.locals.map(lrow).join('') +
+          meanRow(F.locals, 'mean ± SD') + '</tbody></table></div>';
+      }
+    }
+    return out + '</section>';
+  }).join('');
+  var f0 = fits[0];
+  sub.innerHTML = fits.length + (fits.length === 1 ? ' ligand' : ' ligands') + ' · global fit' +
+    (f0.locals ? ' · local fits to ' + f0.locals.length + ' curves' : '') + (f0.series ? ' · ' + f0.nrep + ' replicate series' : '');
+}
 function renderKinAcc(kd){
   var acc = document.getElementById('kinAcc'), host = document.getElementById('kinCols');
   if (!acc || !host) return;
+  renderKinFitAcc();
   if (!state.kin || !kd || !kd.length){ host.innerHTML = ''; document.getElementById('kinAccSub').textContent = ''; return; }
   var slowest = 0;
   host.innerHTML = kd.map(function(K){
@@ -3034,6 +3853,20 @@ function ptCell(f){
   if (f.ptUndef) return '<span class="nd">n.d.</span>';
   return pm(f.pt, f.sePt);
 }
+// a rate with its error, in the same ×10ⁿ form as the rates entered
+function pmSci(v, se){
+  if (!(v > 0)) return '—';
+  if (!(se > 0)) return sciPretty(v);
+  // value and error on the same power of ten, the error to one figure
+  var e = Math.floor(Math.log10(v));
+  if (e >= -2 && e <= 3) return pm(v, se);
+  var p = Math.pow(10, e), m = v / p, sm = +(se / p).toPrecision(1);
+  var d = Math.max(0, Math.min(4, -Math.floor(Math.log10(sm))));
+  // 9.99 rounding up to 10: move to the next power of ten
+  if (+m.toFixed(d) >= 10){ e++; p *= 10; m /= 10; sm = +(se / p).toPrecision(1); d = Math.max(0, Math.min(4, -Math.floor(Math.log10(sm)))); }
+  var x10 = '×10' + sup(e);
+  return m.toFixed(d) + x10 + '<span class="se"> ± ' + sm.toFixed(d) + x10 + '</span>';
+}
 function pm(v, se){
   if (se === null || se === undefined || !isFinite(se) || se <= 0) return fmt(v, 3);
   var seR = parseFloat(Number(se).toPrecision(1));
@@ -3091,14 +3924,14 @@ function renderResultsT(){
     if (state.fitHill) line('K fit (' + u + '<sup>n</sup>)', each('specific', function(f){ return f.fittedN ? pm(f.K, f.seK) : '—'; }));
     line('K<sub>d</sub> fit (' + nt(u) + ')', each('specific', function(f){ return pm(f.kHalf, f.seHalf); }));
     if (state.fitHill) line('Hill n', each('specific', function(f){ return pm(f.n, f.seN); }));
-    if (state.bmaxSpec) line('B<sub>max</sub>', each('specific', function(f){ return pm(f.B, f.seB); }));
+    if (state.bmaxSpec) line('R<sub>max</sub>', each('specific', function(f){ return pm(f.B, f.seB); }));
     line(rmseLab, each('specific', function(f){ return f.rmse.toFixed(3); }), rmseTitle);
   }
   if (state.fitQuadratic){
     sec('Quadratic 1:1');
     line('K<sub>d</sub> fit (' + nt(u) + ')', each('quadratic', function(f){ return pm(f.kHalf, f.seHalf); }));
     if (state.fitPt) line('[P]<sub>T</sub> fit (' + nt(u) + ')', each('quadratic', ptCell));
-    if (state.bmaxQuad) line('B<sub>max</sub>', each('quadratic', function(f){ return pm(f.B, f.seB); }));
+    if (state.bmaxQuad) line('R<sub>max</sub>', each('quadratic', function(f){ return pm(f.B, f.seB); }));
     line(rmseLab, each('quadratic', function(f){ return f.rmse.toFixed(3); }), rmseTitle);
   }
   if (!state.fitSpecific && !state.fitQuadratic)
@@ -3186,7 +4019,7 @@ function renderResultsW(){
       'font-family:var(--sans)">' + text + '</td></tr>' + pad(nlig - 1, cols);
   };
 
-  if (!state.fitSpecific && !state.fitQuadratic){
+  if (!state.fitSpecific && !state.fitQuadratic && !(surfOn() && state.fitKin)){
     // no columns to name, so the header is reserved blank rather than dropped
     thead.innerHTML = '<tr class="ph suprow"><th rowspan="3">Ligand</th><th class="suphd" colspan="2">x</th><th class="suphd gl">x</th></tr>' +
       '<tr class="ph">' +
@@ -3209,31 +4042,42 @@ function renderResultsW(){
     sig(state.sd, 3) + ')">RMSE</span>';
   var specCols = (showHalf ? ['K fit (' + nt(u) + '<sup>n</sup>)'] : [])
     .concat(['K<sub>d</sub> fit (' + nt(u) + ')'], showHalf ? ['Hill <span class="nt">n</span>'] : [],
-            state.bmaxSpec ? ['B<sub>max</sub>'] : [], [rmseH]);
+            state.bmaxSpec ? ['R<sub>max</sub>'] : [], [rmseH]);
   var quadCols = ['K<sub>d</sub> fit (' + nt(u) + ')']
-    .concat(state.fitPt ? ['[P]<sub>T</sub> fit (' + nt(u) + ')'] : [], state.bmaxQuad ? ['B<sub>max</sub>'] : [], [rmseH]);
+    .concat(state.fitPt ? ['[P]<sub>T</sub> fit (' + nt(u) + ')'] : [], state.bmaxQuad ? ['R<sub>max</sub>'] : [], [rmseH]);
 
   var kin = state.kin, kd = kin ? kinData() : [];
-  document.getElementById('resSub').textContent = kin ? '· read at ' + dur(state.ta) : '';
+  // local kinetic fits: say plainly that their average is shown for its spread, not to report
+  document.getElementById('resSub').textContent = surfOn() && state.fitKin && state.kinLocal
+    ? '· Kinetic fit shows the mean ± SD of the local fits to show their variation; reporting these is not standard practice, and a global fit is better.' : '';
   // Three header rows: what was simulated (the true parameters and, with
   // kinetics, how far each well got toward steady state) against what the
   // fits recovered; then the sub-groups; then the columns.
-  var simN = 2 + (kin ? 2 : 0) + (state.coop ? 1 : 0);
+  var simN = 2 + (kin ? 1 : 0) + (state.coop ? 1 : 0);
   var kinCols = ['t<sub>eq</sub> (95%)', 'f/f<sub>eq</sub> [L]<sub>max</sub>', 'f/f<sub>eq</sub> [L]<sub>min</sub>'];
   var ssN = kin ? kinCols.length : 0;
   var fitN = (state.fitSpecific ? specCols.length : 0) + (state.fitQuadratic ? quadCols.length : 0);
+  // surface-bound: the global kinetic fit comes first, as the primary analysis
+  var surf = surfOn() && state.fitKin, kLoc = surf && state.kinLocal, kR = kLoc || state.kinR;
+  var kfCols = surf ? ['k<sub>on</sub> fit (M⁻¹s⁻¹)', 'k<sub>off</sub> fit (s⁻¹)', 'K<sub>d</sub> fit (' + nt(u) + ')'].concat(kR ? ['R<sub>max</sub>'] : [],
+    ['<span title="Root-mean-square residual over every point of every replicate trace">RMSE</span>']) : [];
   var hA = '<tr class="suprow"><th rowspan="3">Ligand</th>' +
            '<th class="suphd" colspan="' + (simN + ssN) + '">Simulated conditions</th>' +
-           '<th class="suphd gl" colspan="' + fitN + '">Equilibrium fit</th>',
+           (surf ? '<th class="suphd gl" colspan="' + kfCols.length + '">Kinetic fit</th>' : '') +
+           (fitN ? '<th class="suphd gl" colspan="' + fitN + '">Equilibrium fit</th>' : ''),
       h1 = '<tr class="grprow"><th class="grpth" colspan="' + simN + '">' + (kin ? 'Parameters' : '') + '</th>',
       h2 = '<tr><th>K<sub>d</sub> (' + nt(u) + ')</th>' + (state.coop ? '<th>Hill <span class="nt">n</span></th>' : '') +
            '<th><span class="nt">f</span> at [L]<sub>max</sub></th>' +
-           (kin ? '<th><span class="sym">k<sub>on</sub> (M⁻¹s⁻¹)</span></th><th><span class="sym">k<sub>off</sub> (s⁻¹)</span></th>' : '');
+           (kin ? '<th><span class="sym">k<sub>off</sub> (s⁻¹)</span></th>' : '');
   // with kinetics on: how long equilibrium takes, and how far the top and
   // bottom of the series have got by the time the plate is read
   if (kin){
     h1 += '<th class="grpth gl" colspan="' + kinCols.length + '"><a href="#kinAcc" class="tolink" title="Open the Steady-State Results for every concentration">Steady-state</a></th>';
     kinCols.forEach(function(t, i){ h2 += '<th' + (i === 0 ? ' class="gl"' : '') + '><span class="sym">' + t + '</span></th>'; });
+  }
+  if (surf){
+    h1 += '<th class="grpth gl" colspan="' + kfCols.length + '"' + (kLoc ? ' title="Mean ± SD of the local fits to every replicate trace that define their rates; see Kinetic Results"' : '') + '>' + (kLoc ? 'Local 1:1 (mean ± SD)' : 'Global 1:1') + '</th>';
+    kfCols.forEach(function(t, i){ h2 += '<th' + (i === 0 ? ' class="gl"' : '') + '><span class="sym">' + t + '</span></th>'; });
   }
   if (state.fitSpecific){
     h1 += '<th class="grpth gl" data-grp="specific" colspan="' + specCols.length + '">' +
@@ -3245,8 +4089,8 @@ function renderResultsW(){
     quadCols.forEach(function(t, i){ h2 += '<th' + (i === 0 ? ' class="gl"' : '') + '>' + t + '</th>'; });
   }
   thead.innerHTML = hA + '</tr>' + h1 + '</tr>' + h2 + '</tr>';
-  var ncol = 3 + (kin ? 2 : 0) + (state.coop ? 1 : 0) + (state.fitSpecific ? specCols.length : 0) +
-                 (state.fitQuadratic ? quadCols.length : 0) + (kin ? kinCols.length : 0);
+  var ncol = 3 + (kin ? 1 : 0) + (state.coop ? 1 : 0) + (state.fitSpecific ? specCols.length : 0) +
+                 (state.fitQuadratic ? quadCols.length : 0) + (kin ? kinCols.length : 0) + kfCols.length;
 
   if (!c.groups.length){
     tbody.innerHTML = msg('Switch on a ligand to simulate an experiment.', ncol);
@@ -3275,7 +4119,7 @@ function renderResultsW(){
         return '<td class="' + (good ? 'ok' : 'warn') + '" title="' + (good ? 'Reaches the plateau' :
           'Too low: the titration stops short of the plateau (see the design notes)') + '">' + fmt(fTop, 3) + '</td>';
       })() +
-      (kin ? '<td>' + sciPretty(g.L.kon) + '</td><td>' + sciPretty(g.L.koff) + '</td>' : '');
+      (kin ? '<td>' + sciPretty(g.L.koff) + '</td>' : '');
     var K = kin ? kd.filter(function(k){ return k.idx === g.idx; })[0] : null;
     if (K){
       var det = kinDetail(K);
@@ -3285,6 +4129,11 @@ function renderResultsW(){
       };
       rows += '<td class="gl" title="The slowest point in the series: the minimum incubation">' + dur(det.slow) + '</td>' +
         pc(K.pts[0]) + pc(K.pts[K.pts.length - 1]);
+    }
+    if (surf){
+      var KF = kinFitOf(g.idx);
+      rows += KF ? '<td class="gl">' + pmSci(KF.kon, KF.seOn) + '</td><td>' + pmSci(KF.koff, KF.seOff) + '</td><td>' + pm(KF.kd, KF.seKd) +
+        '</td>' + (kR ? '<td>' + pm(KF.R, KF.seR) + '</td>' : '') + '<td>' + KF.rmse.toFixed(3) + '</td>' : '<td class="gl">\u2014</td>' + kfCols.slice(1).map(function(){ return '<td></td>'; }).join('');
     }
     var sp = pick('specific');
     if (state.fitSpecific && sp){
@@ -3333,6 +4182,7 @@ function alignModels(){
   var slots = row.querySelectorAll('.mslot');
   slots[0].classList.toggle('off', !state.fitSpecific);
   slots[1].classList.toggle('off', !state.fitQuadratic);
+  if (slots[2]) slots[2].classList.toggle('off', !(surfOn() && state.fitKin));
 }
 
 function renderChrome(){
@@ -3344,6 +4194,8 @@ function renderChrome(){
     (state.fitSpecific ? '<i><span class="glyph"></span>' + specificName('short') + ' fit</i>' : '') +
     (state.fitQuadratic ? '<i><span>▲ K<sub>d</sub>, quadratic</span></i>' : '') +
     (state.fitSpecific ? '<i><span>△ K<sub>d</sub>, ' + specificName('short') + '</span></i>' : '') +
+    (state.fitQuadratic && state.bmaxQuad ? '<i><span>▶ R<sub>max</sub>, quadratic</span></i>' : '') +
+    (state.fitSpecific && state.bmaxSpec ? '<i><span>▷ R<sub>max</sub>, ' + specificName('short') + '</span></i>' : '') +
     (state.kin ? '<i><span class="glyph true"></span>true equilibrium</i>' : '');
 
   document.getElementById('legend').innerHTML = state.ligands.map(function(L, i){
@@ -3355,10 +4207,25 @@ function renderChrome(){
   document.getElementById('mSpecificName').firstChild.nodeValue = specificName('cap') + ' ';
   document.getElementById('mSpecific').checked = state.fitSpecific;
   document.getElementById('mQuadratic').checked = state.fitQuadratic;
-  document.getElementById('bmaxSpecFit').checked = !!state.bmaxSpec;
-  document.getElementById('bmaxQuadFit').checked = !!state.bmaxQuad;
-  document.getElementById('bmaxSpecFit').parentNode.classList.toggle('off', !state.fitSpecific);
-  document.getElementById('bmaxQuadFit').parentNode.classList.toggle('off', !state.fitQuadratic);
+  document.getElementById('rmaxSpec').checked = !!state.bmaxSpec;
+  document.getElementById('rmaxQuad').checked = !!state.bmaxQuad;
+  document.getElementById('rmaxSpec').parentNode.classList.toggle('off', !state.fitSpecific);
+  document.getElementById('rmaxQuad').parentNode.classList.toggle('off', !state.fitQuadratic);
+  // the kinetic model exists only for surface-bound experiments
+  var kOK = surfOn(), kIn = document.getElementById('mKinetic'), kL = document.getElementById('kinLocal');
+  kIn.checked = kOK && state.fitKin; kIn.disabled = !kOK;
+  document.getElementById('kinSlot').classList.toggle('koff', !kOK);
+  document.getElementById('kinSlot').title = kOK ? '' : 'Kinetic fitting needs a surface-bound experiment: Add Kinetics with Dissociation ticked';
+  kL.checked = !!state.kinLocal; kL.disabled = !(kOK && state.fitKin);
+  kL.parentNode.classList.toggle('off', !(kOK && state.fitKin));
+  // local fits always fit their own Rmax, so the switch is then ticked and fixed
+  var kRb = document.getElementById('rmaxKin'), kROK = kOK && state.fitKin && !state.kinLocal;
+  kRb.checked = kOK && state.fitKin && (state.kinLocal || state.kinR); kRb.disabled = !kROK;
+  kRb.parentNode.classList.toggle('off', !kROK);
+  var kRl = document.getElementById('rmaxKinLoc'), kRlOK = kROK && state.kinR;
+  kRl.checked = kRlOK && state.kinRloc; kRl.disabled = !kRlOK;
+  kRl.parentNode.classList.toggle('off', !kRlOK);
+  kRb.parentNode.title = state.kinLocal ? 'Local fits always fit their own Rmax' : 'Fit the plateau Rmax in the global kinetic fit instead of fixing it at 1';
   document.getElementById('ptFit').checked = !!state.fitPt;
   document.getElementById('nFit').checked = !!state.fitHill;
   document.getElementById('nFit').parentNode.classList.toggle('off', !state.fitSpecific);
@@ -3617,6 +4484,8 @@ function renderAll(){
   document.getElementById('unit').value = state.unit;
   document.getElementById('npts').value = state.points;
   document.getElementById('noisesd').value = state.sd;
+  document.getElementById('detsd').value = state.dsd;
+  document.getElementById('detField').classList.toggle('off', !state.kin);
   document.getElementById('kinOn').checked = state.kin;
   document.getElementById('kinTa').value = state.ta;
   document.getElementById('kinRow').classList.toggle('off', !state.kin);
@@ -3644,11 +4513,23 @@ document.getElementById('nFit').addEventListener('change', function(){
 document.getElementById('ptFit').addEventListener('change', function(){
   state.fitPt = this.checked; touched(); redraw();
 });
-document.getElementById('bmaxSpecFit').addEventListener('change', function(){
+document.getElementById('rmaxSpec').addEventListener('change', function(){
   state.bmaxSpec = this.checked; touched(); redraw();
 });
-document.getElementById('bmaxQuadFit').addEventListener('change', function(){
+document.getElementById('rmaxQuad').addEventListener('change', function(){
   state.bmaxQuad = this.checked; touched(); redraw();
+});
+document.getElementById('rmaxKinLoc').addEventListener('change', function(){
+  state.kinRloc = this.checked; touched(); redraw();
+});
+document.getElementById('rmaxKin').addEventListener('change', function(){
+  state.kinR = this.checked; touched(); redraw();
+});
+document.getElementById('mKinetic').addEventListener('change', function(){
+  state.fitKin = this.checked; touched(); redraw();
+});
+document.getElementById('kinLocal').addEventListener('change', function(){
+  state.kinLocal = this.checked; touched(); redraw();
 });
 document.getElementById('unit').addEventListener('change', function(){
   state.unit = this.value; touched(); renderAll();
@@ -3726,11 +4607,36 @@ document.getElementById('noisesd').addEventListener('blur', function(){
   this.value = state.sd;
 });
 
+// Detector noise rides on the kinetic traces only; its draw comes from the
+// ligand seeds, so changing it leaves the equilibrium points alone.
+document.getElementById('detsd').addEventListener('input', function(){
+  var v = parseFloat(this.value);
+  if (!isFinite(v) || v < 0) return;
+  state.dsd = v;
+  touched(); redraw();
+});
+document.getElementById('detsd').addEventListener('blur', function(){
+  this.value = state.dsd;
+});
+
 // Repeat the experiment: same settings, a new draw of the noise.
 document.getElementById('resim').addEventListener('click', function(){
   reseed();
   redraw();
   said('resimulated');
+});
+// the kinetic plot's line switches redraw only that plot
+document.getElementById('kkey').addEventListener('change', function(ev){
+  var k = ev.target && ev.target.getAttribute && ev.target.getAttribute('data-ks');
+  if (!k) return;
+  state.kshow[k] = ev.target.checked;
+  drawKin();
+});
+// the same from the kinetic curve's own header
+document.getElementById('resimK').addEventListener('click', function(){
+  reseed();
+  redraw();
+  saidIn('kinSaid', 'resimulated');
 });
 
 // In dilution mode the fold step is what the user set, so changing the number
