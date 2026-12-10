@@ -385,6 +385,7 @@ svg.plot:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-ra
 .tip-rows{display:grid;grid-template-columns:auto auto auto;gap:3px 10px;align-items:center}
 .tip-k{width:16px;height:0;border-top:3px solid var(--muted);display:inline-block}
 .tip-k.dotted{border-top-style:dotted}
+.tip-k.dashed{border-top-style:dashed}
 .tip-n{font-size:12px;color:var(--ink-2)}
 /* the reader has the series and wants the number, so the number carries the ink */
 .tip-v{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);
@@ -398,12 +399,14 @@ svg.plot:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-ra
 .alab{fill:var(--ink);font-family:var(--sans);font-size:15.5px;font-weight:600}
 .curve{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .curve.dotted{stroke-dasharray:1 5.5}
+.curve.dashed{stroke-dasharray:8 5}
 .truecurve{fill:none;stroke-width:7;stroke-linecap:round;opacity:.16}
 .glyph.true{border-top-width:6px;opacity:.3}
 .ebar{stroke-width:1.6;stroke-linecap:round}
 .obs{stroke:var(--surface);stroke-width:1.6}
 .kd-line{stroke-width:1.2;stroke-dasharray:3 3;opacity:.72}
 .kd-line.dotted{stroke-dasharray:1 4}
+.kd-line.dashed{stroke-dasharray:5 4}
 .mid-line{stroke-width:1.3;stroke-dasharray:8 4;opacity:.8}
 
 /* legend */
@@ -419,6 +422,7 @@ svg.plot:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-ra
 .keyline i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
 .glyph{width:22px;height:0;border-top:3px solid var(--muted);display:inline-block}
 .glyph.dash{border-top-style:dotted;border-top-width:3px}
+.glyph.dash2{border-top-style:dashed;border-top-width:3px}
 .dotmark{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block}
 
 /* results */
@@ -845,6 +849,13 @@ thead th .sym{text-transform:none;letter-spacing:0;font-size:12px}
 .legendrow > .keyline{flex:1 1 auto;min-width:0}
 /* legends under the curves: ligands on one line, symbols on the next */
 .undercol{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+/* narrow screens: the legend keeps the full width and the x-axis controls drop below it,
+   rather than squeezing the legend to one word per line */
+@media (max-width:760px){
+  .legendrow{flex-wrap:wrap!important;align-items:flex-start!important}
+  .legendrow > .undercol{flex:1 1 100%}
+  .legendrow > .scalerow{margin:2px 0 0 auto;flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+}
 .underleg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
 .underleg .lgi{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;border-radius:0}
 .underleg .lgi .dot{width:10px;height:10px;border-radius:50%}
@@ -876,6 +887,12 @@ input.stepin:disabled ~ .xsp,input.stepin[readonly] ~ .xsp{display:none}
 .stage .chart-head > .export,.stage .kin-head > .export{grid-column:3;grid-row:1;justify-self:end;margin:0;position:relative}
 .stage .export .said{position:absolute;right:0;top:100%;margin-top:2px;white-space:nowrap}
 .stage .chart-head > .export{white-space:nowrap}
+/* phones: the Equilibrium / Kinetic switch gets its own row under Resimulate and Copy data */
+@media (max-width:560px){
+  .stage .chart-head > .gtabs,.stage .kin-head > .gtabs{grid-column:1 / -1;grid-row:2;justify-self:stretch}
+  .stage .gtabs button{flex:1 1 0;padding:5px 8px;font-size:14px}
+  .stage .kin-head > .export{white-space:nowrap}
+}
 @media (max-width:1380px){ .gtabs .tw{display:none} }
 
 /* ligand legends beside the curves, so the plots run less wide */
@@ -1039,6 +1056,38 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 #tModels,#termsCard,#modelsCard{scroll-margin-top:12px}
 
 
+
+/* simulator: curve and results on the left, scenario and settings on the right */
+@media (min-width:1001px){
+  .stage{grid-template-columns:minmax(0,1fr) 290px}
+  .stage > .colM{grid-column:1;grid-row:1}
+  .stage > .colL{grid-column:2;grid-row:1}
+  /* the settings panel runs up to the top of the page; the title, tabs and rule stop short of it */
+  header:not(.off-sim){margin-right:302px}
+  .stage > .colL{margin-top:calc(-1 * var(--lift, 0px))}
+}
+/* small screens: curve and results first, then scenario and settings */
+@media (max-width:1000px){ .stage > .colM{order:1} .stage > .colL{order:2} .stage > .colR{order:3} }
+/* models list: the Hill model on equilibrium and in-solution data, the kinetic model in
+   its place on a surface; the Local Rmax row keeps its height either way */
+#modelsRow:not(.surf) .krow{display:none}
+#modelsRow.surf .hrow{display:none}
+#modelsRow:not(.surf) .krow2{visibility:hidden}
+.colL > .modpanel .bfh.off{opacity:.45}
+/* ligand card: the Hill n box and its value */
+.lig .hcell .hchk{display:flex;align-items:center;gap:5px;cursor:pointer;font-size:11.5px;color:var(--ink);height:13px;overflow:visible}
+.lig .hcell .hchk input{width:15px;height:15px;margin:0;flex:none;accent-color:var(--on);cursor:pointer}
+.lig .hcell input[type=number]:disabled{opacity:.45}
+.pscn{display:flex;flex-direction:column;gap:4px;padding:0 0 9px;margin:0 0 8px;border-bottom:1px solid var(--line)}
+.pscn .sec{margin:0}
+.pscn-row{display:flex;align-items:center;gap:8px}
+.pscn-row .sec{flex:none}
+.pscn select{flex:1 1 auto;min-width:0;width:auto;font-weight:600}
+/* the Settings heading sits level with the page title, its rule continuing the header's */
+.sethead{display:flex;align-items:center;border-bottom:2px solid var(--crimson);padding-bottom:6px;margin-bottom:-4px}
+.sethead h2{margin:0;font-size:clamp(20px,1.7vw,24px);font-weight:700;letter-spacing:-.018em;line-height:1.2}
+@media (min-width:1001px){ .sethead{box-sizing:border-box;height:var(--hdh,auto);padding-bottom:0;margin-bottom:var(--setgap,0px)} }
+.pscn .scn-desc{margin:0;max-width:none;text-align:left;white-space:normal;overflow:visible;font-size:11.5px;line-height:1.35;color:var(--ink-2)}
 </style>
 
 <div class="wrap">
@@ -1051,13 +1100,6 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
       <button type="button" role="tab" id="tabSimulator" data-pane="simulator" aria-controls="paneSimulator">Simulator</button>
       <button type="button" role="tab" id="tabTerms" data-pane="terms" aria-controls="paneTerms">Models<span class="tw2"> and terms</span></button>
     </nav>
-    <div class="scnrow">
-      <p class="scn-desc" id="scnDesc"></p>
-      <label for="scnSel">Scenario</label>
-      <div class="scnbox">
-        <select id="scnSel"></select>
-      </div>
-    </div>
   </header>
 
   <section class="tabpane welcome" id="paneHome" data-pane="home" role="tabpanel" aria-labelledby="tabHome" hidden>
@@ -1088,7 +1130,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
       <div class="split">
         <div>
           <h4>How it works</h4>
-          <p>Each dataset is simulated from exact mass balance using the true K<sub>d</sub> (and Hill coefficient, with Add Cooperativity on). Gaussian noise is added to every replicate, and the selected models are fitted by least squares.</p>
+          <p>Each dataset is simulated from exact mass balance using the true K<sub>d</sub> (and Hill coefficient, for a ligand with Hill n ticked). Gaussian noise is added to every replicate, and the selected models are fitted by least squares.</p>
           <p>With Add Kinetics on, each ligand also gets k<sub>on</sub> and k<sub>off</sub>, and each well is read at the end of the association time rather than at equilibrium, so a short incubation underreports binding. Ticking Dissociation makes it a surface-bound experiment (SPR or BLI): the ligand is then washed out and each curve decays for the dissociation time. Surface-bound traces can also be fitted with Kinetic 1:1.</p>
           <p>The models and every symbol and column are defined in <a class="cardlink" href="#tModels">Models and terms</a>.</p>
         </div>
@@ -1096,7 +1138,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
           <h4>What it assumes</h4>
           <ul>
             <li><b>Equilibrium</b>, or with Add Kinetics a read at the end of the association time; one-step binding with instant mixing.</li>
-            <li><b>One kind of site</b>, 1:1 unless Add Cooperativity sets a Hill coefficient (equilibrium only).</li>
+            <li><b>One kind of site</b>, 1:1 unless a ligand's Hill n box is ticked (equilibrium only).</li>
             <li><b>Full saturation at 1.</b> Fit R<sub>max</sub> to treat the plateau as unknown.</li>
             <li><b>Constant Gaussian noise</b>, so points can fall below 0 or above 1.</li>
             <li><b>Known, fully active [P]<sub>T</sub></b>, unless fitted in the quadratic model.</li>
@@ -1114,7 +1156,12 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
   <div class="layout">
     <div class="stage" id="stage">
     <div class="colL">
+    <div class="sethead"><h2>Settings</h2></div>
     <section class="panel params" aria-label="Experimental parameters">
+        <div class="pscn">
+          <div class="pscn-row"><label for="scnSel" class="sec">Scenario</label><select id="scnSel"></select></div>
+          <p class="scn-desc" id="scnDesc"></p>
+        </div>
         <div class="pcol pexp">
       <p class="sec">Experimental parameters</p>
       <div class="gridxp">
@@ -1137,9 +1184,6 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
       </div>
 
 
-      <div class="kinrow off" id="coopRow">
-        <label class="kintog"><span class="sw"><input type="checkbox" id="coopOn"><span></span></span>Add Cooperativity</label>
-      </div>
       <div class="kinrow off" id="kinRow">
         <label class="kintog"><span class="sw"><input type="checkbox" id="kinOn"><span></span></span>Add Kinetics</label>
         <span class="kmode" id="kinMode"></span>
@@ -1232,10 +1276,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
             <span id="mSpecificName">Specific binding</span>
           </label>
         </div>
-        <label class="chk nfit" title="Fit the Hill coefficient n in the specific binding model (it becomes the Hill model) instead of fixing n = 1">
-          <input type="checkbox" id="nFit">
-          <span>Fit <em>n</em></span>
-        </label>
+        <span></span>
         <label class="chk bfit bfs" title="Fit the plateau Rmax in the specific binding model instead of fixing it at 1">
           <input type="checkbox" id="rmaxSpec">
           <span>Fit R<sub>max</sub></span>
@@ -1254,22 +1295,33 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
           <input type="checkbox" id="rmaxQuad">
           <span>Fit R<sub>max</sub></span>
         </label>
-        <div class="mslot" id="kinSlot">
+        <div class="mslot hrow" id="hillSlot">
+          <label class="chk" title="Fit the Hill model: Kd and the Hill coefficient n">
+            <input type="checkbox" id="mHill">
+            <span>Hill model</span>
+          </label>
+        </div>
+        <span class="hrow"></span>
+        <label class="chk bfit bfh hrow" title="Fit the plateau Rmax in the Hill model instead of fixing it at 1">
+          <input type="checkbox" id="rmaxHill">
+          <span>Fit R<sub>max</sub></span>
+        </label>
+        <div class="mslot krow" id="kinSlot">
           <label class="chk">
             <input type="checkbox" id="mKinetic">
             <span>Kinetic 1:1</span>
           </label>
         </div>
-        <label class="chk klocal" title="Fit every replicate trace at every concentration on its own (its own kon, koff and Rmax) instead of one global fit">
+        <label class="chk klocal krow" title="Fit every replicate trace at every concentration on its own (its own kon, koff and Rmax) instead of one global fit">
           <input type="checkbox" id="kinLocal">
           <span>Fit local</span>
         </label>
-        <label class="chk bfit bfk" title="Fit the plateau Rmax in the global kinetic fit instead of fixing it at 1 (local fits always fit their own)">
+        <label class="chk bfit bfk krow" title="Fit the plateau Rmax in the global kinetic fit instead of fixing it at 1 (local fits always fit their own)">
           <input type="checkbox" id="rmaxKin">
           <span>Fit R<sub>max</sub></span>
         </label>
-        <span></span><span></span>
-        <label class="chk bfit bfkl" title="In the global kinetic fit, give each trace its own Rmax while kon and koff stay shared">
+        <span class="krow2"></span><span class="krow2"></span>
+        <label class="chk bfit bfkl krow2" title="In the global kinetic fit, give each trace its own Rmax while kon and koff stay shared">
           <input type="checkbox" id="rmaxKinLoc">
           <span>Local R<sub>max</sub></span>
         </label>
@@ -1380,8 +1432,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
           <div class="gcol">
             <div class="ge"><span class="gt"><b>f at [L]<sub>max</sub></b></span> — the true fraction bound at the top of the titration: how far up the curve the experiment is designed to reach.</div>
             <div class="ge"><span class="gt"><b>K<sub>d</sub> fit</b></span> — the dissociation constant the model returns.</div>
-            <div class="ge"><span class="gt"><b>K fit</b></span> — the Hill model's raw constant, in concentration<sup>n</sup>; shown only while <em>n</em> is fitted, when its K<sub>d</sub> is K<sup>1/n</sup>.</div>
-            <div class="ge"><span class="gt"><b>Hill n</b></span> — the Hill coefficient: the value entered for each ligand (simulated), or the one the fit recovered (Hill n under Equilibrium fit).</div>
+            <div class="ge"><span class="gt"><b>Hill n</b></span> — the Hill coefficient. Tick Hill n on a ligand card to simulate that ligand as cooperative with the value entered (equilibrium only; otherwise <em>n</em> = 1). Under Hill model it is the fitted value, and that model's K<sub>d</sub> is the half-saturating concentration, K<sup>1/n</sup>.</div>
           </div>
           <div class="gcol">
             <div class="ge"><span class="gt"><b>[P]<sub>T</sub> fit</b></span> — fitted protein concentration in the quadratic model. Useful when the active concentration is uncertain; it is only well defined when [P]<sub>T</sub> is near or above K<sub>d</sub>, where depletion shapes the curve. Otherwise, shows as <em>n.d.</em> (not determined) if it can't be fit.</div>
@@ -1428,7 +1479,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
       <h4 class="msub">Equilibrium</h4>
       <p>Each describes one ligand binding one kind of site and gives the fraction bound as f = R<sub>max</sub>·θ, where θ is the occupancy the model predicts and R<sub>max</sub> is the plateau the signal reaches at saturation.</p>
       <p class="eq"><span class="cm">specific binding</span>f = R<sub>max</sub> L<sub>T</sub> ⁄ ( K<sub>d</sub> + L<sub>T</sub> )</p>
-      <p class="eq"><span class="cm">Hill model (Fit n)</span>f = R<sub>max</sub> L<sub>T</sub><sup>n</sup> ⁄ ( K + L<sub>T</sub><sup>n</sup> ), &nbsp;K<sub>d</sub> = K<sup>1/n</sup></p>
+      <p class="eq"><span class="cm">Hill model</span>f = R<sub>max</sub> L<sub>T</sub><sup>n</sup> ⁄ ( K + L<sub>T</sub><sup>n</sup> ), &nbsp;K<sub>d</sub> = K<sup>1/n</sup></p>
       <p class="eq"><span class="cm">quadratic 1:1</span>f = R<sub>max</sub> [ (P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>) − <span class="rad">√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>)</span> ] ⁄ 2P<sub>T</sub></p>
       <p>Specific binding and the Hill model assume free ligand equals what you pipetted in; the Hill model adds a slope n for cooperativity, and its K<sub>d</sub> is the half-saturating concentration. The quadratic solves mass balance for both partners, so it needs [P]<sub>T</sub> and is strictly 1:1 — there is no Hill exponent to fit.</p>
       </section>
@@ -1523,6 +1574,7 @@ var state = {
   // one Fit Rmax switch for every model: both stored for the equilibrium code
   bmaxSpec: false,
   bmaxQuad: false,
+  bmaxHill: false,
   // the global kinetic fit fits Rmax by default
   kinR: true,
   // global kinetic fit: one Rmax per trace instead of one for all
@@ -1564,7 +1616,7 @@ var SCENARIOS = [
   { key:'ideal', learn:'One 1:1 titration with protein far below K<sub>d</sub> and a series that spans the whole curve. Both fits recover the true K<sub>d</sub>: the baseline for every other scenario.', title:'Ideal conditions',
     blurb:'Protein concentration well below Kd.',
     apply:function(){
-      state.fitSpecific = true; state.fitQuadratic = true; state.fitHill = false; state.scale = 'log';
+      state.fitSpecific = true; state.fitQuadratic = false; state.fitHill = false; state.scale = 'log';
       state.sd = 0.02;
       // each ligand topped out at 100*Kd and stepped down two-fold, so all three
       // are sampled identically relative to their own affinity
@@ -1598,19 +1650,19 @@ var SCENARIOS = [
     blurb:'3 curves with variable hill slopes',
     apply:function(){
       state.fitSpecific = true; state.fitQuadratic = false; state.fitHill = true; state.scale = 'log';
-      state.coop = true; state.kin = false;
+      state.kin = false;
       state.sd = 0.02;
       // 16 points of a 2-fold series down from 5000: the shallow n = 0.5 curve
       // needs the extra decades
       state.points = 16;
-      state.ligands[0] = { name:'n = 1',   on:true, pt:0.05, kd:50, n:1,   min:0.152588, max:5000, reps:3 };
-      state.ligands[1] = { name:'n = 2',   on:true, pt:0.05, kd:50, n:2,   min:0.152588, max:5000, reps:3 };
-      state.ligands[2] = { name:'n = 0.5', on:true, pt:0.05, kd:50, n:0.5, min:0.152588, max:5000, reps:3 };
+      state.ligands[0] = { name:'No cooperativity',   on:true, coop:true, pt:0.05, kd:50, n:1,   min:0.152588, max:5000, reps:3 };
+      state.ligands[1] = { name:'Positive',   on:true, coop:true, pt:0.05, kd:50, n:2,   min:0.152588, max:5000, reps:3 };
+      state.ligands[2] = { name:'Negative', on:true, coop:true, pt:0.05, kd:50, n:0.5, min:0.152588, max:5000, reps:3 };
     } },
   { key:'noise', card:'Heavy noise in duplicate. Add replicates to reduce Kd error and improve confidence.', more:'Add replicates and watch the Kd error shrink.', learn:'Noise SD 0.12 measured in duplicate. Raise Reps, or switch on Ligands B and C (6 and 12 replicates), and watch the K<sub>d</sub> error shrink.', title:'Noise and replicates',
     blurb:'Heavy noise in duplicate.',
     apply:function(){
-      state.fitSpecific = true; state.fitQuadratic = true; state.fitHill = false; state.scale = 'log';
+      state.fitSpecific = true; state.fitQuadratic = false; state.fitHill = false; state.scale = 'log';
       state.sd = 0.12;
       state.ligands[0] = { name:'Ligand A', on:true, pt:0.05, kd:10, n:1, min:0.1221, max:1000, reps:2 };
       state.ligands[1] = { name:'Ligand B', on:false, pt:0.05, kd:10, n:1, min:0.1221, max:1000, reps:6 };
@@ -1666,7 +1718,13 @@ var SCENARIOS = [
 /* ---------------- models ---------------- */
 
 // the Hill coefficient in force: a ligand's own n only while cooperativity is on
-function hn(L){ return state.coop ? num(L.n, 1) : 1; }
+// cooperativity is set per ligand (its Hill n box), and only at equilibrium:
+// the rate equations are 1:1, so with kinetics on every ligand binds with n = 1
+function hn(L){ return (!state.kin && L.coop) ? num(L.n, 1) : 1; }
+function syncCoop(){ state.coop = !state.kin && state.ligands.some(function(L){ return L.on && L.coop; }); }
+// the Hill model is offered for equilibrium and in-solution data; on a surface
+// the kinetic model takes its place
+function fitH(){ return !!state.fitHill && !surfOn(); }
 function thetaHill(Lf, Kd, n){
   if (Lf <= 0) return 0;
   var a = Math.pow(Lf / Kd, n);
@@ -1922,39 +1980,41 @@ function fitLigand(L, sim){
 
   if (state.fitSpecific){
     var fitB = state.bmaxSpec;
-    if (state.fitHill){
-      f = fit2(sim.raw, function(kh, n){ return function(x){ return thetaHill(x, kh, n); }; }, fitB);
-      th = fitB ? [f.kd, f.n, f.B] : [f.kd, f.n];
-      at = function(t){
-        var B = fitB ? t[2] : 1;
-        return function(x){ return B * thetaHill(x, t[0], t[1]); };
-      };
-      C = covOf(sim.raw, at, th);
-      // K = Khalf^n, so its error needs the delta method over both parameters
-      seK = null;
-      if (C){
-        g0 = f.n * Math.pow(f.kd, f.n - 1);
-        g1 = Math.pow(f.kd, f.n) * Math.log(f.kd);
-        v = g0 * g0 * C[0][0] + 2 * g0 * g1 * C[0][1] + g1 * g1 * C[1][1];
-        seK = (isFinite(v) && v > 0) ? Math.sqrt(v) : null;
-      }
-      out.push({ model:'specific', kHalf:f.kd, K:Math.pow(f.kd, f.n), n:f.n, fittedN:true,
-                 B:f.B, fittedB:fitB, seB: fitB ? seAt(C, 2) : null,
-                 seHalf: seAt(C, 0), seK: seK, seN: seAt(C, 1),
-                 rmse: rmseOf(sim.raw, at(th)) });
-    } else {
-      f = fit1(sim.raw, function(kh){ return function(x){ return thetaHill(x, kh, 1); }; }, fitB);
-      th = fitB ? [f.kd, f.B] : [f.kd];
-      at = function(t){
-        var B = fitB ? t[1] : 1;
-        return function(x){ return B * thetaHill(x, t[0], 1); };
-      };
-      C = covOf(sim.raw, at, th);
-      out.push({ model:'specific', kHalf:f.kd, K:f.kd, n:1, fittedN:false,
-                 B:f.B, fittedB:fitB, seB: fitB ? seAt(C, 1) : null,
-                 seHalf: seAt(C, 0), seK: seAt(C, 0), seN: null,
-                 rmse: rmseOf(sim.raw, at(th)) });
+    f = fit1(sim.raw, function(kh){ return function(x){ return thetaHill(x, kh, 1); }; }, fitB);
+    th = fitB ? [f.kd, f.B] : [f.kd];
+    at = function(t){
+      var B = fitB ? t[1] : 1;
+      return function(x){ return B * thetaHill(x, t[0], 1); };
+    };
+    C = covOf(sim.raw, at, th);
+    out.push({ model:'specific', kHalf:f.kd, K:f.kd, n:1, fittedN:false,
+               B:f.B, fittedB:fitB, seB: fitB ? seAt(C, 1) : null,
+               seHalf: seAt(C, 0), seK: seAt(C, 0), seN: null,
+               rmse: rmseOf(sim.raw, at(th)) });
+  }
+
+  // the Hill model: specific binding with the slope n fitted as well
+  if (fitH()){
+    var fitBh = state.bmaxHill;
+    f = fit2(sim.raw, function(kh, n){ return function(x){ return thetaHill(x, kh, n); }; }, fitBh);
+    th = fitBh ? [f.kd, f.n, f.B] : [f.kd, f.n];
+    at = function(t){
+      var B = fitBh ? t[2] : 1;
+      return function(x){ return B * thetaHill(x, t[0], t[1]); };
+    };
+    C = covOf(sim.raw, at, th);
+    // K = Khalf^n, so its error needs the delta method over both parameters
+    seK = null;
+    if (C){
+      g0 = f.n * Math.pow(f.kd, f.n - 1);
+      g1 = Math.pow(f.kd, f.n) * Math.log(f.kd);
+      v = g0 * g0 * C[0][0] + 2 * g0 * g1 * C[0][1] + g1 * g1 * C[1][1];
+      seK = (isFinite(v) && v > 0) ? Math.sqrt(v) : null;
     }
+    out.push({ model:'hill', kHalf:f.kd, K:Math.pow(f.kd, f.n), n:f.n, fittedN:true,
+               B:f.B, fittedB:fitBh, seB: fitBh ? seAt(C, 2) : null,
+               seHalf: seAt(C, 0), seK: seK, seN: seAt(C, 1),
+               rmse: rmseOf(sim.raw, at(th)) });
   }
 
   if (state.fitQuadratic){
@@ -2254,13 +2314,17 @@ function draw(){
     // stays visible when the two models agree and the marks coincide
     g.fits.slice().sort(function(a){ return a.model === 'quadratic' ? -1 : 1; }).forEach(function(f){
       if (!isFinite(f.kHalf) || f.kHalf < d[0] || f.kHalf > d[1]) return;
-      var kx = sx(f.kHalf, d), spec = f.model === 'specific';
-      // both marks the same size; the hollow specific-binding one is drawn last
+      var kx = sx(f.kHalf, d), spec = f.model === 'specific', hill = f.model === 'hill';
+      // both marks the same size; the hollow specific-binding one is drawn last.
+      // The Hill model's mark is a hollow diamond on a dashed line.
       var w = 5, top = ay + 4, base = ay + 12;
-      s += '<line class="kd-line' + (spec ? '' : ' dotted') + '" x1="' + kx + '" y1="' + M.t +
+      s += '<line class="kd-line' + (spec ? '' : hill ? ' dashed' : ' dotted') + '" x1="' + kx + '" y1="' + M.t +
            '" x2="' + kx + '" y2="' + (ay + 3) + '" stroke="' + gc + '"/>';
-      s += '<polygon points="' + (kx - w) + ',' + base + ' ' + (kx + w) + ',' + base + ' ' + kx + ',' + top +
-           '" fill="' + (spec ? 'var(--surface)' : gc) + '" stroke="' + gc + '" stroke-width="1.5"/>';
+      s += hill
+        ? '<polygon points="' + kx + ',' + (top - 1) + ' ' + (kx + w) + ',' + (top + 5) + ' ' + kx + ',' + (top + 11) + ' ' + (kx - w) + ',' + (top + 5) +
+          '" fill="var(--surface)" stroke="' + gc + '" stroke-width="1.5"/>'
+        : '<polygon points="' + (kx - w) + ',' + base + ' ' + (kx + w) + ',' + base + ' ' + kx + ',' + top +
+          '" fill="' + (spec ? 'var(--surface)' : gc) + '" stroke="' + gc + '" stroke-width="1.5"/>';
     });
   });
 
@@ -2271,11 +2335,14 @@ function draw(){
     var gc = col(g.idx % 3);
     g.fits.forEach(function(f){
       if (!f.fittedB || !isFinite(f.B)) return;
-      var spec = f.model === 'specific', ry = sy(f.B), w = 5, tip = M.l - 3, base = M.l - 11;
-      s += '<line class="kd-line' + (spec ? '' : ' dotted') + '" x1="' + (M.l - 2) + '" y1="' + ry.toFixed(1) +
+      var spec = f.model === 'specific', hill = f.model === 'hill', ry = sy(f.B), w = 5, tip = M.l - 3, base = M.l - 11;
+      s += '<line class="kd-line' + (spec ? '' : hill ? ' dashed' : ' dotted') + '" x1="' + (M.l - 2) + '" y1="' + ry.toFixed(1) +
            '" x2="' + (W - M.r) + '" y2="' + ry.toFixed(1) + '" stroke="' + gc + '"/>';
-      s += '<polygon points="' + base + ',' + (ry - w) + ' ' + base + ',' + (ry + w) + ' ' + tip + ',' + ry +
-           '" fill="' + (spec ? 'var(--surface)' : gc) + '" stroke="' + gc + '" stroke-width="1.5"/>';
+      s += hill
+        ? '<polygon points="' + (tip - 12) + ',' + ry + ' ' + (tip - 6) + ',' + (ry - w) + ' ' + tip + ',' + ry + ' ' + (tip - 6) + ',' + (ry + w) +
+          '" fill="var(--surface)" stroke="' + gc + '" stroke-width="1.5"/>'
+        : '<polygon points="' + base + ',' + (ry - w) + ' ' + base + ',' + (ry + w) + ' ' + tip + ',' + ry +
+          '" fill="' + (spec ? 'var(--surface)' : gc) + '" stroke="' + gc + '" stroke-width="1.5"/>';
     });
   });
 
@@ -2296,7 +2363,7 @@ function draw(){
       var ys = xs.map(function(x){
         return B * (f.model === 'quadratic' ? boundFrac(f.fittedPt ? f.pt : pt, x, f.kHalf, 1) : thetaHill(x, f.kHalf, f.n));
       });
-      s += '<path class="curve' + (f.model === 'quadratic' ? ' dotted' : '') + '" d="' +
+      s += '<path class="curve' + (f.model === 'quadratic' ? ' dotted' : f.model === 'hill' ? ' dashed' : '') + '" d="' +
            pathOf(xs, ys, d) + '" stroke="' + gc + '"/>';
     });
   });
@@ -2419,12 +2486,12 @@ function showTipAt(ux){
     wrap.className = 'tip-rows';
     rows.forEach(function(r){
       var key = document.createElement('i');
-      key.className = 'tip-k' + (r.model === 'quadratic' ? ' dotted' : '');
+      key.className = 'tip-k' + (r.model === 'quadratic' ? ' dotted' : r.model === 'hill' ? ' dashed' : '');
       key.style.borderTopColor = r.colour;
       var nm = document.createElement('span');
       nm.className = 'tip-n';
       nm.textContent = r.name + ' · ' +
-        (r.model === 'quadratic' ? 'quadratic' : specificName('short'));
+        (r.model === 'quadratic' ? 'quadratic' : r.model === 'hill' ? 'Hill' : 'specific');
       var val = document.createElement('span');
       val.className = 'tip-v';
       val.textContent = r.y.toFixed(3);
@@ -3024,7 +3091,7 @@ function applyLayout(){
   // design notes go beside; the rest stays under the panels
   var accs = document.getElementById('accs'), side2 = document.getElementById('accsR');
   var dpn = document.getElementById('designPanel');
-  var notesBeside = !beside && window.innerWidth >= 1500;
+  var notesBeside = false;   // design notes always sit below the results, full width
   if (notesBeside){
     if (side2.parentNode !== colR) colR.appendChild(side2);
     if (dpn.parentNode !== side2) side2.appendChild(dpn);
@@ -3073,8 +3140,11 @@ function drawKin(){
     return '<text x="' + (px + 8) + '" y="' + (m.t + 14) + '" fill="var(--muted)" font-size="11" font-family="var(--sans)" font-weight="600" letter-spacing="0.06em">' + txt + '</text>';
   };
   s += '<rect x="' + m.l + '" y="' + m.t + '" width="' + (x(ta) - m.l) + '" height="' + ih + '" fill="var(--assoc)"/>';
-  s += phaseLab(m.l, 'ASSOCIATION');
-  if (diss) s += phaseLab(x(ta), 'DISSOCIATION');
+  // each label fits its phase: full word, then short, then none (about 7.7 px a letter)
+  var fitLab = function(room, long, short){ return room >= long.length * 7.7 + 14 ? long : room >= short.length * 7.7 + 14 ? short : ''; };
+  var la = fitLab(x(ta) - m.l, 'ASSOCIATION', 'ASSOC.');
+  if (la) s += phaseLab(m.l, la);
+  if (diss){ var ld = fitLab(m.l + iw - x(ta), 'DISSOCIATION', 'DISSOC.'); if (ld) s += phaseLab(x(ta), ld); }
   [0, 0.25, 0.5, 0.75, 1].forEach(function(v){
     s += '<line x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="gridline"/>';
     s += '<text x="' + (m.l - 12) + '" y="' + (y(v) + 5) + '" text-anchor="end" class="tick">' + v.toFixed(2) + '</text>';
@@ -3320,8 +3390,8 @@ function eqNotes(){
   };
   var top = D.filter(function(x){ return x.top < 0.9 - 1e-6; });
   // why the top matters depends on what is fitted alongside Kd
-  var freeB = (state.fitSpecific && state.bmaxSpec) || (state.fitQuadratic && state.bmaxQuad);
-  var freeN = state.coop && state.fitHill;
+  var freeB = (state.fitSpecific && state.bmaxSpec) || (fitH() && state.bmaxHill) || (state.fitQuadratic && state.bmaxQuad);
+  var freeN = fitH();
   if (top.length) notes.push('<b>The highest concentration is too low.</b> ' + top.map(function(x){
       var lo = Math.min(x.lo, x.loNeed);
       return x.tag + ' reaches only ' + pct(x.top) + ' bound at ' + fmt(x.hi, 3) + ' ' + u +
@@ -3366,9 +3436,9 @@ function eqNotes(){
   var noisy = sd >= 0.1 - 1e-9 ? D.filter(function(x){ return best(x); }) : [];
   // parameters fitted beyond Kd, which noise makes it worth fixing
   var extra = [];
-  if (state.fitSpecific && state.fitHill) extra.push('<em>n</em> = 1');
+  if (fitH()) extra.push('<em>n</em> = 1');
   if (state.fitQuadratic && state.fitPt) extra.push('[P]<sub>T</sub>');
-  if ((state.fitSpecific && state.bmaxSpec) || (state.fitQuadratic && state.bmaxQuad)) extra.push('R<sub>max</sub>, if the plateau is known');
+  if ((state.fitSpecific && state.bmaxSpec) || (fitH() && state.bmaxHill) || (state.fitQuadratic && state.bmaxQuad)) extra.push('R<sub>max</sub>, if the plateau is known');
   // free parameters in a fit, and how closely its RMSE can match the noise SD:
   // an RMSE estimates the SD to about 1/sqrt(2(N - p))
   var nPar = function(f){ return 1 + (f.fittedN ? 1 : 0) + (f.fittedB ? 1 : 0) + (f.fittedPt ? 1 : 0); };
@@ -3392,11 +3462,11 @@ function eqNotes(){
     if (f.rmse > sd * (1 + 3 * relRm(x, f)) && f.rmse - sd > 0.01) miss.push({ x: x, f: f });
   }); });
   // one note per model, so each names its own likely cause
-  [['specific', specificName('cap') === 'Hill model' ? 'Hill model' : 'Specific Binding'], ['quadratic', 'Quadratic 1:1']].forEach(function(m){
+  [['specific', 'Specific Binding'], ['hill', 'Hill model'], ['quadratic', 'Quadratic 1:1']].forEach(function(m){
     var mm = miss.filter(function(o){ return o.f.model === m[0]; });
     if (!mm.length) return;
     var why = [];
-    if (m[0] === 'specific' && mm.some(function(o){ return o.x.pt > 0.1 * o.x.kd; }))
+    if (m[0] !== 'quadratic' && mm.some(function(o){ return o.x.pt > 0.1 * o.x.kd; }))
       why.push('With [P]<sub>T</sub> above K<sub>d</sub>/10, ' + (m[1] === 'Hill model' ? 'the Hill model' : 'specific binding') + ' ignores ligand depletion; the quadratic model accounts for it.');
     if (mm.some(function(o){ return o.x.n !== 1 && !o.f.fittedN; }))
       why.push('A Hill coefficient other than 1 makes the curve steeper or shallower than a 1:1 model can follow.');
@@ -3462,19 +3532,23 @@ function eqNotes(){
   // measures nothing about the binding and only absorbs what bends the curve
   // away from 1:1, so its midpoint is an assay EC50, never a Kd. Always said,
   // whether or not the fit looks good - a good-looking fit is the trap.
-  if (!state.coop && state.fitSpecific && state.fitHill){
-    var hf = D.map(function(x){ return { x: x, f: x.g.fits.filter(function(f){ return f.model === 'specific' && f.fittedN; })[0] }; })
-      .filter(function(o){ return o.f; });
+  if (fitH()){
+    // ligands whose Hill n box is unticked bind 1:1, so the Hill model's n measures nothing
+    var hf = D.map(function(x){ return { x: x, f: x.g.fits.filter(function(f){ return f.model === 'hill'; })[0] }; })
+      .filter(function(o){ return o.f && (state.kin || !o.x.g.L.coop); });
     if (hf.length){
       var cause = [];
       if (notEq) cause.push('data collected before equilibrium');
       if (hf.some(function(o){ return o.x.pt > 0.1 * o.x.kd; })) cause.push('ligand depletion');
-      var ec = '<b>Overfitting with Fit <em>n</em>: report as EC<sub>50</sub>, not K<sub>d</sub>' +
-        (hf.some(function(o){ return o.x.pt > 0.1 * o.x.kd; }) ? ', or fit an alternate model' : '') + '.</b> Cooperativity is off, so every ligand binds 1:1 (<em>n</em> = 1), but the Hill model is fitting <em>n</em>. ' +
+      var ec = '<b>Overfitting with the Hill model: report as EC<sub>50</sub>, not K<sub>d</sub>' +
+        (hf.some(function(o){ return o.x.pt > 0.1 * o.x.kd; }) ? ', or fit an alternate model' : '') + '.</b> ' +
+        (state.kin ? 'With kinetics on, every ligand binds' : hf.length === D.length ? (many ? 'No ligand has Hill n ticked, so each binds' : 'Hill n is not ticked, so this ligand binds')
+          : hf.map(function(o){ return o.x.tag; }).join(', ') + (hf.length > 1 ? ' have' : ' has') + ' Hill n unticked, so ' + (hf.length > 1 ? 'they bind' : 'it binds')) +
+        ' 1:1 (<em>n</em> = 1), but the Hill model fits <em>n</em>. ' +
         hf.map(function(o){ return o.x.tag + ' returns <em>n</em> = ' + pm(o.f.n, o.f.seN) + ' and a midpoint of ' + fmt(o.f.kHalf, 3) + ' ' + u + ' (true K<sub>d</sub> ' + fmt(o.x.kd, 3) + ' ' + u + ')'; }).join('; ') +
         '. A Hill slope fitted to single-site binding does not measure cooperativity; it overfits experimental deviations from the 1:1 model.' +
         (cause.length ? ' A good fit does not solve the problem; it hides it, which in this case is ' + cause.join(' and ') + '. Interpret the midpoint only as an EC<sub>50</sub> for this assay.'
-          : ' Nothing distorts this curve, so <em>n</em> lands near 1, but the extra free parameter only widens the error. Interpret the midpoint only as an EC<sub>50</sub> for this assay, and fix <em>n</em> = 1.');
+          : ' Nothing distorts this curve, so <em>n</em> lands near 1, but the extra free parameter only widens the error. Interpret the midpoint only as an EC<sub>50</sub> for this assay, and use specific binding (<em>n</em> = 1).');
       notes.unshift(ec);
     }
   }
@@ -3994,7 +4068,7 @@ function copyText(text, sayId){
 // fitted it is the Hill equation, so it is named for what it actually is.
 // 'cap' for a label or table cell, 'the' for running prose, 'short' for a key
 function specificName(style){
-  var hill = state.fitHill;
+  var hill = false;   // the Hill model is now its own model
   if (style === 'the')   return hill ? 'the Hill model' : 'specific binding';
   if (style === 'low')   return hill ? 'Hill model' : 'specific binding';
   if (style === 'short') return hill ? 'Hill' : 'specific';
@@ -4083,11 +4157,16 @@ function renderResultsT(){
 
   if (state.fitSpecific){
     sec(specificName('cap'));
-    if (state.fitHill) line('K fit (' + u + '<sup>n</sup>)', each('specific', function(f){ return f.fittedN ? pm(f.K, f.seK) : '—'; }));
     line('K<sub>d</sub> fit (' + nt(u) + ')', each('specific', function(f){ return pm(f.kHalf, f.seHalf); }));
-    if (state.fitHill) line('Hill n', each('specific', function(f){ return pm(f.n, f.seN); }));
     if (state.bmaxSpec) line('R<sub>max</sub>', each('specific', function(f){ return pm(f.B, f.seB); }));
     line(rmseLab, each('specific', function(f){ return f.rmse.toFixed(3); }), rmseTitle);
+  }
+  if (fitH()){
+    sec('Hill model');
+    line('K<sub>d</sub> fit (' + nt(u) + ')', each('hill', function(f){ return pm(f.kHalf, f.seHalf); }));
+    line('Hill n', each('hill', function(f){ return pm(f.n, f.seN); }));
+    if (state.bmaxHill) line('R<sub>max</sub>', each('hill', function(f){ return pm(f.B, f.seB); }));
+    line(rmseLab, each('hill', function(f){ return f.rmse.toFixed(3); }), rmseTitle);
   }
   if (state.fitQuadratic){
     sec('Quadratic 1:1');
@@ -4096,7 +4175,7 @@ function renderResultsT(){
     if (state.bmaxQuad) line('R<sub>max</sub>', each('quadratic', function(f){ return pm(f.B, f.seB); }));
     line(rmseLab, each('quadratic', function(f){ return f.rmse.toFixed(3); }), rmseTitle);
   }
-  if (!state.fitSpecific && !state.fitQuadratic)
+  if (!state.fitSpecific && !state.fitQuadratic && !fitH())
     rows.push('<tr><td class="msg" colspan="' + ncol + '">Choose at least one model to fit. The simulated data are plotted.</td></tr>');
 
   if (kin){
@@ -4182,7 +4261,7 @@ function renderResultsW(){
       'font-family:var(--sans)">' + text + '</td></tr>' + pad(nlig - 1, cols);
   };
 
-  if (!state.fitSpecific && !state.fitQuadratic && !(surfOn() && state.fitKin)){
+  if (!state.fitSpecific && !state.fitQuadratic && !fitH() && !(surfOn() && state.fitKin)){
     // no columns to name, so the header is reserved blank rather than dropped
     thead.innerHTML = '<tr class="ph suprow"><th rowspan="3">Ligand</th><th class="suphd" colspan="2">x</th><th class="suphd gl">x</th></tr>' +
       '<tr class="ph">' +
@@ -4200,12 +4279,11 @@ function renderResultsW(){
   // would repeat down the whole table, and the control already says so.
   // Units run inline so the column labels stay one line tall: the model name
   // above them is the extra row, and the header ends up no deeper than before.
-  var showHalf = state.fitSpecific && state.fitHill;
   var rmseH = '<span title="Root-mean-square residual over every replicate point; a correct model lands near the noise SD (' +
     sig(state.sd, 3) + ')">RMSE</span>';
-  var specCols = (showHalf ? ['K fit (' + nt(u) + '<sup>n</sup>)'] : [])
-    .concat(['K<sub>d</sub> fit (' + nt(u) + ')'], showHalf ? ['Hill <span class="nt">n</span>'] : [],
-            state.bmaxSpec ? ['R<sub>max</sub>'] : [], [rmseH]);
+  var specCols = ['K<sub>d</sub> fit (' + nt(u) + ')'].concat(state.bmaxSpec ? ['R<sub>max</sub>'] : [], [rmseH]);
+  var hillOn = fitH();
+  var hillCols = ['K<sub>d</sub> fit (' + nt(u) + ')', 'Hill <span class="nt">n</span>'].concat(state.bmaxHill ? ['R<sub>max</sub>'] : [], [rmseH]);
   var quadCols = ['K<sub>d</sub> fit (' + nt(u) + ')']
     .concat(state.fitPt ? ['[P]<sub>T</sub> fit (' + nt(u) + ')'] : [], state.bmaxQuad ? ['R<sub>max</sub>'] : [], [rmseH]);
 
@@ -4222,7 +4300,7 @@ function renderResultsW(){
   var dissCol = kin && surfOn();
   if (dissCol) kinCols.push('% dissociated');
   var ssN = kin ? kinCols.length : 0;
-  var fitN = (state.fitSpecific ? specCols.length : 0) + (state.fitQuadratic ? quadCols.length : 0);
+  var fitN = (state.fitSpecific ? specCols.length : 0) + (hillOn ? hillCols.length : 0) + (state.fitQuadratic ? quadCols.length : 0);
   // surface-bound: the global kinetic fit comes first, as the primary analysis
   var surf = surfOn() && state.fitKin, kLoc = surf && state.kinLocal, kR = kLoc || state.kinR;
   var kfCols = surf ? ['k<sub>on</sub> fit (M⁻¹s⁻¹)', 'k<sub>off</sub> fit (s⁻¹)', 'K<sub>d</sub> fit (' + nt(u) + ')'].concat(kR ? ['R<sub>max</sub>'] : [],
@@ -4257,6 +4335,10 @@ function renderResultsW(){
       specificName('cap') + '</th>';
     specCols.forEach(function(t, i){ h2 += '<th' + (i === 0 ? ' class="gl"' : '') + '>' + t + '</th>'; });
   }
+  if (hillOn){
+    h1 += '<th class="grpth gl" data-grp="hill" colspan="' + hillCols.length + '">Hill model</th>';
+    hillCols.forEach(function(t, i){ h2 += '<th' + (i === 0 ? ' class="gl"' : '') + '>' + t + '</th>'; });
+  }
   if (state.fitQuadratic){
     h1 += '<th class="grpth gl" data-grp="quadratic" colspan="' + quadCols.length + '">Quadratic 1:1</th>';
     quadCols.forEach(function(t, i){ h2 += '<th' + (i === 0 ? ' class="gl"' : '') + '>' + t + '</th>'; });
@@ -4265,7 +4347,7 @@ function renderResultsW(){
   // every other column label spans both rows
   if (kin) h2 = h2.replace(/<th(?![^>]*eqgrp)/g, '<th rowspan="2"');
   thead.innerHTML = hA + '</tr>' + h1 + '</tr>' + h2 + '</tr>' + (kin ? '<tr class="colrow">' + h3 + '</tr>' : '');
-  var ncol = 3 + (kin ? 1 : 0) + (state.coop ? 1 : 0) + (state.fitSpecific ? specCols.length : 0) +
+  var ncol = 3 + (kin ? 1 : 0) + (state.coop ? 1 : 0) + (state.fitSpecific ? specCols.length : 0) + (hillOn ? hillCols.length : 0) +
                  (state.fitQuadratic ? quadCols.length : 0) + (kin ? kinCols.length : 0) + kfCols.length;
 
   if (!c.groups.length){
@@ -4321,11 +4403,15 @@ function renderResultsW(){
     }
     var sp = pick('specific');
     if (state.fitSpecific && sp){
-      if (showHalf) rows += '<td class="gl">' + (sp.fittedN ? pm(sp.K, sp.seK) : '\u2014') + '</td>';
-      rows += '<td' + (showHalf ? '' : ' class="gl"') + '>' + pm(sp.kHalf, sp.seHalf) + '</td>';
-      if (showHalf) rows += '<td>' + pm(sp.n, sp.seN) + '</td>';
+      rows += '<td class="gl">' + pm(sp.kHalf, sp.seHalf) + '</td>';
       if (state.bmaxSpec) rows += '<td>' + pm(sp.B, sp.seB) + '</td>';
       rows += '<td>' + sp.rmse.toFixed(3) + '</td>';
+    }
+    var hl = pick('hill');
+    if (hillOn && hl){
+      rows += '<td class="gl">' + pm(hl.kHalf, hl.seHalf) + '</td><td>' + pm(hl.n, hl.seN) + '</td>';
+      if (state.bmaxHill) rows += '<td>' + pm(hl.B, hl.seB) + '</td>';
+      rows += '<td>' + hl.rmse.toFixed(3) + '</td>';
     }
     var qd = pick('quadratic');
     if (state.fitQuadratic && qd){
@@ -4375,9 +4461,10 @@ function alignModels(){
   var row = document.getElementById('modelsRow');
   if (!row) return;
   var slots = row.querySelectorAll('.mslot');
-  slots[0].classList.toggle('off', !state.fitSpecific);
-  slots[1].classList.toggle('off', !state.fitQuadratic);
-  if (slots[2]) slots[2].classList.toggle('off', !(surfOn() && state.fitKin));
+  document.getElementById('mSpecific').closest('.mslot').classList.toggle('off', !state.fitSpecific);
+  document.getElementById('mQuadratic').closest('.mslot').classList.toggle('off', !state.fitQuadratic);
+  document.getElementById('hillSlot').classList.toggle('off', !state.fitHill);
+  document.getElementById('kinSlot').classList.toggle('off', !(surfOn() && state.fitKin));
 }
 
 function renderChrome(){
@@ -4387,10 +4474,13 @@ function renderChrome(){
     '<i><span class="dotmark"></span>mean ± SD</i>' +
     (state.fitQuadratic ? '<i><span class="glyph dash"></span>quadratic fit</i>' : '') +
     (state.fitSpecific ? '<i><span class="glyph"></span>' + specificName('short') + ' fit</i>' : '') +
+    (fitH() ? '<i><span class="glyph dash2"></span>Hill fit</i>' : '') +
     (state.fitQuadratic ? '<i><span>▲ K<sub>d</sub>, quadratic</span></i>' : '') +
     (state.fitSpecific ? '<i><span>△ K<sub>d</sub>, ' + specificName('short') + '</span></i>' : '') +
+    (fitH() ? '<i><span>◇ K<sub>d</sub>, Hill</span></i>' : '') +
     (state.fitQuadratic && state.bmaxQuad ? '<i><span>▶ R<sub>max</sub>, quadratic</span></i>' : '') +
     (state.fitSpecific && state.bmaxSpec ? '<i><span>▷ R<sub>max</sub>, ' + specificName('short') + '</span></i>' : '') +
+    (fitH() && state.bmaxHill ? '<i><span>◇ R<sub>max</sub>, Hill</span></i>' : '') +
     (state.kin ? '<i><span class="glyph true"></span>true equilibrium</i>' : '');
 
   document.getElementById('legend').innerHTML = state.ligands.map(function(L, i){
@@ -4422,8 +4512,11 @@ function renderChrome(){
   kRl.parentNode.classList.toggle('off', !kRlOK);
   kRb.parentNode.title = state.kinLocal ? 'Local fits always fit their own Rmax' : 'Fit the plateau Rmax in the global kinetic fit instead of fixing it at 1';
   document.getElementById('ptFit').checked = !!state.fitPt;
-  document.getElementById('nFit').checked = !!state.fitHill;
-  document.getElementById('nFit').parentNode.classList.toggle('off', !state.fitSpecific);
+  document.getElementById('mHill').checked = !!state.fitHill;
+  document.getElementById('rmaxHill').checked = !!state.bmaxHill;
+  document.getElementById('rmaxHill').parentNode.classList.toggle('off', !state.fitHill);
+  // on a surface the kinetic model takes the Hill model's place in the list
+  document.getElementById('modelsRow').classList.toggle('surf', surfOn());
   document.getElementById('ptFit').parentNode.classList.toggle('off', !state.fitQuadratic);
   document.getElementById('scaleLog').setAttribute('aria-pressed', String(state.scale === 'log'));
   document.getElementById('scaleLin').setAttribute('aria-pressed', String(state.scale !== 'log'));
@@ -4712,7 +4805,10 @@ function renderLigands(){
             : fieldRow(i, 'kd', 'K<sub>d</sub> (' + state.unit + ')', 'value="' + L.kd + '" min="0" step="any"', dot);
         })() +
         (state.kin ? kinRowHtml(L, i) : '') +
-        (state.coop ? fieldRow(i, 'n', 'Hill n', 'value="' + L.n + '" min="0.2" max="6" step="0.1"') : '') +
+        // equilibrium only: tick Hill n to make this ligand cooperative
+        (!state.kin ? '<div class="hcell"><label class="hchk" title="Simulate cooperative binding for this ligand with the Hill coefficient beside it (equilibrium only)">' +
+          '<input type="checkbox" data-f="coop" data-i="' + i + '"' + (L.coop ? ' checked' : '') + '>Hill n</label>' +
+          '<input type="number" id="n' + i + '" data-f="n" data-i="' + i + '" value="' + num(L.n, 1) + '" min="0.2" max="6" step="0.1"' + (L.coop ? '' : ' disabled') + '></div>' : '') +
       '</div>';
     return '<div class="lig ' + (L.on ? 'on' : 'off') + '">' + head + body + '</div>';
   }).join('');
@@ -4730,7 +4826,7 @@ function renderLigands(){
   host.querySelectorAll('.cpy').forEach(function(btn){
     btn.addEventListener('click', function(){
       var i = +btn.getAttribute('data-cp'), A = state.ligands[0], L = state.ligands[i];
-      ['pt','kd','n','min','max','dil','reps','kon','koff','kcalc'].forEach(function(f){ L[f] = A[f]; });
+      ['pt','kd','n','coop','min','max','dil','reps','kon','koff','kcalc'].forEach(function(f){ L[f] = A[f]; });
       touched();
       reseed();
       renderAll();
@@ -4745,6 +4841,12 @@ function renderLigands(){
     el.addEventListener('input', function(){
       var i = +el.getAttribute('data-i'), f = el.getAttribute('data-f'), L = state.ligands[i];
       if (f === 'on'){ L.on = el.checked; reseed(); renderAll(); return; }
+      if (f === 'coop'){
+        L.coop = el.checked;
+        // a cooperative ligand brings the Hill model in, so the two fits can be compared
+        if (L.coop && !state.fitHill) state.fitHill = true;
+        touched(); reseed(); renderAll(); return;
+      }
       if (f === 'name'){ L.name = el.value || ('Ligand ' + 'ABC'[i]); redraw(); return; }
       if (f === 'kon' || f === 'koff'){
         // rate constants change the kinetics only: the equilibrium data stay put
@@ -4803,6 +4905,7 @@ function touched(){
 /* ---------------- render ---------------- */
 
 function redraw(){
+  syncCoop();
   state.ligands.forEach(syncK);
   kinLayout();
   build();
@@ -4817,6 +4920,7 @@ function redraw(){
   if (state.kin){ draw(); drawKin(); }
 }
 function renderAll(){
+  syncCoop();
   renderLigands();
   syncScenario();
   document.getElementById('unit').value = state.unit;
@@ -4832,8 +4936,6 @@ function renderAll(){
   document.getElementById('surfOn').checked = state.surf;
   var td = document.getElementById('kinTd');
   td.value = state.td; td.disabled = !state.surf;
-  document.getElementById('coopOn').checked = state.coop;
-  document.getElementById('coopRow').classList.toggle('off', !state.coop);
   redraw();
 }
 
@@ -4845,8 +4947,11 @@ document.getElementById('mSpecific').addEventListener('change', function(){
 document.getElementById('mQuadratic').addEventListener('change', function(){
   state.fitQuadratic = this.checked; touched(); redraw();
 });
-document.getElementById('nFit').addEventListener('change', function(){
+document.getElementById('mHill').addEventListener('change', function(){
   state.fitHill = this.checked; touched(); redraw();
+});
+document.getElementById('rmaxHill').addEventListener('change', function(){
+  state.bmaxHill = this.checked; touched(); redraw();
 });
 document.getElementById('ptFit').addEventListener('change', function(){
   state.fitPt = this.checked; touched(); redraw();
@@ -4885,19 +4990,9 @@ document.getElementById('npts').addEventListener('blur', function(){
   if (n === state.points) return;
   setPoints(n);
 });
-document.getElementById('coopOn').addEventListener('change', function(){
-  state.coop = this.checked;
-  // one extension at a time: cooperativity and kinetics are exclusive
-  // the quadratic model has no Hill slope, so cooperativity fits the Hill
-  // model alone; switching it off brings the quadratic back
-  if (state.coop){ state.kin = false; state.fitSpecific = true; state.fitQuadratic = false; state.fitHill = true; }
-  else { state.fitHill = false; state.fitQuadratic = true; }
-  touched(); reseed();
-  renderAll();
-});
 document.getElementById('kinOn').addEventListener('change', function(){
   state.kin = this.checked;
-  if (state.kin && state.coop){ state.coop = false; state.fitHill = false; touched(); reseed(); }
+  reseed();   // cooperative ligands bind 1:1 while kinetics is on
   // kinetics fits the specific-binding model alone; switching it off brings
   // the quadratic back
   state.fitQuadratic = !state.kin;
@@ -5234,6 +5329,7 @@ function showTab(name, fromHash){
   }
   // the plots measure their boxes, so draw them again once they can be seen
   if (name === 'terms') setTimeout(function(){ termsSpy(); }, 0);
+  if (name === 'simulator') liftPanel();
   if (name === 'simulator' && cache){ applyLayout(); fitWide(); draw(); alignModels(); drawKin(); alignResultCols(); }
   window.scrollTo(0, 0);
 }
@@ -5268,6 +5364,25 @@ var termsSpy = function(){};
   window.addEventListener('scroll', spy, { passive: true });
   termsSpy = spy;
 })();
+
+// how far the settings panel rises to meet the top of the header (wide screens only)
+function liftPanel(){
+  var stage = document.getElementById('stage'), hd = document.querySelector('header');
+  if (!stage || !hd) return;
+  stage.style.setProperty('--lift', '0px');
+  if (window.innerWidth <= 1000 || document.getElementById('paneSimulator').hidden) return;
+  var hr = hd.getBoundingClientRect(), d = stage.getBoundingClientRect().top - hr.top;
+  stage.style.setProperty('--lift', Math.max(0, d) + 'px');
+  // the Settings heading is as tall as the page header, so the two rules line up and the
+  // panel below it starts level with the curve (the column's own gap is 12px)
+  stage.style.setProperty('--hdh', hr.height + 'px');
+  var gap = d - hr.height - 12;
+  stage.style.setProperty('--setgap', gap + 'px');
+  // then nudge so the panel's top edge meets the curve panel's exactly
+  var pan = stage.querySelector('.colL > .params'), cm = stage.querySelector('.colM');
+  if (pan && cm){ gap = gap - (pan.getBoundingClientRect().top - cm.getBoundingClientRect().top); stage.style.setProperty('--setgap', gap + 'px'); }
+}
+window.addEventListener('resize', liftPanel);
 
 var resizeTimer = null;
 window.addEventListener('resize', function(){
