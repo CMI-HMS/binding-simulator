@@ -1640,8 +1640,8 @@ var SCENARIOS = [
       state.ligands[1] = { name:'Ligand B', on:false, pt:0.05, kd:50,  n:1, min:0.6104,  max:5000,  reps:3 };
       state.ligands[2] = { name:'Ligand C', on:false, pt:0.05, kd:500, n:1, min:6.104,   max:50000, reps:3 };
     } },
-  { key:'depletion', card:'Protein at 100× Kd consumes its ligand shifting EC50. Use quadratic model to fit.', more:'The quadratic model recovers the true Kd.', learn:'Protein at 100× K<sub>d</sub> binds most of the ligand added, so the midpoint follows the protein concentration, not the affinity. Specific binding is far off; the quadratic model recovers K<sub>d</sub>.', title:'Ligand depletion',
-    blurb:'Protein at 100× Kd consumes its ligand shifting EC50.',
+  { key:'depletion', card:'Protein at 100× Kd consumes its ligand, shifting EC50. Use quadratic model to fit.', more:'The quadratic model recovers the true Kd.', learn:'Protein at 100× K<sub>d</sub> binds most of the ligand added, so the midpoint follows the protein concentration, not the affinity. Specific binding is far off; the quadratic model recovers K<sub>d</sub>.', title:'Ligand depletion',
+    blurb:'Protein at 100× Kd consumes its ligand, shifting EC50.',
     apply:function(){
       state.fitSpecific = true; state.fitQuadratic = true; state.fitHill = false; state.scale = 'log';
       state.sd = 0.02;
