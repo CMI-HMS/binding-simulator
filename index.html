@@ -961,12 +961,19 @@ details.dnote > p{margin:0 0 8px 23px}
 details.dacc .rc-notes.dnotes{gap:0;padding:0 0 8px 15px}
 
 /* page tabs: Home, Simulator, Models and terms */
-.ptabs{display:inline-flex;gap:2px;margin-left:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:0 0 auto}
+.ptabs{display:inline-flex;gap:2px;margin-left:clamp(12px,2.5vw,40px);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:0 0 auto}
 .ptabs button{font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);background:none;border:0;border-radius:7px;padding:6px 18px;cursor:pointer}
 .ptabs button:hover{color:var(--ink)}
 .ptabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .ptabs button:focus-visible{outline:2px solid var(--on);outline-offset:1px}
 header{justify-content:flex-start!important}
+/* wide screens: the tabs sit at the centre of the page. On the Simulator the header
+   stops short of the 290 px settings column, so its centre shifts by half of that. */
+@media (min-width:1101px){
+  header{position:relative;min-height:52px}
+  header > .ptabs{position:absolute;left:50%;top:calc(50% - 3px);transform:translate(-50%,-50%);margin:0;white-space:nowrap}
+  header:not(.off-sim) > .ptabs{left:calc(50% + 151px)}
+}
 header > .scnrow{flex:1 1 0}
 header.off-sim > .scnrow{visibility:hidden}
 /* not enough room for all three on one line: the scenario row drops below */
