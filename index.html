@@ -1359,14 +1359,12 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 
   <div class="accs" id="accs">
 
-      <details class="panel kone" id="kinAcc" hidden>
+      <details class="panel kone dpanel" id="designPanel">
         <summary>
-          <h2 class="ph2">Steady-State Results</h2>
-          <span class="kacc-sub" id="kinAccSub"></span>
-          <span class="export kacc-x"><button type="button" id="kinAccCopy">Copy table</button>
-            <span class="said" id="kinAccSaid" role="status" aria-live="polite"></span></span>
+          <h2 class="ph2" id="designH">Experiment design notes</h2>
+          <span class="dsum" id="designSub"></span>
         </summary>
-        <div class="kcols" id="kinCols"></div>
+        <div class="dcols" id="designNotes"></div>
       </details>
 
       <details class="panel kone" id="kfAcc" hidden>
@@ -1379,12 +1377,14 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
         <div class="kcols" id="kfCols"></div>
       </details>
 
-      <details class="panel kone dpanel" id="designPanel">
+      <details class="panel kone" id="kinAcc" hidden>
         <summary>
-          <h2 class="ph2" id="designH">Experiment design notes</h2>
-          <span class="dsum" id="designSub"></span>
+          <h2 class="ph2">Steady-State Results</h2>
+          <span class="kacc-sub" id="kinAccSub"></span>
+          <span class="export kacc-x"><button type="button" id="kinAccCopy">Copy table</button>
+            <span class="said" id="kinAccSaid" role="status" aria-live="polite"></span></span>
         </summary>
-        <div class="dcols" id="designNotes"></div>
+        <div class="kcols" id="kinCols"></div>
       </details>
 
   </div><!-- /accs -->
@@ -3104,7 +3104,7 @@ function applyLayout(){
     if (dpn.parentNode !== side2) side2.appendChild(dpn);
     colR.hidden = false;
   } else if (dpn.parentNode === side2){
-    accs.appendChild(dpn);
+    accs.insertBefore(dpn, accs.firstChild);
   }
   stage.classList.toggle('notes-beside', notesBeside);
   document.getElementById('kinAcc').hidden = !state.kin;
@@ -3514,7 +3514,7 @@ function eqNotes(){
   // the verdict is on the experiment's design alone, so the models and fit
   // options chosen (and the RMSE notes they raise) never change it
   if (!notes.filter(function(t){ return !/RMSE above noise SD/.test(t.slice(0, 80)); }).length) notes.push(notEq
-    ? '<b>' + (many ? 'Every titration would be' : 'The titration would be') + ' well designed at equilibrium.</b> ' + range + mid
+    ? '<b>' + (many ? 'Every titration would be' : 'The titration would be') + ' well designed if fully equilibrated.</b> ' + range + mid
     : '<b>' + (many ? 'Every titration is' : 'The titration is') + ' well designed' + (state.kin ? ' at equilibrium' : '') + '.</b> ' + range + mid);
   if (notEq) notes.unshift(notEq);
   // Fit [P]T where the curve departs from equilibrium 1:1 binding for some
