@@ -1646,8 +1646,11 @@ var SCENARIOS = [
       state.fitSpecific = true; state.fitQuadratic = true; state.fitHill = false; state.scale = 'log';
       state.sd = 0.02;
       state.ligands[0] = { name:'Ligand A', on:true, pt:100, kd:1, n:1, min:0.1221, max:1000, reps:3 };
-      state.ligands[1] = { name:'Ligand B', on:false, pt:100, kd:1, n:1, min:0.1221, max:1000, reps:3 };
-      state.ligands[2] = { name:'Ligand C', on:false, pt:100, kd:1, n:1, min:0.1221, max:1000, reps:3 };
+      // switched off, but ready to compare: B is a well-designed titration
+      // ([P]T at Kd/10, the same 14 two-fold points ending at 100x Kd) and C, at [P]T = Kd
+      // over the same range, sits in between
+      state.ligands[1] = { name:'Ligand B', on:false, pt:0.1, kd:1, n:1, min:0.012207, max:100, reps:3 };
+      state.ligands[2] = { name:'Ligand C', on:false, pt:1,   kd:1, n:1, min:0.012207, max:100,  reps:3 };
     } },
   { key:'presteady', card:'Slow interaction read after 10 min. Most concentrations are not yet at equilibrium, so apparent Kd is high.', more:'The low concentrations are not yet at equilibrium, so the apparent Kd is too weak.', learn:'A 1 nM binder with a slow off-rate, read after 10 minutes in solution. The low concentrations have not reached equilibrium, so the apparent K<sub>d</sub> is too weak.', title:'Pre-steady state',
     blurb:'Slow interaction read after 10 min',
