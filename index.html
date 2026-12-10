@@ -983,7 +983,7 @@ header.off-sim > .scnrow{visibility:hidden}
 @media (max-width:640px){ header.off-sim > .scnrow{display:none} }
 /* welcome */
 .welcome{display:grid;gap:16px;padding-top:2px}
-.whero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px 36px;align-items:center}
+.whero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px 36px;align-items:end}
 .wtext{container-type:inline-size}
 .wtext h2{font-size:clamp(22px,4cqi,30px);line-height:1.08;letter-spacing:-.022em;margin:0 0 8px;text-wrap:balance}
 .wtext .wlede{font-size:16px;line-height:1.5;color:var(--ink-2);margin:0 0 14px;text-wrap:pretty}
@@ -999,13 +999,18 @@ header.off-sim > .scnrow{visibility:hidden}
 /* hover lifts the panel or card; the loaded one keeps its outline as it lifts */
 .wopen:hover,.scard:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 8px 22px rgba(30,30,30,.14)}
 .wopen[aria-current="true"]:hover,.scard[aria-current="true"]:hover{border-color:var(--on);box-shadow:inset 0 0 0 1px var(--on),0 8px 22px rgba(30,30,30,.14)}
-.wopen:hover .wgo{filter:brightness(1.2)}
 @media (prefers-reduced-motion:reduce){ .wopen:hover,.scard:hover{transform:none} }
 .wfig{display:block}
 .wfig svg{display:block;width:100%;height:auto}
-.wopen-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.wopen-foot .wcap{text-align:right;font-size:13px;line-height:1.35;color:var(--muted)}.wopen-foot b{color:var(--ink);font-size:14px}
-.wgo{display:inline-block;font-size:15px;font-weight:600;color:var(--surface);background:var(--on);border-radius:10px;padding:9px 20px}
+.wopen-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:nowrap;margin:0 0 8px}
+.wopen-foot .wcap{flex:1 1 0;min-width:0;text-align:left;font-size:12.5px;line-height:1.35;color:var(--muted)}.wopen-foot b{color:var(--ink);font-size:14px}
+.wopen-foot .wcap b{display:block;font-size:15.5px;margin-bottom:2px}
+.wgo{flex:none;white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.wopen:hover .wgo{color:var(--ink);text-decoration-color:currentColor}
+.wfig svg{border-radius:7px;background:var(--surface-2)}
+.whero > .wtext{align-self:center}
+.startlab{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.explab{margin:0 0 -6px;font-size:16px;font-weight:600;color:var(--ink)}
 @media (max-width:700px){ .whero{grid-template-columns:minmax(0,1fr)} }
 .wscn{display:grid;gap:18px 22px;--cw:calc((100% - 44px - 40px) / 7);
   /* every card the same width: 3 + 3 + 1 cards, with the gaps inside each group added back */
@@ -1116,19 +1121,23 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
         <p class="wlede">Simulate equilibrium titrations and kinetic sensorgrams with realistic noise and replicates. Model common pitfalls such as ligand depletion and pre-equilibrium reads, and behaviors like cooperativity. Fit them as you would at the bench.</p>
         <h3>How to use it</h3>
         <ol class="wsteps">
-          <li><a href="#simulator" class="tablink" data-go="simulator">Open the simulator</a> or <b>pick a scenario</b> below.</li>
+          <li><b>Start with <a href="#simulator" class="tablink" data-load="ideal">Ideal conditions</a></b>, a well-designed default, then explore the scenarios below.</li>
           <li><b>Change parameters and models.</b> Curves, fits and results update live.</li>
           <li><b>Compare results and fits.</b> Design notes flag what could go wrong.</li>
         </ol>
       </div>
+      <div class="wstart">
+      <p class="startlab">Start here</p>
       <button type="button" class="wopen panel" id="openIdeal" data-scn="ideal" aria-label="Open the simulator with Ideal conditions">
         <span class="wopen-foot">
-          <span class="wgo">Open the simulator</span>
-          <span class="wcap"><b>Ideal conditions</b><br>the default settings</span>
+          <span class="wcap"><b>Ideal conditions</b>A well-designed 1:1 titration: protein well below K<sub>d</sub>, the full curve sampled.</span>
+          <span class="wgo">Open simulator →</span>
         </span>
         <span class="wfig" id="welcomeHero" aria-hidden="true"></span>
       </button>
+      </div>
     </div>
+    <h2 class="explab">Explore other scenarios</h2>
     <div class="wscn" id="welcomeScenarios"></div>
     <div class="notes">
     <details class="note wide" id="aboutCard">
@@ -4665,6 +4674,15 @@ function renderScenarios(){
         '<span class="sb">' + esc(sc.card || sc.blurb) + '</span></button>';
     }).join('') + '</div></div>';
   }).join('');
+  // "Start with Ideal conditions" in How to use it loads the scenario too
+  document.querySelectorAll('a[data-load]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      showTab('simulator');
+      sel.value = a.getAttribute('data-load');
+      sel.dispatchEvent(new Event('change'));
+    });
+  });
   // the Ideal conditions preview is itself the button: it always reloads that scenario
   document.getElementById('openIdeal').addEventListener('click', function(){
     showTab('simulator');
