@@ -1199,6 +1199,24 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 .stage.legside:not(.xsep) .gstack > .main > .scalerow.xrow > *{pointer-events:auto}
 /* the copy button is an icon */
 .lig-head .cpy{font-size:12px;line-height:1;padding:1px 5px!important;color:var(--muted)}
+
+/* design notes: one flat panel, no accordions */
+.dflat{padding:12px 18px 14px!important}
+.dflat > .dhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.dflat > .dhead .ph2{margin:0}
+.dflat > .dhead .dsum{margin-left:auto}
+.dflat > .dcols{padding:0;gap:0}
+.dflat .dfit{border-top:1px solid var(--line);padding:8px 0 4px}
+.dflat .dfit h4{margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:baseline;gap:10px}
+.dflat .dfit h4 sub{text-transform:none}
+.dflat .dfit h4 .dcount{text-transform:none;letter-spacing:0;margin-left:0}
+.dflat .dn{display:grid;grid-template-columns:13px minmax(0,1fr);column-gap:7px;padding:5px 0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.dflat .dn + .dn{border-top:1px solid var(--line)}
+.dflat .dn > .dmark{margin-top:6px}
+.dflat .dn b{color:var(--ink);font-weight:600}
+.dflat .dok{list-style:none;margin:2px 0 4px;padding:0 0 0 20px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.dflat .dok li{display:flex;align-items:center;gap:7px}
+.dflat .dok .dmark{width:7px;height:7px}
 </style>
 
 <div class="wrap">
@@ -1469,13 +1487,13 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 
   <div class="accs" id="accs">
 
-      <details class="panel kone dpanel" id="designPanel">
-        <summary>
+      <section class="panel kone dpanel dflat" id="designPanel">
+        <div class="dhead">
           <h2 class="ph2" id="designH">Experiment design notes</h2>
           <span class="dsum" id="designSub"></span>
-        </summary>
+        </div>
         <div class="dcols" id="designNotes"></div>
-      </details>
+      </section>
 
       <details class="panel kone" id="kfAcc" hidden>
         <summary>
@@ -3656,7 +3674,7 @@ function eqNotes(){
         return o.x.tag + ' reaches only ' + Math.round(o.worst) + '% of equilibrium at its lowest points after ' + dur(ta) +
           (f ? ', so an equilibrium fit gives K<sub>d</sub> = ' + fmt(f.kHalf, 3) + ' ' + u + ' against the true ' + fmt(o.x.kd, 3) + ' ' + u : '') +
           '; for an equilibrium fit, extend the association to at least ' + dur(o.slow); }).join('. ') +
-      '. The kinetic fit below does not need equilibrium: it takes K<sub>d</sub> from k<sub>off</sub>/k<sub>on</sub>.';
+      '. The kinetic fit above does not need equilibrium: it takes K<sub>d</sub> from k<sub>off</sub>/k<sub>on</sub>.';
     else if (short.length) notEq = '<b>The curve is not at equilibrium when read.</b> ' + short.map(function(o){
         var f = o.x.g.fits.filter(function(m){ return m.model === 'quadratic'; })[0] || o.x.g.fits[0];
         return o.x.tag + ' reaches only ' + Math.round(o.worst) + '% of equilibrium at its lowest points after ' + dur(ta) +
@@ -3762,29 +3780,26 @@ function renderDesignNotes(){
     return /\.\s*$/.test(m[1]) ? { h: m[1], b: m[2].replace(/^\s+/, '') } : { h: m[1], b: t };
   };
   var key = function(k){ return ' data-k="' + esc(k.replace(/<[^>]+>/g, '')) + '"' + (dOpen[mode + k.replace(/<[^>]+>/g, '')] ? ' open' : ''); };
+  // one plain section per fit: each issue in full, then the passing notes as
+  // one-line titles. No accordions: the jump link beside the curve lands here.
   var block = function(title, list){
     var k = count(list);
-    var each = function(n){
+    var bad = list.filter(function(t){ return problem.test(t); }), good = list.filter(function(t){ return !problem.test(t); });
+    var full = function(n){
       var o = split(n);
-      return '<details class="dnote"' + key(o.h) + '><summary>' + mark(n) + '<span>' + o.h + '</span></summary><p>' + o.b + '</p></details>';
+      // a heading that runs on into its sentence is shown as written
+      var txt = o.b === n ? n : '<b>' + o.h + '</b> ' + o.b;
+      return '<div class="dn"><i class="dmark bad"></i><div>' + txt + '</div></div>';
     };
-    if (mode === 'both'){
-      return '<details class="dacc"' + key(title) + '><summary><h4>' + title + '</h4><span class="dcount ' + (k ? 'bad' : 'ok') + '">' +
-        (k ? k + (k === 1 ? ' issue' : ' issues') : 'OK') + '</span></summary><div class="rc-notes dnotes">' + list.map(each).join('') + '</div></details>';
-    }
-    if (mode === 'fit'){
-      return '<details class="dacc"' + key(title) + '><summary><h4>' + title + '</h4><span class="dcount ' + (k ? 'bad' : 'ok') + '">' +
-        (k ? k + (k === 1 ? ' issue' : ' issues') : 'OK') + '</span></summary><div class="rc-notes">' +
-        list.map(function(n){ return '<p>' + n + '</p>'; }).join('') + '</div></details>';
-    }
-    if (mode === 'note') return '<div class="rc-notes dcol"><h4>' + title + '</h4>' + list.map(function(n){
-        var o = split(n);
-        return '<details class="dnote"' + key(o.h) + '><summary>' + mark(n) + '<span>' + o.h + '</span></summary><p>' + o.b + '</p></details>';
-      }).join('') + '</div>';
-    return '<div class="rc-notes dcol"><h4>' + title + '</h4>' + list.map(function(n){ return '<p>' + n + '</p>'; }).join('') + '</div>';
+    return '<div class="dfit"><h4>' + title + '<span class="dcount ' + (k ? 'bad' : 'ok') + '">' +
+      (k ? k + (k === 1 ? ' issue' : ' issues') : 'OK') + '</span></h4>' +
+      bad.map(full).join('') +
+      (good.length ? '<ul class="dok">' + good.map(function(n){ return '<li><i class="dmark ok"></i>' + split(n).h + '</li>'; }).join('') + '</ul>' : '') +
+      '</div>';
   };
-  host.innerHTML = block('Equilibrium fit (steady state)', eq) +
-    (surfOn() && kn.length ? block('Kinetic fit (rate constants)', kn) : '');
+  // surface-bound: the kinetic fit is usually the primary one, so it comes first
+  host.innerHTML = (surfOn() && kn.length ? block('Kinetic fit (rate constants)', kn) : '') +
+    block('Equilibrium fit (steady state)', eq);
   var n = count(eq.concat(kn));
   // surface-bound: the kinetics and the steady state are two separate fits,
   // so each gets its own verdict
