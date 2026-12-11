@@ -13,6 +13,7 @@
   --surface-2:#F3F3F1;
   --ink:#1E1E1E;
   --ink-2:#4A4744;
+  --nbad:#9E4C58; --nok:#5D9358; --setw:270px;
   --muted:#7D746D;
   --line:#E3E2DD;
   --line-2:#CFCDC7;
@@ -39,6 +40,7 @@
     --s1:#5C93DB; --s2:#d95926; --s3:#7DAA5C;
     --field:#121110; --on:#C9C2BB; --shadow:0 1px 2px rgba(0,0,0,.35);
     --ok:#7DB076; --bad:#E0566A; --assoc:rgba(210,200,190,.05); --ramp-l:66; --crimson:#C0394F;
+    --nbad:#B97A83; --nok:#83A97E;
   }
 }
 :root[data-theme="dark"]{
@@ -48,6 +50,7 @@
   --s1:#5C93DB; --s2:#d95926; --s3:#7DAA5C;
   --field:#121110; --on:#C9C2BB; --shadow:0 1px 2px rgba(0,0,0,.35);
   --ok:#7DB076; --bad:#E0566A; --assoc:rgba(210,200,190,.05); --ramp-l:66; --crimson:#C0394F;
+  --nbad:#B97A83; --nok:#83A97E;
 }
 
 *{box-sizing:border-box}
@@ -972,7 +975,7 @@ header{justify-content:flex-start!important}
 @media (min-width:1101px){
   header{position:relative;min-height:52px}
   header > .ptabs{position:absolute;left:50%;top:calc(50% - 3px);transform:translate(-50%,-50%);margin:0;white-space:nowrap}
-  header:not(.off-sim) > .ptabs{left:calc(50% + 151px)}
+  header:not(.off-sim) > .ptabs{left:calc(50% + (var(--setw) + 12px) / 2)}
 }
 header > .scnrow{flex:1 1 0}
 header.off-sim > .scnrow{visibility:hidden}
@@ -1071,11 +1074,11 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 
 /* simulator: curve and results on the left, scenario and settings on the right */
 @media (min-width:1001px){
-  .stage{grid-template-columns:minmax(0,1fr) 290px}
+  .stage{grid-template-columns:minmax(0,1fr) var(--setw)}
   .stage > .colM{grid-column:1;grid-row:1}
   .stage > .colL{grid-column:2;grid-row:1}
   /* the settings panel runs up to the top of the page; the title, tabs and rule stop short of it */
-  header:not(.off-sim){margin-right:302px}
+  header:not(.off-sim){margin-right:calc(var(--setw) + 12px)}
   .stage > .colL{margin-top:calc(-1 * var(--lift, 0px))}
 }
 /* small screens: curve and results first, then scenario and settings */
@@ -1100,6 +1103,102 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 .sethead h2{margin:0;font-size:clamp(20px,1.7vw,24px);font-weight:700;letter-spacing:-.018em;line-height:1.2}
 @media (min-width:1001px){ .sethead{box-sizing:border-box;height:var(--hdh,auto);padding-bottom:0;margin-bottom:var(--setgap,0px)} }
 .pscn .scn-desc{margin:0;max-width:none;text-align:left;white-space:normal;overflow:visible;font-size:11.5px;line-height:1.35;color:var(--ink-2)}
+
+/* experimental parameters in the 270px column */
+.params .pexp .gridxp{grid-template-columns:.95fr .7fr .9fr 1.15fr}
+.params .pexp .gridxp label{white-space:nowrap;font-size:10.5px}
+.params .kintog{white-space:nowrap}
+.params .kmode{font-size:11px;text-align:right;line-height:1.25}
+/* ---- v2.4 layout ---- */
+/* curve header: the scenario at left, the title (or the curve switch) centred,
+   Resimulate and Copy data together at right */
+.stage .chart-head > .hscn,.stage .kin-head > .hscn{grid-column:1;grid-row:1;justify-self:start;min-width:0;max-width:100%}
+.hscn .pscn{border:0;padding:0;margin:0;gap:2px}
+.hscn .pscn-row{gap:8px}
+.hscn .pscn select{width:auto;min-width:150px;max-width:100%;flex:0 1 auto;font-size:14px}
+.hscn .pscn .scn-desc{font-size:11.5px;padding-left:2px}
+.stage .chart-head > .export,.stage .kin-head > .export{display:flex;gap:6px;align-items:center}
+@media (max-width:760px){
+  .stage .chart-head > .hscn,.stage .kin-head > .hscn{grid-column:1 / -1;grid-row:2;margin-top:6px}
+  .stage .chart-head > .gt-h,.stage .kin-head > .gt-h{grid-column:1 / 3;justify-self:start}
+}
+@media (max-width:560px){
+  .stage .chart-head > .gtabs,.stage .kin-head > .gtabs{grid-row:3}
+}
+/* wide: legend, design-notes line and axis controls in a column right of the plot */
+.stage.legside .gstack > .main{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px;align-items:stretch}
+.stage.legside .gstack > .main > .chart-head{grid-column:1 / -1}
+.stage.legside .gstack > .main > .plotrow{grid-column:1;grid-row:2}
+.stage.legside .gstack > .main > .legendrow{grid-column:2;grid-row:2;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;margin:0;padding:12px 0 6px;min-width:170px;max-width:250px}
+.stage.legside .legendrow > .undercol{flex:0 0 auto;gap:6px}
+.stage.legside .legendrow .underleg{flex-direction:column;align-items:flex-start;gap:5px}
+.stage.legside .legendrow .keyline{flex-direction:column;gap:5px}
+.stage.legside .legendrow > .nline{margin-top:auto;margin-bottom:26px}
+.stage.legside .legendrow > .scalerow{margin:0!important;flex-direction:column;align-items:flex-start;gap:8px;align-self:flex-start}
+.stage.legside .gstack > .kinchart:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:22px;align-items:stretch}
+.stage.legside .kinchart > .kin-head{grid-column:1 / -1}
+.stage.legside .kinchart > .plotrow{grid-column:1;grid-row:2}
+.stage.legside .kinchart > .kside{grid-column:2;grid-row:2;display:flex;flex-direction:column;padding:12px 0 6px;min-width:170px;max-width:250px}
+.stage.legside .kside > .kkey{margin-top:0}
+.stage.legside .kside > .nline{margin-top:auto;margin-bottom:26px}
+.stage:not(.legside) .nline{display:none}
+/* the design-notes line: a jump link, the count and a dot per ligand named */
+.nline{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px}
+.nline[hidden]{display:none!important}
+.nline .njump{background:none!important;border:0!important;padding:0!important;margin:0;font:inherit;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer;box-shadow:none}
+.nline .njump:hover{color:var(--ink)}
+.nline .nbad{color:var(--nbad)}
+.nline .nok{color:var(--nok)}
+.nline .ndots{display:inline-flex;gap:3px}
+.nline .ndots b{display:inline-block;width:8px;height:8px;border-radius:50%}
+/* settings: the panel keeps its natural height; spare room is handled in fitSettings() */
+@media (min-width:1001px){ .colL > .params{flex:0 0 auto} .stage.lay-A > .colM{align-self:start} }
+/* ligand card: [P]T, Kd, Hill n on one line; the rate constants on their own
+   line with kinetics on; then [L]max, dilution, [L]min */
+.params .lig .lgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 6px;margin-top:1px}
+.params .lig .lgrid > div{grid-column:span 2;min-width:0}
+.params .lig .lgrid > .krate{grid-column:span 3}
+.lgrid input[type=text]{font-family:var(--mono);font-size:12px;padding:2px 4px;text-align:right}
+.lgrid input.calc{background:transparent;border-style:dashed;color:var(--ink-2);cursor:default}
+.lgrid input.stepin{padding-right:16px}
+.lgrid .hcell input[type=number]{width:100%;box-sizing:border-box}
+.lgrid .hcell .hchk{font-size:10px;color:var(--ink-2)}
+.lgrid .hcell .hchk input{width:12px;height:12px}
+.lgrid .derived .dv{text-align:right;padding-right:6px}
+
+/* ---- v2.4 refinements ---- */
+/* tighter legend column; a little more room left of the plot */
+.stage.legside .gstack > .main,.stage.legside .gstack > .kinchart:not([hidden]){column-gap:10px}
+.stage.legside .gstack > .main > .plotrow,.stage.legside .kinchart > .plotrow{padding-left:22px}
+.stage.legside .gstack > .main > .legendrow{min-width:0;max-width:200px}
+.stage.legside .kinchart > .kside{min-width:0;max-width:165px}
+/* the design-notes line ends just above the x axis; the count sits under the link */
+.stage.legside .legendrow > .nline,.stage.legside .kside > .nline{margin-bottom:70px}
+.nline{flex-direction:column;align-items:flex-start;gap:3px}
+.nline .nrow2{display:flex;align-items:center;gap:8px}
+/* kinetic key: stacked and narrow, like the equilibrium legend */
+.stage.legside .kside .kkey{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:6px;font-size:12px}
+.stage.legside .kside .kkey .kk{display:flex;align-items:center;gap:6px}
+.stage.legside .kside .kshow{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:4px}
+.stage.legside .kside .kshow .ktog{white-space:normal;align-items:flex-start;line-height:1.3}
+.stage.legside .kside .kshow .ktog input{margin-top:2px}
+.stage.legside .kside .kshow .ktog svg,.stage.legside .kside .kshow .ktog .ksw{margin-top:6px;flex:none}
+.stage.legside .kside .knote{display:flex;flex-direction:column;gap:5px;font-size:12px;line-height:1.35;white-space:normal;margin-top:2px}
+.kkey .knote > span + span::before{content:" · "}
+.stage.legside .kkey .knote > span + span::before{content:none}
+/* axis controls: Log/Linear at the left, a smaller x range at the right */
+.scalerow.xrow{display:flex;align-items:center;gap:10px;margin:2px 0 0}
+.scalerow.xrow .scaletog{order:0}
+.scalerow.xrow .xrange{order:1;margin-left:auto}
+.scalerow.xrow .xrange input{width:56px;font-size:10.5px;padding:1px 15px 1px 3px}
+.scalerow.xrow .xrange label,.scalerow.xrow .xdash{font-size:11px}
+.scalerow.xrow .xrange > button{font-size:11px;padding:1px 6px}
+.scalerow.xrow .scaletog button{font-size:11.5px;padding:2px 9px}
+.stage.legside .gstack > .main > .scalerow.xrow{grid-column:1;grid-row:3;padding-left:22px}
+.stage.legside:not(.xsep) .gstack > .main > .scalerow.xrow{grid-row:2;align-self:end;margin:0 0 1px;pointer-events:none;position:relative;z-index:1}
+.stage.legside:not(.xsep) .gstack > .main > .scalerow.xrow > *{pointer-events:auto}
+/* the copy button is an icon */
+.lig-head .cpy{font-size:12px;line-height:1;padding:1px 5px!important;color:var(--muted)}
 </style>
 
 <div class="wrap">
@@ -1117,7 +1216,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
   <section class="tabpane welcome" id="paneHome" data-pane="home" role="tabpanel" aria-labelledby="tabHome" hidden>
     <div class="whero">
       <div class="wtext">
-        <h2>Explore and design binding experiments</h2>
+        <h2>Design and explore binding experiments</h2>
         <p class="wlede">Simulate equilibrium titrations and kinetic sensorgrams with realistic noise and replicates. Model common pitfalls such as ligand depletion and pre-equilibrium reads, and behaviors like cooperativity. Fit them as you would at the bench.</p>
         <h3>How to use it</h3>
         <ol class="wsteps">
@@ -1226,12 +1325,11 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
       <div class="gstack" id="gstack">
       <section class="panel main">
       <div class="chart-head">
-        <div class="export exl">
-          <button id="resim" title="Draw a fresh set of noise for every ligand, leaving all the settings as they are">Resimulate</button>
-        </div>
+        <div class="hscn" id="hscnEq"></div>
         <h2 class="ph2 gt-h">Equilibrium curve</h2>
         <div class="gtabs" role="group" aria-label="Which curve to show"><button type="button" data-tab="eq">Equilibrium<span class="tw"> curve</span></button><button type="button" data-tab="kin">Kinetic<span class="tw"> curve</span></button></div>
         <div class="export">
+          <button id="resim" title="Draw a fresh set of noise for every ligand, leaving all the settings as they are">Resimulate</button>
           <button id="csvCopy" title="Copy the simulated points to the clipboard, ready to paste into a spreadsheet">Copy data</button>
           <span class="said" id="csvSaid" role="status" aria-live="polite"></span>
         </div>
@@ -1250,7 +1348,9 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
           <div class="legend underleg" id="legend"></div>
           <div class="keyline" id="keyline"></div>
         </div>
-        <div class="scalerow">
+        <div class="nline" id="nlineEq"></div>
+      </div>
+        <div class="scalerow xrow">
         <div class="xrange" role="group" aria-label="X axis range">
           <label for="xMin">x</label>
           <span class="xin"><input type="text" inputmode="decimal" id="xMin" aria-label="X axis minimum"><span class="xsp"><button type="button" tabindex="-1" data-x="xmin" data-dir="1" aria-label="Raise the minimum">▲</button><button type="button" tabindex="-1" data-x="xmin" data-dir="-1" aria-label="Lower the minimum">▼</button></span></span>
@@ -1263,16 +1363,14 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
           <button id="scaleLin" aria-pressed="false">Linear x</button>
         </div>
         </div>
-      </div>
       </section>
       <section class="panel kinchart" id="kinChart" aria-labelledby="kinH" hidden>
       <div class="kin-head">
-        <div class="export exl">
-          <button type="button" id="resimK" title="Draw a fresh set of noise for every ligand, leaving all the settings as they are">Resimulate</button>
-        </div>
+        <div class="hscn" id="hscnKin"></div>
         <h2 id="kinH" class="gt-h">Kinetic curve</h2>
         <div class="gtabs" role="group" aria-label="Which curve to show"><button type="button" data-tab="eq">Equilibrium<span class="tw"> curve</span></button><button type="button" data-tab="kin">Kinetic<span class="tw"> curve</span></button></div>
         <div class="export">
+          <button type="button" id="resimK" title="Draw a fresh set of noise for every ligand, leaving all the settings as they are">Resimulate</button>
           <button id="kinCopy" title="Copy the association curves to the clipboard, ready to paste into a spreadsheet">Copy data</button>
           <span class="said" id="kinSaid" role="status" aria-live="polite"></span>
         </div>
@@ -1280,7 +1378,10 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
       <div class="plotrow">
         <div class="kplot" id="kplot"></div>
       </div>
+      <div class="kside">
       <div class="kkey underleg" id="kkey"></div>
+      <div class="nline" id="nlineKin"></div>
+      </div>
       </section>
       </div>
       <section class="panel modpanel pmod">
@@ -1554,7 +1655,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 
   <footer>
     <p class="credit"><b>Kelly Arnett</b> · <a href="https://cmi.hms.harvard.edu/" target="_blank" rel="noopener noreferrer">Center for Macromolecular Interactions (CMI)</a>, Harvard Medical School</p>
-    <p class="madewith">v2.3 · Built with Claude Opus 5.5 (Anthropic)</p>
+    <p class="madewith">v2.4 · Built with Claude Opus 5.5 (Anthropic)</p>
   </footer>
 </div>
 
@@ -2153,12 +2254,15 @@ function sizePlot(){ layoutSizes(); }
 // the bottom of the window (or to the parameters panel, if that is taller),
 // but always stay landscape: the plotting area is never taller than 1/1.3 of
 // its width, and never more than 2.4x wider than tall (centred instead).
-var ASPECT_MIN = 1.15, ASPECT_MAX = 2.2, KIN_SHARE = 0.72;
+var ASPECT_MIN = 1.3, ASPECT_MAX = 2.0, KIN_SHARE = 0.72;
 var EXTRA_H = 10;
 function layoutSizes(){
   var stage = document.getElementById('stage'), main = document.querySelector('.stage .main');
   var svg = document.getElementById('plot'), kc = document.getElementById('kinChart');
   if (!stage || !main || !svg) return;
+  // wide windows: the legend and the design-notes line sit in a column to the
+  // right of the plot; narrower curve panels keep them underneath
+  setLegside();
   // the plot's own box: the panel less the ligand legend beside the curves
   var prow = svg.parentNode.parentNode, leg = document.getElementById('eqSide');
   // room is kept on both sides for the legend, so the plot stays centred
@@ -2189,7 +2293,9 @@ function layoutSizes(){
   // ...but use the window too, ending ~140 px short of it so the top of the
   // design notes still shows below
   // wide: 50 px taller than the parameters column, which stretches to match
-  var target = wide ? other + EXTRA_H : Math.max(window.innerHeight - 16, other);
+  // layout A: the curve takes the height that ends the results table just above
+  // the bottom of the window, so curve and results show together
+  var target = !wide ? Math.max(window.innerHeight - 16, other) : lay === 'A' ? window.innerHeight - 14 : other + EXTRA_H;
   var T = eqH0 + (target - midBottom);         // height the curve(s) may share
   var plotMax = function(w){ return Math.round((w - M.l - M.r) / ASPECT_MIN + M.t + M.b); };
   var plotMinW = function(h){ return Math.round((h - M.t - M.b) * ASPECT_MAX + M.l + M.r); };
@@ -2204,7 +2310,7 @@ function layoutSizes(){
   } else {
     // never shorter than a comfortable landscape plot, even when the side
     // columns are short (one ligand)
-    var floor = Math.min(plotMax(cw), Math.max(300, Math.min(340, Math.round((cw - M.l - M.r) / ASPECT_MAX + M.t + M.b))));
+    var floor = Math.min(plotMax(cw), Math.max(300, Math.round((cw - M.l - M.r) / ASPECT_MAX + M.t + M.b)));
     eqH = Math.max(floor, Math.min(T, plotMax(cw)));
     // tabbed: the kinetic panel ends level with the equilibrium panel
     if (kinOn) kinH = eqH;   // same plot, legends beside both
@@ -2683,11 +2789,11 @@ function kinRowHtml(L, i){
   };
   var field = function(f, label){
     var calc = L.kcalc === f.slice(1);
-    return '<div><div class="kl"><label for="' + f + i + '">' + label + '</label>' + dot(f.slice(1)) + '</div>' +
+    return '<div><div class="kl"><label for="' + f + i + '"' + (f === 'kon' ? ' title="kon in M⁻¹s⁻¹"' : '') + '>' + label + '</label>' + dot(f.slice(1)) + '</div>' +
       '<input type="text" inputmode="decimal" spellcheck="false" id="' + f + i + '" data-f="' + f + '" data-i="' + i + '"' +
       (calc ? ' class="calc" readonly tabindex="-1"' : '') + ' value="' + sci(L[f]) + '"></div>';
   };
-  return field('kon', 'k<sub>on</sub> (M⁻¹s⁻¹)').replace('<div>', '<div class="kon">') + field('koff', 'k<sub>off</sub> (s⁻¹)');
+  return field('kon', 'k<sub>on</sub>').replace('<div>', '<div class="kon">') + field('koff', 'k<sub>off</sub> (s⁻¹)');
 }
 
 // rewrite the rate fields in place, leaving the one being typed in alone
@@ -3124,6 +3230,43 @@ function applyLayout(){
   document.getElementById('kinChart').hidden = !state.kin;
   document.querySelectorAll('[data-tab]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-tab') === state.tab)); });
   document.querySelectorAll('[data-lay]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lay') === lay)); });
+  placeScenario();
+  setLegside();
+}
+function setLegside(){
+  var stage = document.getElementById('stage'), main = document.querySelector('.stage .main');
+  if (!stage || !main) return;
+  var colM = document.getElementById('colM');
+  stage.classList.toggle('legside', window.innerWidth > 1000 && state.layout === 'A' && colM.clientWidth >= 720);
+  stage.classList.toggle('xsep', xsepOn && stage.classList.contains('legside'));
+}
+// Log/Linear and the x range share the line with the x-axis title when they clear
+// it by 12px; otherwise they take a row of their own under the plot
+var xsepOn = false;
+function placeXrow(){
+  var stage = document.getElementById('stage'), svg = document.getElementById('plot');
+  var row = document.querySelector('.scalerow.xrow');
+  if (!stage || !svg || !row) return;
+  var was = xsepOn;
+  xsepOn = false; stage.classList.remove('xsep');
+  if (stage.classList.contains('legside')){
+    var t = Array.prototype.filter.call(svg.querySelectorAll('text.alab'), function(x){ return !x.getAttribute('transform'); })[0];
+    var a = row.querySelector('.scaletog'), c = row.querySelector('.xrange');
+    if (t && a && c){
+      var tr = t.getBoundingClientRect(), ar = a.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      xsepOn = !(ar.right + 12 < tr.left && cr.left - 12 > tr.right);
+    }
+  }
+  stage.classList.toggle('xsep', xsepOn);
+  if (xsepOn !== was && cache) draw();
+}
+// the scenario menu sits at the left of whichever curve is showing
+function placeScenario(){
+  var ps = document.querySelector('.pscn');
+  if (!ps) return;
+  var tabbed = state.kin && state.layout !== 'C';
+  var host = document.getElementById(tabbed && state.tab === 'kin' ? 'hscnKin' : 'hscnEq');
+  if (host && ps.parentNode !== host) host.appendChild(ps);
 }
 
 function renderKin(){
@@ -3280,9 +3423,9 @@ function drawKin(){
     };
     return '<span class="kshow">' +
       tog('tru', state.kshow.tru, true, kSwatch(KW.tru, swc), 'true kinetics') +
-      tog('rep', state.kshow.rep, sdOn || dOn, kSwatch(KW.rep, swc, dOn ? KW.repOpD : KW.repOp), 'replicates' + (dOn ? ' (with detector noise)' : ''), 'No noise: set Noise SD or Detector SD to simulate replicates') +
-      tog('fit', state.kshow.fit, diss && state.fitKin, kSwatch(KW.fit, 'var(--ink)', KW.fitOp, KW.dash), state.kinLocal ? 'local 1:1 fits' : 'global 1:1 fit' + (state.kinR ? ' (▷ R<sub>max</sub>)' : ''), diss ? 'Tick Kinetic 1:1 under Models to fit' : 'The kinetic fit is for surface-bound experiments: tick Dissociation') +
-      '</span><span class="knote">darker = higher [L]<sub>T</sub> · △ t<sub>eq</sub> 95%' + (diss ? ' · ▲ t½' : '') + '</span>';
+      tog('rep', state.kshow.rep, sdOn || dOn, kSwatch(KW.rep, swc, dOn ? KW.repOpD : KW.repOp), 'replicates', 'No noise: set Noise SD or Detector SD to simulate replicates') +
+      (diss ? tog('fit', state.kshow.fit, state.fitKin, kSwatch(KW.fit, 'var(--ink)', KW.fitOp, KW.dash), state.kinLocal ? 'local 1:1 fits' : 'global 1:1 fit', 'Tick Kinetic 1:1 under Models to fit') : '') +
+      '</span><span class="knote"><span>darker = higher [L]<sub>T</sub></span><span>△ t<sub>eq</sub> 95%</span>' + (diss ? '<span>▲ t½</span>' : '') + (diss && state.fitKin && state.kinR ? '<span>▷ R<sub>max</sub></span>' : '') + '</span>';
   })() : '<span>Switch on a ligand to simulate its association.</span>');
 }
 
@@ -3599,7 +3742,7 @@ function renderDesignNotes(){
   var host = document.getElementById('designNotes'), panel = document.getElementById('designPanel');
   if (!host) return;
   var eq = eqNotes();
-  if (!eq.length){ panel.hidden = true; host.innerHTML = ''; return; }
+  if (!eq.length){ panel.hidden = true; host.innerHTML = ''; noteLine(0, [], false); return; }
   panel.hidden = false;
   // the closed accordion still says whether anything needs attention
   var problem = /^<b>(The highest|The lowest concentration is too|The protein concentration|Ligand depletion|Few points|The noise is|Specific Binding RMSE|Overfitting|Hill model RMSE|Quadratic 1:1 RMSE|The curve is not|The steady-state curve has not|Not every point|Depletion shapes|Too little dissociation|Kinetics too fast|The kinetic fit misses|Replicate fits vary|Association is too short|k<sub>on<\/sub> and k<sub>off<\/sub> are not)/;
@@ -3664,7 +3807,29 @@ function renderDesignNotes(){
   // new issue turns up
   if (n > 0 && !(lastIssues > 0)) panel.open = true;
   lastIssues = n;
+  // the line beside the curves: the count, and a dot for each ligand an issue names
+  var bad = eq.concat(kn).filter(function(t){ return problem.test(t); });
+  var cols = [0, 1, 2].map(col).filter(function(c){ return bad.some(function(t){ return t.indexOf('background:' + c) >= 0; }); });
+  noteLine(n, cols, true);
 }
+function noteLine(n, cols, show){
+  ['nlineEq', 'nlineKin'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.hidden = !show;
+    el.innerHTML = '<button type="button" class="njump" title="Go to the experiment design notes">Design notes ↓</button><span class="nrow2">' +
+      (n ? '<span class="nbad">' + n + (n === 1 ? ' issue' : ' issues') + '</span>' : '<span class="nok">No issues</span>') +
+      (cols.length ? '<span class="ndots">' + cols.map(function(c){ return '<b style="background:' + c + '"></b>'; }).join('') + '</span>' : '') + '</span>';
+  });
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest && ev.target.closest('.njump');
+  if (!b) return;
+  var dp = document.getElementById('designPanel');
+  if (!dp) return;
+  dp.open = true;
+  dp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 var lastIssues = 0;
 // which design-note accordions are open, kept across redraws
 var dOpen = {};
@@ -4793,7 +4958,7 @@ function renderLigands(){
       '<input type="text" data-f="name" data-i="' + i + '" value="' + esc(L.name) + '" aria-label="Ligand name">' +
       (i > 0
         ? '<button class="cpy" data-cp="' + i + '" title="Copy every variable from ' + esc(state.ligands[0].name) +
-          '">Copy A</button>'
+          '" aria-label="Copy every variable from ' + esc(state.ligands[0].name) + '">⧉</button>'
         : '') +
       '<span class="repfield"><label for="reps' + i + '">Reps</label>' +
         '<input type="number" id="reps' + i + '" data-f="reps" data-i="' + i + '" value="' + L.reps +
@@ -4946,6 +5111,8 @@ function redraw(){
   renderKin();
   // the kinetic key and the results have now been drawn; one more pass settles
   if (state.kin){ draw(); drawKin(); }
+  placeXrow();
+  fitSettings();
 }
 function renderAll(){
   syncCoop();
@@ -5358,7 +5525,7 @@ function showTab(name, fromHash){
   // the plots measure their boxes, so draw them again once they can be seen
   if (name === 'terms') setTimeout(function(){ termsSpy(); }, 0);
   if (name === 'simulator') liftPanel();
-  if (name === 'simulator' && cache){ applyLayout(); fitWide(); draw(); alignModels(); drawKin(); alignResultCols(); }
+  if (name === 'simulator' && cache){ applyLayout(); fitWide(); draw(); alignModels(); drawKin(); alignResultCols(); placeXrow(); fitSettings(); }
   window.scrollTo(0, 0);
 }
 document.querySelector('.ptabs').addEventListener('click', function(ev){
@@ -5393,6 +5560,34 @@ var termsSpy = function(){};
   termsSpy = spy;
 })();
 
+// Wide windows: the settings grow (up to 15%, the column widening to match) until
+// Models to fit ends level with the results; any room left after that moves
+// Models to fit down, at most to level with the top of the results
+var setK = 1;
+function fitSettings(){
+  var stage = document.getElementById('stage');
+  if (!stage) return;
+  var pr = stage.querySelector('.colL > .params'), mp = stage.querySelector('.colL > .modpanel'), sd = stage.querySelector('.colM > .side');
+  if (!pr || !mp) return;
+  var root = document.documentElement, k0 = setK, on = window.innerWidth > 1000 && simShown() && sd && state.layout === 'A';
+  pr.style.zoom = ''; mp.style.zoom = ''; mp.style.marginTop = '';
+  root.style.setProperty('--setw', '270px');
+  setK = 1;
+  if (on){
+    var top = pr.getBoundingClientRect().top, bot = mp.getBoundingClientRect().bottom;
+    var extra = sd.getBoundingClientRect().bottom - bot;
+    if (extra > 4) setK = Math.floor(Math.min(1.15, (bot - top + extra) / (bot - top)) * 100) / 100;
+  }
+  root.style.setProperty('--setw', Math.round(270 * setK) + 'px');
+  if (setK > 1){ pr.style.zoom = setK; mp.style.zoom = setK; }
+  if (setK !== k0 && cache){ draw(); if (state.kin) drawKin(); }
+  if (on){
+    var m = mp.getBoundingClientRect(), r = sd.getBoundingClientRect();
+    var room = r.bottom - m.bottom, d = m.top < r.top ? Math.min(room, r.top - m.top) : room;
+    if (room > 2 && d > 0) mp.style.marginTop = (d / setK) + 'px';
+  }
+}
+
 // how far the settings panel rises to meet the top of the header (wide screens only)
 function liftPanel(){
   var stage = document.getElementById('stage'), hd = document.querySelector('header');
@@ -5415,7 +5610,7 @@ window.addEventListener('resize', liftPanel);
 var resizeTimer = null;
 window.addEventListener('resize', function(){
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(function(){ if (cache && simShown()){ applyLayout(); fitWide(); draw(); alignModels(); drawKin(); alignResultCols(); } }, 120);
+  resizeTimer = setTimeout(function(){ if (cache && simShown()){ applyLayout(); fitWide(); draw(); alignModels(); drawKin(); alignResultCols(); placeXrow(); fitSettings(); } }, 120);
 });
 
 var mq = window.matchMedia('(prefers-color-scheme: dark)');
