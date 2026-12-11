@@ -5479,7 +5479,10 @@ document.getElementById('csvCopy').addEventListener('click', function(){
 });
 
 document.addEventListener('click', function(ev){
-  var t = ev.target.closest && ev.target.closest('[data-tab],[data-lay]');
+  // only the curve-switch buttons: the stage itself carries data-tab too, and
+  // matching it made every click in the simulator re-run the layout (which
+  // closed Chrome's scenario menu as it opened)
+  var t = ev.target.closest && ev.target.closest('button[data-tab],[data-lay]');
   if (!t) return;
   if (t.hasAttribute('data-tab')){
     state.tab = t.getAttribute('data-tab');
