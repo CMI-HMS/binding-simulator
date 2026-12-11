@@ -1487,13 +1487,6 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 
   <div class="accs" id="accs">
 
-      <section class="panel kone dpanel dflat" id="designPanel">
-        <div class="dhead">
-          <h2 class="ph2" id="designH">Experiment design notes</h2>
-          <span class="dsum" id="designSub"></span>
-        </div>
-        <div class="dcols" id="designNotes"></div>
-      </section>
 
       <details class="panel kone" id="kfAcc" hidden>
         <summary>
@@ -1514,6 +1507,14 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
         </summary>
         <div class="kcols" id="kinCols"></div>
       </details>
+
+      <section class="panel kone dpanel dflat" id="designPanel">
+        <div class="dhead">
+          <h2 class="ph2" id="designH">Experiment design notes</h2>
+          <span class="dsum" id="designSub"></span>
+        </div>
+        <div class="dcols" id="designNotes"></div>
+      </section>
 
   </div><!-- /accs -->
 
@@ -2313,7 +2314,8 @@ function layoutSizes(){
   // wide: 50 px taller than the parameters column, which stretches to match
   // layout A: the curve takes the height that ends the results table just above
   // the bottom of the window, so curve and results show together
-  var target = !wide ? Math.max(window.innerHeight - 16, other) : lay === 'A' ? window.innerHeight - 14 : other + EXTRA_H;
+  // tall windows stop the curve up to 140px short, so the top of the design notes shows too
+  var target = !wide ? Math.max(window.innerHeight - 16, other) : lay === 'A' ? window.innerHeight - 14 - Math.min(140, Math.max(0, window.innerHeight - 900)) : other + EXTRA_H;
   var T = eqH0 + (target - midBottom);         // height the curve(s) may share
   var plotMax = function(w){ return Math.round((w - M.l - M.r) / ASPECT_MIN + M.t + M.b); };
   var plotMinW = function(h){ return Math.round((h - M.t - M.b) * ASPECT_MAX + M.l + M.r); };
@@ -2328,15 +2330,26 @@ function layoutSizes(){
   } else {
     // never shorter than a comfortable landscape plot, even when the side
     // columns are short (one ligand)
-    var floor = Math.min(plotMax(cw), Math.max(300, Math.round((cw - M.l - M.r) / ASPECT_MAX + M.t + M.b)));
+    // the window sets the height, so the results stay on screen; when that would
+    // make the plot wider than 2:1 it narrows (centred) instead of growing taller
+    var floor = Math.min(plotMax(cw), Math.max(300, Math.min(340, Math.round((cw - M.l - M.r) / ASPECT_MAX + M.t + M.b))));
     eqH = Math.max(floor, Math.min(T, plotMax(cw)));
     // tabbed: the kinetic panel ends level with the equilibrium panel
     if (kinOn) kinH = eqH;   // same plot, legends beside both
   }
+  // full width always (layout A, wide): in a short window the curve keeps at least the
+  // height a 2:1 plot of that width needs, up to 68% of the window, and the results
+  // start just below it
+  var full = wide && lay === 'A' && !stacked;
+  if (full){
+    var a2 = Math.round((cw - M.l - M.r) / ASPECT_MAX + M.t + M.b);
+    eqH = Math.min(plotMax(cw), Math.max(eqH, Math.min(a2, Math.round(0.68 * window.innerHeight))));
+    if (kinOn) kinH = eqH;
+  }
   H = Math.round(eqH);
-  W = Math.max(380, Math.min(cw, plotMinW(H)));
+  W = full ? cw : Math.max(380, Math.min(cw, plotMinW(H)));
   window.W_EQ = W; window.H_EQ = H;
-  window.W_KIN = kinOn ? Math.max(260, Math.min(cw, stacked ? W : plotMinW(kinH))) : 0;
+  window.W_KIN = kinOn ? Math.max(260, full ? cw : Math.min(cw, stacked ? W : plotMinW(kinH))) : 0;
   window.H_KIN = Math.round(kinH);
   svg.style.maxWidth = W + 'px';
   svg.parentNode.style.width = W + 'px';
@@ -3240,7 +3253,7 @@ function applyLayout(){
     if (dpn.parentNode !== side2) side2.appendChild(dpn);
     colR.hidden = false;
   } else if (dpn.parentNode === side2){
-    accs.insertBefore(dpn, accs.firstChild);
+    accs.appendChild(dpn);
   }
   stage.classList.toggle('notes-beside', notesBeside);
   document.getElementById('kinAcc').hidden = !state.kin;
