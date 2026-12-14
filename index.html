@@ -963,7 +963,7 @@ details.dnote > p{margin:0 0 8px 23px}
 .rc-notes .dcol h4,.dcol > h4{margin-bottom:2px}
 details.dacc .rc-notes.dnotes{gap:0;padding:0 0 8px 15px}
 
-/* page tabs: Home, Simulator, Models and terms */
+/* page tabs: Home, Simulator, Guide */
 .ptabs{display:inline-flex;gap:2px;margin-left:clamp(12px,2.5vw,40px);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px;flex:0 0 auto}
 .ptabs button{font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);background:none;border:0;border-radius:7px;padding:6px 18px;cursor:pointer}
 .ptabs button:hover{color:var(--ink)}
@@ -1217,17 +1217,69 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 .dflat .dok{list-style:none;margin:2px 0 4px;padding:0 0 0 20px;font-size:12.5px;line-height:1.5;color:var(--ink-2)}
 .dflat .dok li{display:flex;align-items:center;gap:7px}
 .dflat .dok .dmark{width:7px;height:7px}
+h1 .cmilink{color:inherit;text-decoration:none}
+h1 .cmilink:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+#aboutCardT{margin-top:0}
+details.note p.amade{margin:12px 0 0!important;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px!important;color:var(--muted)!important;text-align:right!important;max-width:none!important}
+
+/* Guide tab: About, Models and Key terms as accordions; the version line below them */
+#paneTerms .notes{display:flex;flex-direction:column;gap:12px}
+#paneTerms details.note .tmodels,#paneTerms details.note .tterms{margin:0}
+#paneTerms details.note .thd{justify-content:flex-end;margin:0 0 8px}
+#paneTerms #gModels > .nbody > details.note.sub{margin:14px 0 0}
+#paneTerms .gver{margin:4px 2px 0;font-size:11.5px;color:var(--muted);text-align:right}
+.aboutlink{margin:8px 0 0;font-size:14px;font-weight:600}
+
+/* phone on its side: one-line header, one-line curve header, the curve fits the screen
+   height, and the legend, design-notes line and axis controls sit in the column beside it */
+@media (max-width:1000px) and (max-height:500px) and (orientation:landscape){
+  .wrap{padding-top:4px!important}
+  header{flex-wrap:nowrap!important;min-height:0!important;padding:2px 0 6px!important;margin-bottom:8px!important;gap:12px!important}
+  header h1{font-size:17px!important}
+  header > .ptabs{order:0!important;flex:0 0 auto!important;margin-left:auto!important;padding:2px!important}
+  .ptabs button{flex:none!important;font-size:12.5px!important;padding:4px 12px!important}
+  .stage .main,.stage .kinchart{padding:6px 10px!important}
+  .stage .chart-head,.stage .kin-head{grid-template-columns:auto minmax(0,1fr) auto!important;min-height:0!important;margin-bottom:2px!important}
+  .stage .chart-head > .hscn,.stage .kin-head > .hscn{grid-column:1!important;grid-row:1!important;margin:0!important}
+  .stage .chart-head > .gt-h,.stage .kin-head > .gt-h,.stage .gtabs{grid-column:2!important;grid-row:1!important;justify-self:center!important}
+  .stage .chart-head > .gt-h{font-size:14px!important}
+  .hscn .pscn .scn-desc,.hscn .pscn .sec{display:none}
+  .hscn .pscn select{font-size:13px!important;min-width:0!important;max-width:210px!important;padding-top:2px;padding-bottom:2px}
+  .stage .export button{font-size:12px;padding:3px 8px}
+  .stage .gtabs button{font-size:12.5px!important;padding:3px 10px!important}
+  .stage.legside .gstack > .main > .plotrow,.stage.legside .kinchart > .plotrow{padding-left:6px}
+  .stage.legside .gstack > .main > .legendrow,.stage.legside .kinchart > .kside{padding:2px 0 0!important;font-size:11px;max-height:var(--plotH);overflow:hidden}
+  .stage.legside .legendrow > .undercol{gap:2px!important}
+  .stage.legside .legendrow .underleg,.stage.legside .legendrow .keyline{gap:2px!important;font-size:11px!important}
+  .stage.legside .kside .kkey,.stage.legside .kside .kshow,.stage.legside .kside .knote{gap:2px!important;font-size:11px!important}
+  .stage.legside .kside > .nline{margin-bottom:4px}
+  .stage.legside .legendrow > .nline{margin-bottom:34px}
+  .stage.legside .nline{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;column-gap:8px!important}
+  .stage.legside .scalerow.xrow .xrange{display:none!important}
+  .stage.legside .legendrow .keyline{display:grid!important;grid-template-columns:auto auto;column-gap:10px}
+  .stage.legside .scalerow.xrow .xrange label{display:none}
+  .stage.legside .scalerow.xrow .xrange{gap:3px}
+  .stage.legside .scalerow.xrow .xrange > button{padding:1px 4px;font-size:10.5px}
+  .stage.legside .nline{font-size:11px;gap:1px}
+  .stage.legside .nline .njump{font-size:10px}
+  .stage.legside .gstack > .main > .scalerow.xrow{grid-column:2!important;grid-row:2!important;align-self:end!important;padding:0!important;margin:0 0 2px!important;
+    flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none;position:relative;z-index:1}
+  .stage.legside .gstack > .main > .scalerow.xrow > *{pointer-events:auto}
+  .stage.legside .scalerow.xrow .xrange{margin:0}
+  .stage.legside .scalerow.xrow .xrange input{width:46px;padding-right:13px}
+  .stage.legside .scalerow.xrow .scaletog button{font-size:11px;padding:2px 8px}
+}
 </style>
 
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>CMI Binding Simulator</h1>
+      <h1><a class="cmilink" href="https://cmi.hms.harvard.edu" target="_blank" rel="noopener" title="Center for Macromolecular Interactions, Harvard Medical School">CMI</a> Binding Simulator</h1>
     </div>
     <nav class="ptabs" role="tablist" aria-label="Sections">
       <button type="button" role="tab" id="tabHome" data-pane="home" aria-controls="paneHome">Home</button>
       <button type="button" role="tab" id="tabSimulator" data-pane="simulator" aria-controls="paneSimulator">Simulator</button>
-      <button type="button" role="tab" id="tabTerms" data-pane="terms" aria-controls="paneTerms">Models<span class="tw2"> and terms</span></button>
+      <button type="button" role="tab" id="tabTerms" data-pane="terms" aria-controls="paneTerms">Guide</button>
     </nav>
   </header>
 
@@ -1257,31 +1309,7 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
     <h2 class="explab">Explore other scenarios</h2>
     <div class="wscn" id="welcomeScenarios"></div>
     <div class="notes">
-    <details class="note wide" id="aboutCard">
-      <summary><h3>About this simulator</h3></summary>
-      <div class="nbody">
-      <div class="split">
-        <div>
-          <h4>How it works</h4>
-          <p>Each dataset is simulated from exact mass balance using the true K<sub>d</sub> (and Hill coefficient, for a ligand with Hill n ticked). Gaussian noise is added to every replicate, and the selected models are fitted by least squares.</p>
-          <p>With Add Kinetics on, each ligand also gets k<sub>on</sub> and k<sub>off</sub>, and each well is read at the end of the association time rather than at equilibrium, so a short incubation underreports binding. Ticking Dissociation makes it a surface-bound experiment (SPR or BLI): the ligand is then washed out and each curve decays for the dissociation time. Surface-bound traces can also be fitted with Kinetic 1:1.</p>
-          <p>The models and every symbol and column are defined in <a class="cardlink" href="#tModels">Models and terms</a>.</p>
-        </div>
-        <div>
-          <h4>What it assumes</h4>
-          <ul>
-            <li><b>Equilibrium</b>, or with Add Kinetics a read at the end of the association time; one-step binding with instant mixing.</li>
-            <li><b>One kind of site</b>, 1:1 unless a ligand's Hill n box is ticked (equilibrium only).</li>
-            <li><b>Full saturation at 1.</b> Fit R<sub>max</sub> to treat the plateau as unknown.</li>
-            <li><b>Constant Gaussian noise</b>, so points can fall below 0 or above 1.</li>
-            <li><b>Known, fully active [P]<sub>T</sub></b>, unless fitted in the quadratic model.</li>
-            <li><b>Depletion in solution, none on a surface</b>, where the ligand concentration stays constant.</li>
-            <li><b>One concentration unit for every field</b>; k<sub>on</sub> is per molar.</li>
-          </ul>
-        </div>
-      </div>
-      </div>
-    </details>
+    <p class="aboutlink"><a class="cardlink" href="#aboutCardT">About this simulator →</a></p>
     </div>
   </section>
 
@@ -1523,8 +1551,35 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
 
   <section class="tabpane reference" id="paneTerms" data-pane="terms" role="tabpanel" aria-labelledby="tabTerms" hidden>
   <div class="notes">
+    <details class="note wide" id="aboutCardT">
+      <summary><h3>About this simulator</h3></summary>
+      <div class="nbody">
+      <div class="split">
+        <div>
+          <h4>How it works</h4>
+          <p>Each dataset is simulated from exact mass balance using the true K<sub>d</sub> (and Hill coefficient, for a ligand with Hill n ticked). Gaussian noise is added to every replicate, and the selected models are fitted by least squares.</p>
+          <p>With Add Kinetics on, each ligand also gets k<sub>on</sub> and k<sub>off</sub>, and each well is read at the end of the association time rather than at equilibrium, so a short incubation underreports binding. Ticking Dissociation makes it a surface-bound experiment (SPR or BLI): the ligand is then washed out and each curve decays for the dissociation time. Surface-bound traces can also be fitted with Kinetic 1:1.</p>
+          <p>The models are described in <a class="cardlink" href="#gModels">Models</a>, and every symbol and column is defined in <a class="cardlink" href="#gTerms">Key terms</a>.</p>
+        </div>
+        <div>
+          <h4>What it assumes</h4>
+          <ul>
+            <li><b>Equilibrium</b>, or with Add Kinetics a read at the end of the association time; one-step binding with instant mixing.</li>
+            <li><b>One kind of site</b>, 1:1 unless a ligand's Hill n box is ticked (equilibrium only).</li>
+            <li><b>Full saturation at 1.</b> Fit R<sub>max</sub> to treat the plateau as unknown.</li>
+            <li><b>Constant Gaussian noise</b>, so points can fall below 0 or above 1.</li>
+            <li><b>Known, fully active [P]<sub>T</sub></b>, unless fitted in the quadratic model.</li>
+            <li><b>Depletion in solution, none on a surface</b>, where the ligand concentration stays constant.</li>
+            <li><b>One concentration unit for every field</b>; k<sub>on</sub> is per molar.</li>
+          </ul>
+        </div>
+      </div>
+      </div>
+    </details>
+    <details class="note wide" id="gModels">
+      <summary><h3>Models</h3></summary>
+      <div class="nbody">
     <div class="tmodels" id="tModels">
-      <div class="thd"><h2>Models</h2><nav class="tjumps"><a href="#modelsCard" class="idxlink">Equations and derivations</a></nav></div>
       <div class="mcards">
         <div class="mcard"><h4>Specific binding</h4><p class="use">Protein well below K<sub>d</sub>, so free ligand ≈ ligand added. The default for most titrations.</p><p class="meq">f = R<sub>max</sub> L<sub>T</sub> ⁄ ( K<sub>d</sub> + L<sub>T</sub> )</p></div>
         <div class="mcard"><h4>Hill model</h4><p class="use">Specific binding with a fitted slope n, for cooperative binding. With n = 1 it is specific binding.</p><p class="meq">f = R<sub>max</sub> L<sub>T</sub><sup>n</sup> ⁄ ( K + L<sub>T</sub><sup>n</sup> ), &nbsp;K<sub>d</sub> = K<sup>1/n</sup></p></div>
@@ -1532,8 +1587,72 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
         <div class="mcard"><h4>Kinetic 1:1</h4><p class="use">Surface-bound (SPR/BLI) association and dissociation, fitted together for k<sub>on</sub> and k<sub>off</sub>.</p><p class="meq">f(t) = f<sub>eq</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>), &nbsp;k<sub>obs</sub> = k<sub>on</sub>[L] + k<sub>off</sub></p></div>
       </div>
     </div>
+    <details class="note sub" id="modelsCard">
+      <summary><h3>Equations and derivations</h3></summary>
+      <div class="nbody mcols">
+      <section>
+      <h4 class="msub">Equilibrium</h4>
+      <p>Each describes one ligand binding one kind of site and gives the fraction bound as f = R<sub>max</sub>·θ, where θ is the occupancy the model predicts and R<sub>max</sub> is the plateau the signal reaches at saturation.</p>
+      <p class="eq"><span class="cm">specific binding</span>f = R<sub>max</sub> L<sub>T</sub> ⁄ ( K<sub>d</sub> + L<sub>T</sub> )</p>
+      <p class="eq"><span class="cm">Hill model</span>f = R<sub>max</sub> L<sub>T</sub><sup>n</sup> ⁄ ( K + L<sub>T</sub><sup>n</sup> ), &nbsp;K<sub>d</sub> = K<sup>1/n</sup></p>
+      <p class="eq"><span class="cm">quadratic 1:1</span>f = R<sub>max</sub> [ (P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>) − <span class="rad">√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>)</span> ] ⁄ 2P<sub>T</sub></p>
+      <p>Specific binding and the Hill model assume free ligand equals what you pipetted in; the Hill model adds a slope n for cooperativity, and its K<sub>d</sub> is the half-saturating concentration. The quadratic solves mass balance for both partners, so it needs [P]<sub>T</sub> and is strictly 1:1 — there is no Hill exponent to fit.</p>
+      </section>
+      <section>
+      <h4 class="msub">Kinetics</h4>
+      <p>The same 1:1 binding, followed through time.</p>
+      <p class="eq"><span class="cm">reaction</span>P + L ⇌ PL, &nbsp;K<sub>d</sub> = k<sub>off</sub> ⁄ k<sub>on</sub></p>
+      <p class="eq"><span class="cm">rate</span>d[PL]/dt = k<sub>on</sub>[P][L] − k<sub>off</sub>[PL]</p>
+      <p><b>In solution</b>, where C<sub>1</sub> and C<sub>2</sub> are the roots of the quadratic and C<sub>1</sub> is the equilibrium complex (derived in <a class="cardlink" href="#rateCard">Rate equations with depletion (in solution)</a>):</p>
+      <p class="eq"><span class="cm">association</span>[PL](t) = C<sub>1</sub>C<sub>2</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>) ⁄ (C<sub>2</sub> − C<sub>1</sub>e<sup>−k<sub>obs</sub>t</sup>)</p>
+      <p class="eq"><span class="cm">observed rate</span>k<sub>obs</sub> = k<sub>on</sub><span class="rad">√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>)</span></p>
+      <p><b>Surface-bound (SPR/BLI)</b>, where t<sub>a</sub> is the association time:</p>
+      <p class="eq"><span class="cm">association</span>f(t) = f<sub>eq</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>), &nbsp;k<sub>obs</sub> = k<sub>on</sub>[L] + k<sub>off</sub></p>
+      <p class="eq"><span class="cm">steady state</span>f<sub>eq</sub> = [L] ⁄ ( K<sub>d</sub> + [L] )</p>
+      <p class="eq"><span class="cm">dissociation</span>f(t) = f(t<sub>a</sub>)·e<sup>−k<sub>off</sub>(t − t<sub>a</sub>)</sup></p>
+      <h4 class="msub">[P]<sub>T</sub> assumptions</h4>
+      <p>[P]<sub>T</sub> is taken as known and fully active, the same at every point. <b>At equilibrium</b>, the data are simulated with depletion whatever model is fitted; only the quadratic model uses [P]<sub>T</sub> (fixed, or fitted with Fit [P]<sub>T</sub>), while specific binding and the Hill model assume free ligand equals total. <b>In solution with kinetics</b>, the rate equation depletes both partners from the same [P]<sub>T</sub>, so k<sub>obs</sub> and the read both depend on it. <b>Surface-bound</b>, [P]<sub>T</sub> is not used: the flowing ligand stays at [L]<sub>T</sub>, the quadratic reduces to specific binding, and k<sub>obs</sub> = k<sub>on</sub>[L] + k<sub>off</sub>.</p>
+      </section>
+      </div>
+      <details class="note sub" id="rateCard">
+        <summary><h3>Rate equations with depletion (in solution)</h3></summary>
+        <div class="nbody mcols">
+        <section>
+        <h4 class="msub">1 · The rate equation</h4>
+        <p>Every complex formed uses up one protein and one ligand, so the free concentrations fall as [PL] rises.</p>
+        <p class="eq"><span class="cm">free partners</span>[P] = P<sub>T</sub> − [PL], &nbsp;[L] = L<sub>T</sub> − [PL]</p>
+        <p class="eq"><span class="cm">rate</span>d[PL]/dt = k<sub>on</sub>(P<sub>T</sub> − [PL])(L<sub>T</sub> − [PL]) − k<sub>off</sub>[PL]</p>
+        <p>Factor out k<sub>on</sub> and use K<sub>d</sub> = k<sub>off</sub>/k<sub>on</sub>:</p>
+        <p class="eq"><span class="cm">rearranged</span>d[PL]/dt = k<sub>on</sub>( [PL]² − (P<sub>T</sub> + L<sub>T</sub> + K<sub>d</sub>)[PL] + P<sub>T</sub>L<sub>T</sub> )</p>
+        <h4 class="msub">2 · The quadratic and its two roots</h4>
+        <p>The expression in parentheses is a quadratic in [PL], so it factors as ([PL] − C<sub>1</sub>)([PL] − C<sub>2</sub>). With b = P<sub>T</sub> + L<sub>T</sub> + K<sub>d</sub>:</p>
+        <p class="eq"><span class="cm">smaller root</span>C<sub>1</sub> = ( b − <span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span> ) ⁄ 2</p>
+        <p class="eq"><span class="cm">larger root</span>C<sub>2</sub> = ( b + <span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span> ) ⁄ 2</p>
+        <p><b>C<sub>1</sub> is the equilibrium complex.</b> It is where d[PL]/dt = 0, the same [PL] the quadratic 1:1 model gives. <b>C<sub>2</sub> is a mathematical root only.</b> It is larger than P<sub>T</sub> or L<sub>T</sub>, so the system never gets there, but it still shapes the curve. Two identities are useful: C<sub>1</sub>C<sub>2</sub> = P<sub>T</sub>L<sub>T</sub>, and C<sub>2</sub> − C<sub>1</sub> = <span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span>.</p>
+        </section>
+        <section>
+        <h4 class="msub">3 · Solving it</h4>
+        <p>d[PL]/dt = k<sub>on</sub>([PL] − C<sub>1</sub>)([PL] − C<sub>2</sub>) separates and integrates exactly. Starting from [PL] = 0 at t = 0:</p>
+        <p class="eq"><span class="cm">association</span>[PL](t) = C<sub>1</sub>C<sub>2</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>) ⁄ (C<sub>2</sub> − C<sub>1</sub>e<sup>−k<sub>obs</sub>t</sup>)</p>
+        <p class="eq"><span class="cm">observed rate</span>k<sub>obs</sub> = k<sub>on</sub>(C<sub>2</sub> − C<sub>1</sub>) = k<sub>on</sub><span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span></p>
+        <h4 class="msub">4 · Sanity checks</h4>
+        <p><b>At t = 0</b>, e<sup>0</sup> = 1, so the numerator is 0 and [PL] = 0.</p>
+        <p><b>As t → ∞</b>, the exponential goes to 0, so [PL] → C<sub>1</sub>C<sub>2</sub>/C<sub>2</sub> = C<sub>1</sub>, the equilibrium complex.</p>
+        <p><b>With dilute protein</b> (P<sub>T</sub> ≪ L<sub>T</sub> + K<sub>d</sub>), C<sub>1</sub> is tiny next to C<sub>2</sub> ≈ L<sub>T</sub> + K<sub>d</sub>, so the C<sub>1</sub> term in the denominator drops out and the familiar single exponential remains:</p>
+        <p class="eq"><span class="cm">dilute limit</span>[PL](t) ≈ C<sub>1</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>), &nbsp;k<sub>obs</sub> ≈ k<sub>on</sub>[L] + k<sub>off</sub></p>
+        <h4 class="msub">Why depletion bends the curve</h4>
+        <p>When protein is comparable to K<sub>d</sub> or to the ligand, the C<sub>1</sub> term in the denominator matters. As complex forms, free ligand runs down, so binding slows more than a single exponential predicts and k<sub>obs</sub> is no longer k<sub>on</sub>[L] + k<sub>off</sub>. The simulator computes C<sub>2</sub> from the square root and then C<sub>1</sub> = P<sub>T</sub>L<sub>T</sub>/C<sub>2</sub>, which avoids rounding error when C<sub>1</sub> is very small.</p>
+        </section>
+        </div>
+      </details>
+    </details>
+      </div>
+    </details>
+    <details class="note wide" id="gTerms">
+      <summary><h3>Key terms</h3></summary>
+      <div class="nbody">
     <div class="tterms" id="termsCard">
-      <div class="thd"><h2>Key terms</h2><nav class="tjumps"><a href="#tcResults" class="idxlink">Results terms</a><a href="#tcConcepts" class="idxlink">Binding concepts</a></nav></div>
+      <div class="thd"><nav class="tjumps"><a href="#tcResults" class="idxlink">Results terms</a><a href="#tcConcepts" class="idxlink">Binding concepts</a></nav></div>
       <div class="gl">
         <div class="gh" id="tcParams">Experimental parameters and plots</div>
         <div class="gcols">
@@ -1608,73 +1727,14 @@ a.tjump{font-size:13px;color:var(--ink);text-decoration:underline;text-decoratio
         </div>
       </div>
     </div>
-    <details class="note" id="modelsCard">
-      <summary><h3>Equations and derivations</h3></summary>
-      <div class="nbody mcols">
-      <section>
-      <h4 class="msub">Equilibrium</h4>
-      <p>Each describes one ligand binding one kind of site and gives the fraction bound as f = R<sub>max</sub>·θ, where θ is the occupancy the model predicts and R<sub>max</sub> is the plateau the signal reaches at saturation.</p>
-      <p class="eq"><span class="cm">specific binding</span>f = R<sub>max</sub> L<sub>T</sub> ⁄ ( K<sub>d</sub> + L<sub>T</sub> )</p>
-      <p class="eq"><span class="cm">Hill model</span>f = R<sub>max</sub> L<sub>T</sub><sup>n</sup> ⁄ ( K + L<sub>T</sub><sup>n</sup> ), &nbsp;K<sub>d</sub> = K<sup>1/n</sup></p>
-      <p class="eq"><span class="cm">quadratic 1:1</span>f = R<sub>max</sub> [ (P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>) − <span class="rad">√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>)</span> ] ⁄ 2P<sub>T</sub></p>
-      <p>Specific binding and the Hill model assume free ligand equals what you pipetted in; the Hill model adds a slope n for cooperativity, and its K<sub>d</sub> is the half-saturating concentration. The quadratic solves mass balance for both partners, so it needs [P]<sub>T</sub> and is strictly 1:1 — there is no Hill exponent to fit.</p>
-      </section>
-      <section>
-      <h4 class="msub">Kinetics</h4>
-      <p>The same 1:1 binding, followed through time.</p>
-      <p class="eq"><span class="cm">reaction</span>P + L ⇌ PL, &nbsp;K<sub>d</sub> = k<sub>off</sub> ⁄ k<sub>on</sub></p>
-      <p class="eq"><span class="cm">rate</span>d[PL]/dt = k<sub>on</sub>[P][L] − k<sub>off</sub>[PL]</p>
-      <p><b>In solution</b>, where C<sub>1</sub> and C<sub>2</sub> are the roots of the quadratic and C<sub>1</sub> is the equilibrium complex (derived in <a class="cardlink" href="#rateCard">Rate equations with depletion (in solution)</a>):</p>
-      <p class="eq"><span class="cm">association</span>[PL](t) = C<sub>1</sub>C<sub>2</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>) ⁄ (C<sub>2</sub> − C<sub>1</sub>e<sup>−k<sub>obs</sub>t</sup>)</p>
-      <p class="eq"><span class="cm">observed rate</span>k<sub>obs</sub> = k<sub>on</sub><span class="rad">√((P<sub>T</sub>+L<sub>T</sub>+K<sub>d</sub>)² − 4P<sub>T</sub>L<sub>T</sub>)</span></p>
-      <p><b>Surface-bound (SPR/BLI)</b>, where t<sub>a</sub> is the association time:</p>
-      <p class="eq"><span class="cm">association</span>f(t) = f<sub>eq</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>), &nbsp;k<sub>obs</sub> = k<sub>on</sub>[L] + k<sub>off</sub></p>
-      <p class="eq"><span class="cm">steady state</span>f<sub>eq</sub> = [L] ⁄ ( K<sub>d</sub> + [L] )</p>
-      <p class="eq"><span class="cm">dissociation</span>f(t) = f(t<sub>a</sub>)·e<sup>−k<sub>off</sub>(t − t<sub>a</sub>)</sup></p>
-      <h4 class="msub">[P]<sub>T</sub> assumptions</h4>
-      <p>[P]<sub>T</sub> is taken as known and fully active, the same at every point. <b>At equilibrium</b>, the data are simulated with depletion whatever model is fitted; only the quadratic model uses [P]<sub>T</sub> (fixed, or fitted with Fit [P]<sub>T</sub>), while specific binding and the Hill model assume free ligand equals total. <b>In solution with kinetics</b>, the rate equation depletes both partners from the same [P]<sub>T</sub>, so k<sub>obs</sub> and the read both depend on it. <b>Surface-bound</b>, [P]<sub>T</sub> is not used: the flowing ligand stays at [L]<sub>T</sub>, the quadratic reduces to specific binding, and k<sub>obs</sub> = k<sub>on</sub>[L] + k<sub>off</sub>.</p>
-      </section>
       </div>
-      <details class="note sub" id="rateCard">
-        <summary><h3>Rate equations with depletion (in solution)</h3></summary>
-        <div class="nbody mcols">
-        <section>
-        <h4 class="msub">1 · The rate equation</h4>
-        <p>Every complex formed uses up one protein and one ligand, so the free concentrations fall as [PL] rises.</p>
-        <p class="eq"><span class="cm">free partners</span>[P] = P<sub>T</sub> − [PL], &nbsp;[L] = L<sub>T</sub> − [PL]</p>
-        <p class="eq"><span class="cm">rate</span>d[PL]/dt = k<sub>on</sub>(P<sub>T</sub> − [PL])(L<sub>T</sub> − [PL]) − k<sub>off</sub>[PL]</p>
-        <p>Factor out k<sub>on</sub> and use K<sub>d</sub> = k<sub>off</sub>/k<sub>on</sub>:</p>
-        <p class="eq"><span class="cm">rearranged</span>d[PL]/dt = k<sub>on</sub>( [PL]² − (P<sub>T</sub> + L<sub>T</sub> + K<sub>d</sub>)[PL] + P<sub>T</sub>L<sub>T</sub> )</p>
-        <h4 class="msub">2 · The quadratic and its two roots</h4>
-        <p>The expression in parentheses is a quadratic in [PL], so it factors as ([PL] − C<sub>1</sub>)([PL] − C<sub>2</sub>). With b = P<sub>T</sub> + L<sub>T</sub> + K<sub>d</sub>:</p>
-        <p class="eq"><span class="cm">smaller root</span>C<sub>1</sub> = ( b − <span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span> ) ⁄ 2</p>
-        <p class="eq"><span class="cm">larger root</span>C<sub>2</sub> = ( b + <span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span> ) ⁄ 2</p>
-        <p><b>C<sub>1</sub> is the equilibrium complex.</b> It is where d[PL]/dt = 0, the same [PL] the quadratic 1:1 model gives. <b>C<sub>2</sub> is a mathematical root only.</b> It is larger than P<sub>T</sub> or L<sub>T</sub>, so the system never gets there, but it still shapes the curve. Two identities are useful: C<sub>1</sub>C<sub>2</sub> = P<sub>T</sub>L<sub>T</sub>, and C<sub>2</sub> − C<sub>1</sub> = <span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span>.</p>
-        </section>
-        <section>
-        <h4 class="msub">3 · Solving it</h4>
-        <p>d[PL]/dt = k<sub>on</sub>([PL] − C<sub>1</sub>)([PL] − C<sub>2</sub>) separates and integrates exactly. Starting from [PL] = 0 at t = 0:</p>
-        <p class="eq"><span class="cm">association</span>[PL](t) = C<sub>1</sub>C<sub>2</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>) ⁄ (C<sub>2</sub> − C<sub>1</sub>e<sup>−k<sub>obs</sub>t</sup>)</p>
-        <p class="eq"><span class="cm">observed rate</span>k<sub>obs</sub> = k<sub>on</sub>(C<sub>2</sub> − C<sub>1</sub>) = k<sub>on</sub><span class="rad">√(b² − 4P<sub>T</sub>L<sub>T</sub>)</span></p>
-        <h4 class="msub">4 · Sanity checks</h4>
-        <p><b>At t = 0</b>, e<sup>0</sup> = 1, so the numerator is 0 and [PL] = 0.</p>
-        <p><b>As t → ∞</b>, the exponential goes to 0, so [PL] → C<sub>1</sub>C<sub>2</sub>/C<sub>2</sub> = C<sub>1</sub>, the equilibrium complex.</p>
-        <p><b>With dilute protein</b> (P<sub>T</sub> ≪ L<sub>T</sub> + K<sub>d</sub>), C<sub>1</sub> is tiny next to C<sub>2</sub> ≈ L<sub>T</sub> + K<sub>d</sub>, so the C<sub>1</sub> term in the denominator drops out and the familiar single exponential remains:</p>
-        <p class="eq"><span class="cm">dilute limit</span>[PL](t) ≈ C<sub>1</sub>(1 − e<sup>−k<sub>obs</sub>t</sup>), &nbsp;k<sub>obs</sub> ≈ k<sub>on</sub>[L] + k<sub>off</sub></p>
-        <h4 class="msub">Why depletion bends the curve</h4>
-        <p>When protein is comparable to K<sub>d</sub> or to the ligand, the C<sub>1</sub> term in the denominator matters. As complex forms, free ligand runs down, so binding slows more than a single exponential predicts and k<sub>obs</sub> is no longer k<sub>on</sub>[L] + k<sub>off</sub>. The simulator computes C<sub>2</sub> from the square root and then C<sub>1</sub> = P<sub>T</sub>L<sub>T</sub>/C<sub>2</sub>, which avoids rounding error when C<sub>1</sub> is very small.</p>
-        </section>
-        </div>
-      </details>
     </details>
-
-
+    <p class="gver">v2.5 · Built with Claude Opus 5.5 (Anthropic)</p>
   </div>
   </section>
 
   <footer>
     <p class="credit"><b>Kelly Arnett</b> · <a href="https://cmi.hms.harvard.edu/" target="_blank" rel="noopener noreferrer">Center for Macromolecular Interactions (CMI)</a>, Harvard Medical School</p>
-    <p class="madewith">v2.4 · Built with Claude Opus 5.5 (Anthropic)</p>
   </footer>
 </div>
 
@@ -2320,7 +2380,11 @@ function layoutSizes(){
   var plotMax = function(w){ return Math.round((w - M.l - M.r) / ASPECT_MIN + M.t + M.b); };
   var plotMinW = function(h){ return Math.round((h - M.t - M.b) * ASPECT_MAX + M.l + M.r); };
   var eqH, kinH = 0;
-  if (!wide){
+  if (!wide && landPhone()){
+    // phone on its side: the whole curve, axis title included, fits under the compact header
+    eqH = Math.max(200, Math.min(plotMax(cw), window.innerHeight - 124));
+    kinH = eqH;
+  } else if (!wide){
     eqH = Math.min(plotMax(cw), Math.max(280, Math.round(cw / 1.6)));
     kinH = Math.max(220, Math.round(eqH * 0.8));
   } else if (stacked){
@@ -2348,12 +2412,16 @@ function layoutSizes(){
   }
   H = Math.round(eqH);
   W = full ? cw : Math.max(380, Math.min(cw, plotMinW(H)));
+  // and may run up to 2.6:1 to use the width
+  if (!wide && landPhone()) W = Math.min(cw, Math.round((H - M.t - M.b) * 2.6 + M.l + M.r));
   window.W_EQ = W; window.H_EQ = H;
   window.W_KIN = kinOn ? Math.max(260, full ? cw : Math.min(cw, stacked ? W : plotMinW(kinH))) : 0;
+  if (kinOn && !wide && landPhone()) window.W_KIN = W;
   window.H_KIN = Math.round(kinH);
   svg.style.maxWidth = W + 'px';
   svg.parentNode.style.width = W + 'px';
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  stage.style.setProperty('--plotH', H + 'px');
 }
 var Y0 = -0.09, Y1 = 1.12;
 
@@ -2450,7 +2518,7 @@ function draw(){
   // the scale is named by the toggle in the corner, so the axis does not repeat it
   var xlab = 'total ligand added [L]ₜ  (' + state.unit + ')';
   s += '<text class="alab" x="' + ((M.l + W - M.r) / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(xlab) + '</text>';
-  s += '<text class="alab" x="' + (-(M.t + ay) / 2) + '" y="15" transform="rotate(-90)" text-anchor="middle">fraction of protein bound</text>';
+  s += '<text class="alab" x="' + (-(M.t + ay) / 2) + '" y="15" transform="rotate(-90)" text-anchor="middle">' + (H - M.t - M.b < 190 ? 'fraction bound' : 'fraction of protein bound') + '</text>';
 
   var xs = [], N = 200;
   for (i = 0; i < N; i++){
@@ -3264,11 +3332,13 @@ function applyLayout(){
   placeScenario();
   setLegside();
 }
+// a phone on its side: short and not wide
+function landPhone(){ return window.innerWidth <= 1000 && window.innerHeight <= 500 && window.innerWidth > window.innerHeight; }
 function setLegside(){
   var stage = document.getElementById('stage'), main = document.querySelector('.stage .main');
   if (!stage || !main) return;
   var colM = document.getElementById('colM');
-  stage.classList.toggle('legside', window.innerWidth > 1000 && state.layout === 'A' && colM.clientWidth >= 720);
+  stage.classList.toggle('legside', (window.innerWidth > 1000 && colM.clientWidth >= 720 || landPhone() && colM.clientWidth >= 560) && state.layout === 'A');
   stage.classList.toggle('xsep', xsepOn && stage.classList.contains('legside'));
 }
 // Log/Linear and the x range share the line with the x-axis title when they clear
@@ -3280,7 +3350,7 @@ function placeXrow(){
   if (!stage || !svg || !row) return;
   var was = xsepOn;
   xsepOn = false; stage.classList.remove('xsep');
-  if (stage.classList.contains('legside')){
+  if (stage.classList.contains('legside') && !landPhone()){
     var t = Array.prototype.filter.call(svg.querySelectorAll('text.alab'), function(x){ return !x.getAttribute('transform'); })[0];
     var a = row.querySelector('.scaletog'), c = row.querySelector('.xrange');
     if (t && a && c){
@@ -3352,7 +3422,7 @@ function drawKin(){
   s += '<line class="axisline" x1="' + m.l + '" x2="' + (m.l + iw) + '" y1="' + ay + '" y2="' + ay + '"/>';
   s += '<line class="axisline" x1="' + m.l + '" x2="' + m.l + '" y1="' + m.t + '" y2="' + ay + '"/>';
   s += '<text x="' + (m.l + iw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" class="alab">time (' + (unitMin ? 'm' : 's') + ')</text>';
-  s += '<text transform="translate(15 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" class="alab">fraction of protein bound</text>';
+  s += '<text transform="translate(15 ' + (m.t + ih / 2) + ') rotate(-90)" text-anchor="middle" class="alab">' + (ih < 190 ? 'fraction bound' : 'fraction of protein bound') + '</text>';
 
   var ts = kinTimes(), sdk = Math.max(0, num(state.sd, 0)), dsdk = Math.max(0, num(state.dsd, 0));
   var tsd = dsdk > 0 ? kinDataTimes() : ts;
@@ -5539,7 +5609,7 @@ document.addEventListener('click', function(ev){
 var PANES = ['home', 'simulator', 'terms'];
 function tabFromHash(){
   var h = (location.hash || '').slice(1);
-  return h === 'welcome' ? 'home' : PANES.indexOf(h) >= 0 ? h : 'home';
+  return h === 'welcome' ? 'home' : h === 'guide' ? 'terms' : PANES.indexOf(h) >= 0 ? h : 'home';
 }
 function simShown(){ return !document.getElementById('paneSimulator').hidden; }
 function showTab(name, fromHash){
@@ -5555,6 +5625,12 @@ function showTab(name, fromHash){
   }
   // the plots measure their boxes, so draw them again once they can be seen
   if (name === 'terms') setTimeout(function(){ termsSpy(); }, 0);
+  // the Guide opens on About the first time it is visited
+  if (name === 'terms'){
+    var seen = false;
+    try { seen = localStorage.getItem('cmiGuideSeen') === '1'; localStorage.setItem('cmiGuideSeen', '1'); } catch (e) {}
+    if (!seen){ var ab = document.getElementById('aboutCardT'); if (ab) ab.open = true; }
+  }
   if (name === 'simulator') liftPanel();
   if (name === 'simulator' && cache){ applyLayout(); fitWide(); draw(); alignModels(); drawKin(); alignResultCols(); placeXrow(); fitSettings(); }
   window.scrollTo(0, 0);
