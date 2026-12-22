@@ -1,4 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@media (hover:none) and (pointer:coarse){
+#paneSimulator .tt{text-decoration:underline dotted;text-decoration-color:color-mix(in srgb,var(--muted) 80%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+}
+.ttpop{position:fixed;z-index:1000;max-width:260px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:400 13px/1.4 var(--sans);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.18);text-transform:none;letter-spacing:0;pointer-events:none}
+.ontap{display:none}
+@media (hover:none) and (pointer:coarse){.onhov{display:none}.ontap{display:inline}}
+</style></head><body>
 <title>CMI Binding Simulator</title>
 <meta name="claude:search" content="An interactive simulator for planning protein-ligand binding experiments. Choose a scenario, set concentrations, noise, replicates, cooperativity and binding kinetics, and see simulated titration curves and sensorgrams fitted with specific binding, quadratic and kinetic 1:1 models. Design notes flag problems such as ligand depletion or reads before equilibrium. Tabs hold a home page with an overview, the simulator, and key terms and model equations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1321,9 +1327,10 @@ details.note p.amade{margin:12px 0 0!important;padding-top:8px;border-top:1px so
         <p class="wlede">Simulate equilibrium titrations and kinetic sensorgrams with realistic noise and replicates. Model common pitfalls such as ligand depletion and pre-equilibrium reads, and behaviors like cooperativity. Fit them as you would at the bench.</p>
         <h3>How to use it</h3>
         <ol class="wsteps">
-          <li><b>Start with an equilibrium experiment under <a href="#simulator" class="tablink" data-load="ideal">ideal conditions</a></b>, or explore the scenarios below.</li>
+          <li><b>Start with an equilibrium experiment under <a href="#simulator" class="tablink" data-load="ideal">ideal conditions</a></b>, or explore other scenarios.</li>
           <li><b>Change parameters and models.</b> Curves, fits and results update live.</li>
           <li><b>Compare results and fits.</b> Design notes flag what could go wrong.</li>
+          <li><b><span class="onhov">Hover over any term for a quick definition</span><span class="ontap">Tap any term for a quick definition</span></b> or check out the <a href="#terms" class="tablink">Guide</a> for more details.</li>
         </ol>
       </div>
       <div class="wstart">
@@ -2928,7 +2935,7 @@ function kinRowHtml(L, i){
   };
   var field = function(f, label){
     var calc = L.kcalc === f.slice(1);
-    return '<div><div class="kl"><label for="' + f + i + '"' + (f === 'kon' ? ' title="kon in M⁻¹s⁻¹"' : '') + '>' + label + '</label>' + dot(f.slice(1)) + '</div>' +
+    return '<div><div class="kl"><label for="' + f + i + '"' + '' + '>' + label + '</label>' + dot(f.slice(1)) + '</div>' +
       '<input type="text" inputmode="decimal" spellcheck="false" id="' + f + i + '" data-f="' + f + '" data-i="' + i + '"' +
       (calc ? ' class="calc" readonly tabindex="-1"' : '') + ' value="' + sci(L[f]) + '"></div>';
   };
@@ -5780,4 +5787,177 @@ window.addEventListener('hashchange', function(){ showTab(tabFromHash(), true); 
 
 <script>(function(){function fitQuad(){var c=document.querySelector('#modelsCard .eqc');if(!c)return;c.classList.remove('qwrap');var q=c.querySelector('.qone');if(!q||!q.offsetParent)return;var sec=q.closest('section'),mm=q.querySelector('math');if(mm&&sec&&mm.getBoundingClientRect().right>sec.getBoundingClientRect().right+1)c.classList.add('qwrap');}
 window.addEventListener('resize',fitQuad);document.addEventListener('toggle',fitQuad,true);window.addEventListener('hashchange',function(){setTimeout(fitQuad,50)});document.addEventListener('click',function(){setTimeout(fitQuad,60)});window.addEventListener('load',fitQuad);fitQuad();})();</script>
+<script>
+/* hover definitions: the built-in tooltip for every parameter, legend entry and
+   table heading in the simulator that does not already carry its own title */
+(function(){
+  var T = [
+    // [pattern, tip, where (optional selector the element must sit inside)]
+    [/./, 'Simulated ligand; its colour marks its points, curves and markers', '.lgi'],
+    [/^\[P\]T$/, 'Not used: in a surface experiment the flowing ligand is never depleted', '.pt-off'],
+    [/^kon \(M⁻¹s⁻¹\)$/, 'Association rate constant this replicate fit returns', '#kfAcc'],
+    [/^koff \(s⁻¹\)$/, 'Dissociation rate constant this replicate fit returns', '#kfAcc'],
+    [/^Kd \(.+\)$/, 'Dissociation constant this replicate fit returns, koff/kon', '#kfAcc'],
+    [/^Rmax$/, 'Plateau this replicate fit returns', '#kfAcc'],
+    [/^Specific binding$/, 'Results of the specific binding fit', 'th'],
+    [/^Quadratic 1:1$/, 'Results of the quadratic 1:1 fit', 'th'],
+    [/^Hill model$/, 'Results of the Hill model fit', 'th'],
+    [/^Kinetic 1:1$/, 'Results of the kinetic 1:1 fit', 'th'],
+    // experimental parameters
+    [/^Add Kinetics$/, 'Simulate binding over time with kon and koff; each well is read at the end of the association time'],
+    [/^In solution \(endpoint\)$/, 'Protein and ligand mixed in each well and read once at the end of the association time; both partners are depleted as complex forms'],
+    [/^Surface-bound \(SPR\/BLI\)$/, 'Protein immobilized on a sensor with the ligand flowing past at a constant concentration, so there is no depletion'],
+    [/^Reps$/, 'Replicates: independent measurements at each concentration, each with its own noise'],
+    [/^\[P\]T$/, 'Total protein concentration, the same at every point'],
+    [/^dilution$/, 'Fold step between neighbouring points in the series'],
+    [/^\[L\]min$/, 'Lowest total ligand concentration in the series'],
+    [/^\[L\]max$/, 'Highest total ligand concentration in the series'],
+    [/^Kd \(.+\)$/, 'True dissociation constant the data are simulated from'],
+    [/^kon( \(M⁻¹s⁻¹\))?$/, 'Association rate constant, in M⁻¹s⁻¹; Kd = koff/kon'],
+    [/^koff \(s⁻¹\)$/, 'Dissociation rate constant, in s⁻¹; Kd = koff/kon'],
+    [/^Hill n$/, 'Hill coefficient the Hill model returns; 1 means independent sites', 'th'],
+    [/^Scenario$/, 'Load a preset experiment, from ideal conditions to common design problems'],
+    [/^x$/, 'Range of the x axis; Auto returns to the automatic range'],
+    [/^Log x$/, 'Plot ligand concentration on a logarithmic axis'],
+    [/^Linear x$/, 'Plot ligand concentration on a linear axis'],
+    // models to fit
+    [/^Specific binding$/, 'Fit Kd assuming free ligand ≈ ligand added, for protein well below Kd'],
+    [/^Quadratic 1:1$/, 'Fit Kd with exact mass balance, for protein near or above Kd that depletes the ligand'],
+    [/^Kinetic 1:1$/, 'Fit kon and koff to the association and dissociation traces together (surface-bound only)'],
+    // legends
+    [/^mean ± SD$/, 'Each point is the mean of its replicates, with error bars at their standard deviation'],
+    [/^(specific|quadratic|Hill) fit$/, 'Curve fitted by the $1 model'],
+    [/^true equilibrium$/, 'Fraction bound at full equilibrium, for comparison with the read at the end of the association time'],
+    [/^[△▲◇] Kd, (\w+)$/, 'Kd fitted by the $1 model, marked at its concentration'],
+    [/^[▷▶◇] Rmax, (\w+)$/, 'Plateau Rmax fitted by the $1 model'],
+    [/^true kinetics$/, 'Noise-free traces from the true kon and koff'],
+    [/^replicates$/, 'Simulated replicate traces, with noise'],
+    [/^global 1:1 fits?$/, 'One kon and koff fitted to every trace of the ligand together'],
+    [/^local 1:1 fits?$/, 'kon, koff and Rmax fitted to each trace on its own'],
+    [/^darker = higher \[L\]T$/, 'One trace per concentration; darker shades are higher total ligand'],
+    [/^△ teq 95%$/, 'Time each trace takes to reach 95% of its equilibrium fraction bound'],
+    [/^▲ t½$/, 'Complex half-life, ln 2/koff'],
+    [/^▷ Rmax$/, 'Plateau Rmax from the kinetic fit'],
+    [/^total ligand added/, 'Total ligand added at each point; with depletion, free ligand is less than this'],
+    [/^fraction (of protein )?bound$/, 'Share of protein carrying ligand, from 0 to 1'],
+    [/^time \(s\)$/, 'Time from the start of association'],
+    [/^association$/i, 'Ligand present: the complex forms'],
+    [/^dissociation$/i, 'Ligand washed out with buffer: the complex decays'],
+    // results table
+    [/^Ligand$/, 'Simulated ligand'],
+    [/^Simulated conditions$/, 'True values the data are simulated from'],
+    [/^Equilibrium fit$/, 'Fits to the equilibrium curve, read at the end of the association time when kinetics are on'],
+    [/^Parameters$/, 'True values entered for each ligand'],
+    [/^Kinetics$/, 'Rates the true kon and koff give'],
+    [/^Global 1:1$/, 'One kon and koff fitted to every trace of the ligand together'],
+    [/^f at \[L\]max$/, 'True fraction bound at the top of the titration: how far up the curve the experiment reaches'],
+    [/^teq \(95%\)$/, 'Time to reach 95% of the equilibrium fraction bound at the slowest point in the series'],
+    [/^t½$/, 'Complex half-life, ln 2/koff'],
+    [/^max$/, 'f/feq at [L]max'],
+    [/^min$/, 'f/feq at [L]min'],
+    [/^% dissociated/, 'Share of the complex that washes off during the dissociation time; under 5% is too little to measure koff'],
+    [/^kon fit/, 'Association rate constant the fit returns'],
+    [/^koff fit/, 'Dissociation rate constant the fit returns'],
+    [/^Kd fit/, 'Dissociation constant the model returns'],
+    [/^Rmax$/, 'Plateau the fit returns, as a fraction bound'],
+    [/^RMSE$/, 'Root-mean-square residual over every replicate point; a correct model lands near the noise SD'],
+    [/^\[P\]T fit/, 'Protein concentration the quadratic model returns; n.d. when depletion is too small to define it'],
+    [/^replicate$/, 'Replicate series'],
+    [/^\[L\]T/, 'Total ligand added at this point'],
+    [/^kobs/, 'Rate of approach to equilibrium'],
+    [/^feq$/, 'Fraction bound at equilibrium'],
+    [/^fend$/, 'Fraction bound at the end of the association time, when the well is read'],
+    [/^fend\/feq/, 'How close this point got to equilibrium by the read; under 95% it is still rising']
+  ];
+  var SEL = 'label, th, .lgi, #keyline i, .kk > span, .knote > span, .kmode, #scaleLog, #scaleLin, svg text';
+  function own(e){ var t = e.getAttribute('title'); return t && !e.hasAttribute('data-tipa'); }
+  function find(el, txt){
+    for (var k = 0; k < T.length; k++){
+      var m = txt.match(T[k][0]);
+      if (m && (!T[k][2] || el.closest(T[k][2]))) return T[k][1].replace('$1', ({specific: 'specific binding', quadratic: 'quadratic 1:1'})[m[1]] || m[1] || '');
+    }
+    return '';
+  }
+  function run(){
+    var pane = document.getElementById('paneSimulator');
+    if (!pane) return;
+    pane.querySelectorAll(SEL).forEach(function(el){
+      if (el.namespaceURI === 'http://www.w3.org/2000/svg'){
+        if (el.querySelector('title')) return;
+        var tt = find(el, el.textContent.replace(/\s+/g, ' ').trim());
+        if (!tt) return;
+        var t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+        t.textContent = tt; el.appendChild(t); return;
+      }
+      if (own(el)) return;
+      // an element above or inside with its own title wins
+      var up = el.parentElement && el.parentElement.closest('[title]');
+      var blocked = (up && pane.contains(up) && own(up)) ||
+        [].some.call(el.querySelectorAll('[title]'), own);
+      if (blocked){ if (el.hasAttribute('data-tipa')){ el.removeAttribute('title'); el.removeAttribute('data-tipa'); } return; }
+      var tip = find(el, el.textContent.replace(/\s+/g, ' ').trim());
+      if (tip && el.getAttribute('title') !== tip){ el.setAttribute('title', tip); el.setAttribute('data-tipa', ''); }
+    });
+    if (TOUCH) mark(pane);
+  }
+  /* touch screens show no built-in tooltip: there, terms with a definition get a
+     dotted underline, and a tap (or a long-press on a control) opens it in a card */
+  var TOUCH = window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches;
+  var SKIP = /^(BUTTON|INPUT|SELECT|TEXTAREA|TD|A|DIV|SECTION|svg|TR|TABLE)$/;
+  function tipOf(el){
+    if (el.namespaceURI === 'http://www.w3.org/2000/svg'){ var t = el.querySelector('title'); return t ? t.textContent : ''; }
+    var c = el.closest('[title]');
+    return c ? c.getAttribute('title') : '';
+  }
+  function mark(pane){
+    pane.querySelectorAll(SEL + ', span[title]').forEach(function(el){
+      var ok = !SKIP.test(el.tagName) && !el.closest('button, a') && tipOf(el) &&
+        !(el.querySelector('[title]') && el.tagName !== 'LABEL');
+      if (el.namespaceURI !== 'http://www.w3.org/2000/svg' && !el.offsetParent) ok = ok && true;
+      if (ok !== el.classList.contains('tt')) el.classList.toggle('tt', ok);
+    });
+  }
+  if (TOUCH){
+    var pop = null, timer = 0, sx = 0, sy = 0, held = 0;
+    var ctl = function(el){ return el.tagName === 'LABEL' || !!el.closest('label') || !!el.querySelector('input, select'); };
+    var close = function(){ if (pop){ pop.remove(); pop = null; } };
+    var show = function(el){
+      close();
+      var t = tipOf(el); if (!t) return;
+      pop = document.createElement('div'); pop.className = 'ttpop'; pop.setAttribute('role', 'tooltip'); pop.textContent = t;
+      document.body.appendChild(pop);
+      var r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      var x = Math.max(8, Math.min(r.left, innerWidth - w - 8));
+      var y = r.bottom + 6; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 6);
+      pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    };
+    document.addEventListener('touchstart', function(e){
+      var el = e.target.closest && e.target.closest('.tt');
+      clearTimeout(timer);
+      if (!el || !ctl(el)) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      timer = setTimeout(function(){ held = Date.now(); show(el); }, 500);
+    }, { passive: true });
+    document.addEventListener('touchmove', function(e){
+      if (Math.abs(e.touches[0].clientX - sx) + Math.abs(e.touches[0].clientY - sy) > 10) clearTimeout(timer);
+    }, { passive: true });
+    document.addEventListener('touchend', function(){ clearTimeout(timer); }, { passive: true });
+    document.addEventListener('contextmenu', function(e){ if (e.target.closest && e.target.closest('.tt')) e.preventDefault(); });
+    document.addEventListener('click', function(e){
+      // the click that ends a long-press opens nothing else
+      if (Date.now() - held < 800){ e.preventDefault(); e.stopPropagation(); held = 0; return; }
+      var el = e.target.closest && e.target.closest('.tt');
+      if (pop && !(el && !ctl(el))){ close(); return; }
+      if (el && !ctl(el)){ if (pop && pop._for === el){ close(); return; } show(el); if (pop) pop._for = el; }
+    }, true);
+    window.addEventListener('scroll', close, true);
+    window.addEventListener('resize', close);
+  }
+  var q = 0;
+  function soon(){ if (!q) q = requestAnimationFrame(function(){ q = 0; run(); }); }
+  var pane = document.getElementById('paneSimulator');
+  if (pane) new MutationObserver(soon).observe(pane, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title'] });
+  run();
+})();
+</script>
 </body></html>
